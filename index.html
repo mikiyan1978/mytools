@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>My Wiki — DJI Osmo Pocket 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#edf1ef;--surface:#f8faf9;--surface2:#f0f4f2;
+  --fg:#13201b;--muted:#52625b;--faint:#8a9c94;
+  --line:#c9d3ce;--line2:#dde5e1;
+  --pcb:#0d6b4d;--pcb-soft:#dff0e8;
+  --gold:#9a6f0c;--gold-soft:#f1e3b8;
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e4ede8;--muted:#9bada5;--faint:#5d726a;
+  --line:#2b3a33;--line2:#223029;
+  --pcb:#4fc79a;--pcb-soft:#173629;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1613;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e4ede8;--muted:#9bada5;--faint:#5d726a;
+  --line:#2b3a33;--line2:#223029;
+  --pcb:#4fc79a;--pcb-soft:#173629;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.8;margin:0;padding-inline:16px;padding-block:0 80px}
+.wrap{max-width:900px;margin-inline:auto}
+a{color:inherit;text-decoration:none}
+
+/* HERO */
+.hero{padding-block:56px 40px;border-bottom:3px solid var(--fg)}
+.hero-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--pcb);text-transform:uppercase;margin-bottom:10px}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(48px,11vw,110px);line-height:.88;margin:0 0 16px;letter-spacing:-.01em}
+.hero h1 span{color:var(--pcb)}
+.hero-desc{max-width:56ch;color:var(--muted);font-size:15px}
+.hero-meta{margin-top:18px;font-family:var(--font-mono);font-size:11px;color:var(--faint);letter-spacing:.06em}
+
+/* SECTION HEADING */
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-block:40px 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-family:var(--font-display);font-weight:700;font-size:22px;margin:0}
+.sec-head .count{font-family:var(--font-mono);font-size:11px;color:var(--faint);letter-spacing:.08em}
+
+/* ARTICLE CARDS */
+.cards{display:grid;gap:2px}
+.card{display:grid;grid-template-columns:auto 1fr auto;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;transition:border-color .15s,box-shadow .15s;text-decoration:none;color:inherit}
+.card:hover{border-color:var(--pcb);box-shadow:0 2px 12px rgba(0,0,0,.08)}
+.card-num{font-family:var(--font-display);font-weight:800;font-size:clamp(32px,5vw,52px);line-height:1;color:var(--pcb);opacity:.25;padding:18px 20px;display:flex;align-items:center;background:var(--surface2);border-right:1px solid var(--line);min-width:64px;justify-content:center}
+.card-body{padding:16px 18px;min-width:0}
+.card-tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--pcb);margin-bottom:4px}
+.card-title{font-family:var(--font-display);font-weight:700;font-size:clamp(18px,3.5vw,26px);line-height:1.1;margin-bottom:4px}
+.card-desc{font-size:12.5px;color:var(--muted);max-width:60ch}
+.card-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.chip{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.04em;border:1px solid var(--line);padding:2px 8px;border-radius:2px;color:var(--muted);background:var(--surface2)}
+.card-arrow{display:flex;align-items:center;padding:0 18px;font-size:20px;color:var(--line);flex-shrink:0}
+.card:hover .card-arrow{color:var(--pcb)}
+
+/* SCENE GRID */
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px}
+.scene-tile{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s}
+.scene-tile:hover{border-color:var(--pcb)}
+.scene-tile .ic{font-size:26px;margin-bottom:6px;display:block}
+.scene-tile .st{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.1;margin-bottom:3px}
+.scene-tile .ss{font-family:var(--font-mono);font-size:10px;color:var(--pcb);letter-spacing:.04em}
+
+/* QUICK REF TABLE */
+.qref{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+.qref table{border-collapse:collapse;width:100%;font-size:13px}
+.qref th{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);padding:7px 12px;border-bottom:1px solid var(--line)}
+.qref td{padding:7px 12px;border-bottom:1px solid var(--line)}
+.qref tr:last-child td{border-bottom:0}
+.qref td.k{font-family:var(--font-mono);font-weight:600;white-space:nowrap;color:var(--pcb)}
+.qref tr.hit td{background:var(--pcb-soft)}
+
+/* FOOTER */
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;font-family:var(--font-mono)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="hero-eyebrow">Personal Knowledge Base</div>
+  <h1>My<br><span>Wiki</span></h1>
+  <p class="hero-desc">DJI Osmo Pocket 3 を使いこなすための個人ナレッジベース。設定・機材・撮影技法を体系的にまとめています。</p>
+  <div class="hero-meta">LAST UPDATED: 2025 &nbsp;·&nbsp; 4 ARTICLES &nbsp;·&nbsp; OSMO POCKET 3</div>
+</header>
+
+<!-- ARTICLES -->
+<div class="sec-head">
+  <h2>記事一覧</h2>
+  <span class="count">4 ARTICLES</span>
+</div>
+
+<div class="cards">
+
+  <a class="card" href="pocket3-scene-wiki.html">
+    <div class="card-num">01</div>
+    <div class="card-body">
+      <div class="card-tag">Scene Guide · Wiki</div>
+      <div class="card-title">シーン別超詳細設定集</div>
+      <div class="card-desc">8シーンそれぞれの最適設定を背景理由・操作手順・トラブルシュートまで網羅したwikiスタイル記事。</div>
+      <div class="card-chips">
+        <span class="chip">Vlog</span>
+        <span class="chip">旅行・風景</span>
+        <span class="chip">スポーツ</span>
+        <span class="chip">夜景</span>
+        <span class="chip">インタビュー</span>
+        <span class="chip">タイムラプス</span>
+        <span class="chip">スロー</span>
+        <span class="chip">雨天</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="card" href="pocket3-manual.html">
+    <div class="card-num">02</div>
+    <div class="card-body">
+      <div class="card-tag">Complete Manual</div>
+      <div class="card-title">超詳細説明書</div>
+      <div class="card-desc">スペック・操作・全撮影モード・カラープロファイル・スタビライザー・音声・アクセサリーを網羅した完全マニュアル。</div>
+      <div class="card-chips">
+        <span class="chip">14セクション</span>
+        <span class="chip">FAQ付き</span>
+        <span class="chip">部品図</span>
+        <span class="chip">保守スケジュール</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="card" href="pocket3-settings.html">
+    <div class="card-num">03</div>
+    <div class="card-body">
+      <div class="card-tag">Quick Settings</div>
+      <div class="card-title">撮影シーン別オススメ設定</div>
+      <div class="card-desc">6シーンの設定をコンパクトにまとめたクイックリファレンス。180°シャッター則・SDカード比較・Mac取込手順付き。</div>
+      <div class="card-chips">
+        <span class="chip">6シーン</span>
+        <span class="chip">NDフィルター表</span>
+        <span class="chip">Mac連携</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+  <a class="card" href="microsd-spec-guide.html">
+    <div class="card-num">04</div>
+    <div class="card-body">
+      <div class="card-tag">Hardware Guide</div>
+      <div class="card-title">microSD 全規格完全リスト</div>
+      <div class="card-desc">SD規格の歴史と全バス速度クラスを体系化。Pocket 3 に適合するカードの選び方・メルカリ購入時の注意点も解説。</div>
+      <div class="card-chips">
+        <span class="chip">規格比較表</span>
+        <span class="chip">V30/U3/A2</span>
+        <span class="chip">偽物対策</span>
+        <span class="chip">メルカリ購入術</span>
+      </div>
+    </div>
+    <div class="card-arrow">→</div>
+  </a>
+
+</div>
+
+<!-- SCENE QUICK NAV -->
+<div class="sec-head">
+  <h2>シーン早見き</h2>
+  <span class="count">8 SCENES</span>
+</div>
+<div class="scene-grid">
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s1">
+    <span class="ic">🚶</span>
+    <div class="st">Vlog・街歩き</div>
+    <div class="ss">4K 30fps · Normal · ND8</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s2">
+    <span class="ic">🏔</span>
+    <div class="st">旅行・風景</div>
+    <div class="ss">4K 30fps · D-Log M · ND16</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s3">
+    <span class="ic">🏄</span>
+    <div class="st">スポーツ</div>
+    <div class="ss">4K 60fps · SS 1/500</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s4">
+    <span class="ic">🌃</span>
+    <div class="st">夜景・暗所</div>
+    <div class="ss">4K 24fps · ISO 手動</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s5">
+    <span class="ic">🎙</span>
+    <div class="st">インタビュー</div>
+    <div class="ss">4K 24fps · DJI Mic 2</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s6">
+    <span class="ic">⏱</span>
+    <div class="st">タイムラプス</div>
+    <div class="ss">露出・WB 手動固定</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s7">
+    <span class="ic">⏩</span>
+    <div class="st">スローモーション</div>
+    <div class="ss">1080p 240fps · 8×</div>
+  </a>
+  <a class="scene-tile" href="pocket3-scene-wiki.html#s8">
+    <span class="ic">🌧</span>
+    <div class="st">雨天・悪条件</div>
+    <div class="ss">防水ケース必須</div>
+  </a>
+</div>
+
+<!-- QUICK REF -->
+<div class="sec-head">
+  <h2>180° シャッター則</h2>
+  <span class="count">QUICK REF</span>
+</div>
+<div class="qref">
+  <table>
+    <thead><tr><th>fps</th><th>推奨 SS</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td class="k">24 fps</td><td>1/50 s</td><td>映画的ルック・夜景・インタビュー</td></tr>
+      <tr class="hit"><td class="k">30 fps</td><td>1/60 s</td><td>日常 Vlog・旅行・標準</td></tr>
+      <tr><td class="k">60 fps</td><td>1/120 s</td><td>スポーツ・スムーズ映像</td></tr>
+      <tr><td class="k">120 fps</td><td>1/240 s</td><td>スロー 4×</td></tr>
+      <tr><td class="k">240 fps</td><td>1/480 s</td><td>スロー 8×（最大）</td></tr>
+    </tbody>
+  </table>
+</div>
+
+</div><!-- /wrap -->
+<footer>
+  <div class="wrap">
+    My Wiki — DJI Osmo Pocket 3 &nbsp;·&nbsp; mikiyan1978 &nbsp;·&nbsp; <a href="https://www.dji.com/osmo-pocket-3" target="_blank" rel="noopener" style="color:var(--pcb)">DJI 公式</a>
+  </div>
+</footer>
+</body>
+</html>
