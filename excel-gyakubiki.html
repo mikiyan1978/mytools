@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel逆引き辞典</title>
+<style>
+  body { font-family: -apple-system, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+  header { position: sticky; top: 0; background: #305496; color: #fff; padding: 12px 16px; z-index: 10; }
+  header h1 { font-size: 18px; margin: 0 0 8px; }
+  .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+  .controls input, .controls select { font-size: 16px; padding: 8px; border: none; border-radius: 6px; }
+  .controls input { flex: 1; min-width: 180px; }
+  main { padding: 12px; }
+  .count { font-size: 13px; color: #555; margin: 4px 2px 10px; }
+  table { border-collapse: collapse; width: 100%; background: #fff; }
+  th, td { border: 1px solid #cfd4dc; padding: 8px; font-size: 14px; vertical-align: top; text-align: left; }
+  th { background: #305496; color: #fff; position: sticky; top: 108px; }
+  td.cat { font-weight: bold; white-space: nowrap; background: #eef2f9; }
+  td.func { font-weight: bold; white-space: nowrap; }
+  td.ex { font-family: "SF Mono", Consolas, monospace; font-size: 13px; word-break: break-all; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  tr:nth-child(even) td.cat { background: #e6ecf6; }
+  tr.hidden { display: none; }
+  @media (max-width: 640px) { th { top: 146px; } td, th { font-size: 13px; padding: 6px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Excel逆引き辞典</h1>
+  <div class="controls">
+    <input id="q" type="search" placeholder="キーワード検索（例：数える、月、重複）">
+    <select id="cat"><option value="">すべてのカテゴリ</option><option value="集計">集計</option><option value="検索・照合">検索・照合</option><option value="条件分岐">条件分岐</option><option value="日付・時刻">日付・時刻</option><option value="文字列">文字列</option><option value="数学・端数">数学・端数</option><option value="重複・抽出">重複・抽出</option><option value="表示・書式">表示・書式</option><option value="入力・操作">入力・操作</option><option value="集計表・その他">集計表・その他</option></select>
+  </div>
+</header>
+<main>
+  <div class="count" id="count"></div>
+  <table>
+    <thead><tr><th>カテゴリ</th><th>やりたいこと</th><th>関数・操作</th><th>書き方・例</th><th>ポイント</th></tr></thead>
+    <tbody id="tbody">
+<tr><td class="cat">集計</td><td>範囲の合計を出す</td><td class="func">SUM</td><td class="ex">=SUM(B2:B31)</td><td>列全体なら =SUM(B:B) でも可</td></tr>
+<tr><td class="cat">集計</td><td>平均を出す</td><td class="func">AVERAGE</td><td class="ex">=AVERAGE(B2:B31)</td><td>空白は数に入らない。0は数に入る</td></tr>
+<tr><td class="cat">集計</td><td>数字が入っているセルを数える</td><td class="func">COUNT</td><td class="ex">=COUNT(B2:B31)</td><td>文字は数えない</td></tr>
+<tr><td class="cat">集計</td><td>空白でないセルを数える（件数）</td><td class="func">COUNTA</td><td class="ex">=COUNTA(A2:A31)</td><td>文字でも数える。名簿の人数などに</td></tr>
+<tr><td class="cat">集計</td><td>空白セルを数える</td><td class="func">COUNTBLANK</td><td class="ex">=COUNTBLANK(B2:B31)</td><td></td></tr>
+<tr><td class="cat">集計</td><td>最大値・最小値を出す</td><td class="func">MAX / MIN</td><td class="ex">=MAX(B2:B31) / =MIN(B2:B31)</td><td></td></tr>
+<tr><td class="cat">集計</td><td>○の数を数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(C2:C31,&quot;○&quot;)</td><td>巡回の安全チェック集計にそのまま使える</td></tr>
+<tr><td class="cat">集計</td><td>×と△の数を別々に数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(C2:C31,&quot;×&quot;) / =COUNTIF(C2:C31,&quot;△&quot;)</td><td>条件の文字を変えるだけ</td></tr>
+<tr><td class="cat">集計</td><td>「以上」「未満」で数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(B2:B31,&quot;&gt;=100&quot;)</td><td>比較は &quot; &quot; で囲む。&quot;&gt;=&quot;&amp;A1 のようにセル参照も可</td></tr>
+<tr><td class="cat">集計</td><td>特定の現場だけ数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(A2:A31,&quot;○○現場&quot;)</td><td>部分一致は &quot;*○○*&quot; と書く</td></tr>
+<tr><td class="cat">集計</td><td>条件が2つ以上で数える</td><td class="func">COUNTIFS</td><td class="ex">=COUNTIFS(A2:A31,&quot;○○現場&quot;,C2:C31,&quot;×&quot;)</td><td>条件は（範囲,条件）の組で並べる</td></tr>
+<tr><td class="cat">集計</td><td>条件に合うものだけ合計する</td><td class="func">SUMIF</td><td class="ex">=SUMIF(A2:A31,&quot;○○現場&quot;,B2:B31)</td><td>（条件の範囲, 条件, 合計の範囲）</td></tr>
+<tr><td class="cat">集計</td><td>条件が2つ以上で合計する</td><td class="func">SUMIFS</td><td class="ex">=SUMIFS(D2:D31,A2:A31,&quot;○○現場&quot;,B2:B31,&quot;&gt;=2026/12/1&quot;)</td><td>合計の範囲が先頭に来る（SUMIFと順番が逆）</td></tr>
+<tr><td class="cat">集計</td><td>月ごとに合計する</td><td class="func">SUMIFS + 日付条件</td><td class="ex">=SUMIFS(D:D,B:B,&quot;&gt;=2026/12/1&quot;,B:B,&quot;&lt;2027/1/1&quot;)</td><td>「その月1日以上、翌月1日未満」が確実</td></tr>
+<tr><td class="cat">集計</td><td>画面に見えている行だけ合計する</td><td class="func">SUBTOTAL</td><td class="ex">=SUBTOTAL(9,B2:B31)</td><td>フィルターで絞ったとき用。9=合計、3=件数</td></tr>
+<tr><td class="cat">集計</td><td>平均（条件つき）</td><td class="func">AVERAGEIF</td><td class="ex">=AVERAGEIF(A2:A31,&quot;○○現場&quot;,B2:B31)</td><td></td></tr>
+<tr><td class="cat">検索・照合</td><td>表から値を探して持ってくる</td><td class="func">XLOOKUP</td><td class="ex">=XLOOKUP(A2,マスタ!A:A,マスタ!B:B)</td><td>新しいExcelならこちら。見つからない時の値は第6引数</td></tr>
+<tr><td class="cat">検索・照合</td><td>表から値を探す（旧定番）</td><td class="func">VLOOKUP</td><td class="ex">=VLOOKUP(A2,マスタ!$A:$B,2,FALSE)</td><td>探す列は表の左端が必須。FALSE=完全一致</td></tr>
+<tr><td class="cat">検索・照合</td><td>左側の列も探せる汎用検索</td><td class="func">INDEX + MATCH</td><td class="ex">=INDEX(B:B,MATCH(A2,C:C,0))</td><td>VLOOKUPで困ったらこちら</td></tr>
+<tr><td class="cat">検索・照合</td><td>値が表の何行目にあるか知る</td><td class="func">MATCH</td><td class="ex">=MATCH(&quot;○○現場&quot;,A:A,0)</td><td>0=完全一致</td></tr>
+<tr><td class="cat">検索・照合</td><td>見つからない時のエラー表示を消す</td><td class="func">IFERROR</td><td class="ex">=IFERROR(XLOOKUP(...),&quot;なし&quot;)</td><td>エラー時に表示する文字を指定できる</td></tr>
+<tr><td class="cat">検索・照合</td><td>2つの表の差（片方にだけあるもの）を探す</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(相手の範囲,自分の値)=0 なら相手に無い</td><td>条件付き書式と組み合わせると色で分かる</td></tr>
+<tr><td class="cat">条件分岐</td><td>条件で表示を変える</td><td class="func">IF</td><td class="ex">=IF(B2&gt;=80,&quot;合格&quot;,&quot;不合格&quot;)</td><td>条件が3つ以上なら入れ子かIFS</td></tr>
+<tr><td class="cat">条件分岐</td><td>条件を複数並べて判定する</td><td class="func">IFS</td><td class="ex">=IFS(B2&gt;=90,&quot;A&quot;,B2&gt;=70,&quot;B&quot;,TRUE,&quot;C&quot;)</td><td>上から順に判定。最後は TRUE で受け皿</td></tr>
+<tr><td class="cat">条件分岐</td><td>○なら1、×なら0のように点数化</td><td class="func">IF</td><td class="ex">=IF(C2=&quot;○&quot;,1,0)</td><td>合計すれば○の点数になる</td></tr>
+<tr><td class="cat">条件分岐</td><td>両方の条件を満たすか判定</td><td class="func">AND / OR</td><td class="ex">=IF(AND(B2&gt;=60,C2&gt;=60),&quot;OK&quot;,&quot;NG&quot;)</td><td>AND=両方、OR=どちらか</td></tr>
+<tr><td class="cat">条件分岐</td><td>空白なら何もしない</td><td class="func">IF + &quot;&quot;</td><td class="ex">=IF(A2=&quot;&quot;,&quot;&quot;,計算式)</td><td>未入力行にエラーや0を出さない</td></tr>
+<tr><td class="cat">条件分岐</td><td>値に応じて文字を切り替える</td><td class="func">SWITCH</td><td class="ex">=SWITCH(A2,1,&quot;月&quot;,2,&quot;火&quot;,&quot;その他&quot;)</td><td>コード→名称の変換に便利</td></tr>
+<tr><td class="cat">日付・時刻</td><td>今日の日付を自動で入れる</td><td class="func">TODAY</td><td class="ex">=TODAY()</td><td>開くたびに更新される</td></tr>
+<tr><td class="cat">日付・時刻</td><td>今の日時を入れる</td><td class="func">NOW</td><td class="ex">=NOW()</td><td>時刻まで必要なとき</td></tr>
+<tr><td class="cat">日付・時刻</td><td>日付から年・月・日を取り出す</td><td class="func">YEAR / MONTH / DAY</td><td class="ex">=MONTH(B2)</td><td>月別集計の判定に</td></tr>
+<tr><td class="cat">日付・時刻</td><td>月末の日付を求める</td><td class="func">EOMONTH</td><td class="ex">=EOMONTH(B2,0)</td><td>0=その月の月末、1=翌月末</td></tr>
+<tr><td class="cat">日付・時刻</td><td>○か月後の日付</td><td class="func">EDATE</td><td class="ex">=EDATE(B2,3)</td><td>月単位の加減算</td></tr>
+<tr><td class="cat">日付・時刻</td><td>2つの日付の差（日数）</td><td class="func">引き算 / DATEDIF</td><td class="ex">=B2-A2 / =DATEDIF(A2,B2,&quot;D&quot;)</td><td>DATEDIFは &quot;Y&quot;=年数、&quot;M&quot;=月数も可</td></tr>
+<tr><td class="cat">日付・時刻</td><td>平日だけ数える（営業日）</td><td class="func">NETWORKDAYS</td><td class="ex">=NETWORKDAYS(A2,B2,祝日リスト)</td><td>土日を除く。祝日リストは任意</td></tr>
+<tr><td class="cat">日付・時刻</td><td>曜日を表示する</td><td class="func">TEXT</td><td class="ex">=TEXT(B2,&quot;aaa&quot;)</td><td>&quot;aaaa&quot;=月曜日、&quot;ddd&quot;=Mon</td></tr>
+<tr><td class="cat">日付・時刻</td><td>日付を「2026年12月4日」形式にする</td><td class="func">TEXT</td><td class="ex">=TEXT(B2,&quot;yyyy年m月d日&quot;)</td><td>文字として整形される点に注意</td></tr>
+<tr><td class="cat">日付・時刻</td><td>年月を「2026/12」とまとめる</td><td class="func">TEXT</td><td class="ex">=TEXT(B2,&quot;yyyy/mm&quot;)</td><td>月次まとめの見出しに</td></tr>
+<tr><td class="cat">文字列</td><td>文字をつなげる</td><td class="func">TEXTJOIN / &amp;</td><td class="ex">=TEXTJOIN(&quot; &quot;,TRUE,A2,B2)</td><td>&amp; でも可。TEXTJOINは区切りと空白無視が便利</td></tr>
+<tr><td class="cat">文字列</td><td>左から○文字取る</td><td class="func">LEFT</td><td class="ex">=LEFT(A2,3)</td><td>RIGHT=右から、MID=途中から</td></tr>
+<tr><td class="cat">文字列</td><td>文字数を数える</td><td class="func">LEN</td><td class="ex">=LEN(A2)</td><td>空白も1文字</td></tr>
+<tr><td class="cat">文字列</td><td>余分な空白を消す</td><td class="func">TRIM</td><td class="ex">=TRIM(A2)</td><td>全角空白は消えない場合あり</td></tr>
+<tr><td class="cat">文字列</td><td>文字を置き換える</td><td class="func">SUBSTITUTE</td><td class="ex">=SUBSTITUTE(A2,&quot;（株）&quot;,&quot;&quot;)</td><td>第3引数を &quot;&quot; にすると削除</td></tr>
+<tr><td class="cat">文字列</td><td>数値を3桁区切りの文字にする</td><td class="func">TEXT</td><td class="ex">=TEXT(B2,&quot;#,##0&quot;)</td><td>金額表示に。&quot;#,##0円&quot; も可</td></tr>
+<tr><td class="cat">文字列</td><td>大文字・小文字をそろえる</td><td class="func">UPPER / LOWER</td><td class="ex">=UPPER(A2)</td><td>半角化は ASC、全角化は JIS</td></tr>
+<tr><td class="cat">文字列</td><td>特定の文字の位置を探す</td><td class="func">FIND</td><td class="ex">=FIND(&quot;@&quot;,A2)</td><td>見つからないとエラー。SEARCHは大小区別なし</td></tr>
+<tr><td class="cat">数学・端数</td><td>四捨五入する</td><td class="func">ROUND</td><td class="ex">=ROUND(B2,0)</td><td>第2引数=小数桁。0で整数、-1で10の位</td></tr>
+<tr><td class="cat">数学・端数</td><td>切り捨て・切り上げ</td><td class="func">ROUNDDOWN / ROUNDUP</td><td class="ex">=ROUNDDOWN(B2,0)</td><td>INTは負数で挙動が違うので注意</td></tr>
+<tr><td class="cat">数学・端数</td><td>絶対値を取る</td><td class="func">ABS</td><td class="ex">=ABS(B2)</td><td>差額の大きさだけ見たいとき</td></tr>
+<tr><td class="cat">数学・端数</td><td>割り算の余り</td><td class="func">MOD</td><td class="ex">=MOD(B2,3)</td><td>交互の色付け判定などに</td></tr>
+<tr><td class="cat">数学・端数</td><td>順位をつける</td><td class="func">RANK</td><td class="ex">=RANK(B2,$B$2:$B$31,0)</td><td>0=大きい順。RANK.EQ が現行名</td></tr>
+<tr><td class="cat">重複・抽出</td><td>重複を取り除いた一覧を作る</td><td class="func">UNIQUE</td><td class="ex">=UNIQUE(A2:A31)</td><td>結果は自動で下に広がる（スピル）</td></tr>
+<tr><td class="cat">重複・抽出</td><td>条件に合う行だけ抜き出す</td><td class="func">FILTER</td><td class="ex">=FILTER(A2:D31,C2:C31=&quot;×&quot;)</td><td>×の指摘一覧を作るのに最適</td></tr>
+<tr><td class="cat">重複・抽出</td><td>並べ替えた結果を出す</td><td class="func">SORT</td><td class="ex">=SORT(A2:D31,2,-1)</td><td>第2引数=何列目、-1=降順</td></tr>
+<tr><td class="cat">重複・抽出</td><td>同じ値が何回出たか数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF($A$2:A2,A2)</td><td>範囲の片方だけ $ にすると「何回目の登場か」になる</td></tr>
+<tr><td class="cat">重複・抽出</td><td>重複データを見つける（操作）</td><td class="func">条件付き書式 → 重複する値</td><td class="ex">範囲選択 → ホーム → 条件付き書式 → セル強調 → 重複する値</td><td>色が付いた行が重複</td></tr>
+<tr><td class="cat">重複・抽出</td><td>重複行を削除する（操作）</td><td class="func">データ → 重複の削除</td><td class="ex">元の表が書き換わるので、コピーしてから実行が安全</td><td></td></tr>
+<tr><td class="cat">表示・書式</td><td>条件でセルの色を自動で変える</td><td class="func">条件付き書式</td><td class="ex">範囲選択 → ホーム → 条件付き書式 → 新しいルール</td><td>「数式を使用」で =C2=&quot;×&quot; とすると行ごと色付けも可</td></tr>
+<tr><td class="cat">表示・書式</td><td>数値のバーをセル内に表示</td><td class="func">条件付き書式 → データバー</td><td class="ex">報告書の見栄えが上がる</td><td></td></tr>
+<tr><td class="cat">表示・書式</td><td>0を表示しない</td><td class="func">表示形式</td><td class="ex">表示形式を #,##0;-#,##0; にする</td><td>設定 → 表示形式 → ユーザー定義</td></tr>
+<tr><td class="cat">表示・書式</td><td>単位を付けて表示（例：12件）</td><td class="func">表示形式</td><td class="ex">ユーザー定義で #,##0&quot;件&quot;</td><td>値は数値のままなので計算できる</td></tr>
+<tr><td class="cat">表示・書式</td><td>行を交互に色分けする</td><td class="func">テーブルとして書式設定</td><td class="ex">範囲選択 → ホーム → テーブルとして書式設定</td><td>フィルターと見出し固定も付いてくる</td></tr>
+<tr><td class="cat">表示・書式</td><td>先頭行を常に表示する</td><td class="func">ウィンドウ枠の固定</td><td class="ex">表示 → ウィンドウ枠の固定 → 先頭行の固定</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>ドロップダウンで選べるようにする</td><td class="func">データの入力規則（リスト）</td><td class="ex">データ → データの入力規則 → リスト → ○,△,×</td><td>○△×の入力ミス防止に最適</td></tr>
+<tr><td class="cat">入力・操作</td><td>連続データを一気に入れる</td><td class="func">フラッシュフィル</td><td class="ex">データ → フラッシュフィル（Ctrl+E）</td><td>1行目に例を書くと規則を推測して埋める</td></tr>
+<tr><td class="cat">入力・操作</td><td>同じ値をまとめて置き換える</td><td class="func">置換</td><td class="ex">Ctrl+H</td><td>検索と置換。ワイルドカード * も使える</td></tr>
+<tr><td class="cat">入力・操作</td><td>コピーしても参照をずらさない</td><td class="func">絶対参照 $</td><td class="ex">数式内で F4 キーを押すと $ が付く</td><td>$A$1=列も行も固定</td></tr>
+<tr><td class="cat">入力・操作</td><td>行と列を入れ替えて貼る</td><td class="func">形式を選択して貼り付け</td><td class="ex">コピー → 右クリック → 形式を選択して貼り付け → 行/列の入れ替え</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>数式ではなく値だけ貼る</td><td class="func">形式を選択して貼り付け（値）</td><td class="ex">Ctrl+C → Alt+E,S,V（または右クリックの値アイコン）</td><td>提出用に数式を消すとき</td></tr>
+<tr><td class="cat">入力・操作</td><td>表全体を一瞬で選ぶ</td><td class="func">ショートカット</td><td class="ex">表内で Ctrl+A / 端まで Ctrl+Shift+矢印</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>シートをコピーする</td><td class="func">シート操作</td><td class="ex">シート見出しを Ctrl+ドラッグ</td><td>月ごとのシート複製に</td></tr>
+<tr><td class="cat">集計表・その他</td><td>縦横の集計表を自動で作る</td><td class="func">ピボットテーブル</td><td class="ex">挿入 → ピボットテーブル → 行に現場名、値に件数</td><td>月次まとめの下ごしらえに最適</td></tr>
+<tr><td class="cat">集計表・その他</td><td>割合（構成比）を出す</td><td class="func">割り算 + %表示</td><td class="ex">=B2/SUM($B$2:$B$31) → %表示</td><td>分母を $ で固定するのがコツ</td></tr>
+<tr><td class="cat">集計表・その他</td><td>前月比を出す</td><td class="func">割り算</td><td class="ex">=今月/前月-1 → %表示</td><td>+5% のように表示される</td></tr>
+<tr><td class="cat">集計表・その他</td><td>対応率（済÷全体）を出す</td><td class="func">COUNTIF の割り算</td><td class="ex">=COUNTIF(状態範囲,&quot;対応済&quot;)/COUNTA(状態範囲)</td><td>巡回の対応率集計にそのまま使える</td></tr>
+<tr><td class="cat">集計表・その他</td><td>印刷で見出し行を全ページに出す</td><td class="func">印刷タイトル</td><td class="ex">ページレイアウト → 印刷タイトル → タイトル行</td><td></td></tr>
+<tr><td class="cat">集計表・その他</td><td>改ページ位置を調整する</td><td class="func">改ページプレビュー</td><td class="ex">表示 → 改ページプレビュー で青線をドラッグ</td><td></td></tr>
+    </tbody>
+  </table>
+</main>
+<script>
+  const q = document.getElementById('q');
+  const cat = document.getElementById('cat');
+  const rowsEl = Array.from(document.querySelectorAll('#tbody tr'));
+  const count = document.getElementById('count');
+  function apply() {
+    const kw = q.value.trim().toLowerCase();
+    const c = cat.value;
+    let n = 0;
+    rowsEl.forEach(tr => {
+      const tds = tr.children;
+      const okCat = !c || tds[0].textContent === c;
+      const okKw = !kw || tr.textContent.toLowerCase().includes(kw);
+      const show = okCat && okKw;
+      tr.classList.toggle('hidden', !show);
+      if (show) n++;
+    });
+    count.textContent = n + ' 件 / 全 ' + rowsEl.length + ' 件';
+  }
+  q.addEventListener('input', apply);
+  cat.addEventListener('change', apply);
+  apply();
+</script>
+</body>
+</html>
