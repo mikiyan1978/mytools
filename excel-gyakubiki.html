@@ -30,7 +30,7 @@
   <h1>Excel逆引き辞典</h1>
   <div class="controls">
     <input id="q" type="search" placeholder="キーワード検索（例：数える、月、重複）">
-    <select id="cat"><option value="">すべてのカテゴリ</option><option value="集計">集計</option><option value="検索・照合">検索・照合</option><option value="条件分岐">条件分岐</option><option value="日付・時刻">日付・時刻</option><option value="文字列">文字列</option><option value="数学・端数">数学・端数</option><option value="重複・抽出">重複・抽出</option><option value="表示・書式">表示・書式</option><option value="入力・操作">入力・操作</option><option value="集計表・その他">集計表・その他</option></select>
+    <select id="cat"><option value="">すべてのカテゴリ</option><option value="集計">集計</option><option value="検索・照合">検索・照合</option><option value="条件分岐">条件分岐</option><option value="日付・時刻">日付・時刻</option><option value="文字列">文字列</option><option value="数学・端数">数学・端数</option><option value="重複・抽出">重複・抽出</option><option value="表示・書式">表示・書式</option><option value="入力・操作">入力・操作</option><option value="集計表・その他">集計表・その他</option><option value="統計">統計</option><option value="グラフ">グラフ</option><option value="印刷">印刷</option><option value="保護・共有">保護・共有</option><option value="エラー対処">エラー対処</option><option value="実務ワザ">実務ワザ</option></select>
   </div>
 </header>
 <main>
@@ -115,6 +115,90 @@
 <tr><td class="cat">集計表・その他</td><td>対応率（済÷全体）を出す</td><td class="func">COUNTIF の割り算</td><td class="ex">=COUNTIF(状態範囲,&quot;対応済&quot;)/COUNTA(状態範囲)</td><td>巡回の対応率集計にそのまま使える</td></tr>
 <tr><td class="cat">集計表・その他</td><td>印刷で見出し行を全ページに出す</td><td class="func">印刷タイトル</td><td class="ex">ページレイアウト → 印刷タイトル → タイトル行</td><td></td></tr>
 <tr><td class="cat">集計表・その他</td><td>改ページ位置を調整する</td><td class="func">改ページプレビュー</td><td class="ex">表示 → 改ページプレビュー で青線をドラッグ</td><td></td></tr>
+<tr><td class="cat">集計</td><td>中央値（真ん中の値）を出す</td><td class="func">MEDIAN</td><td class="ex">=MEDIAN(B2:B31)</td><td>平均と違い、外れ値に引っ張られない</td></tr>
+<tr><td class="cat">集計</td><td>一番よく出る値を出す</td><td class="func">MODE</td><td class="ex">=MODE(B2:B31)</td><td></td></tr>
+<tr><td class="cat">集計</td><td>小さい方から○番目の値</td><td class="func">SMALL / LARGE</td><td class="ex">=SMALL(B2:B31,2) / =LARGE(B2:B31,2)</td><td>2番目に小さい／大きい</td></tr>
+<tr><td class="cat">集計</td><td>累計（ running 合計）を出す</td><td class="func">SUM + 複合参照</td><td class="ex">=SUM($B$2:B2)</td><td>下にコピーすると範囲が広がっていく</td></tr>
+<tr><td class="cat">集計</td><td>単価×数量を一気に合計する</td><td class="func">SUMPRODUCT</td><td class="ex">=SUMPRODUCT(B2:B31,C2:C31)</td><td>作業列なしで掛け算の合計が出る</td></tr>
+<tr><td class="cat">集計</td><td>ランダムな数字を出す</td><td class="func">RANDBETWEEN</td><td class="ex">=RANDBETWEEN(1,100)</td><td>再計算のたびに変わる</td></tr>
+<tr><td class="cat">集計</td><td>条件に合うもの「以外」を数える</td><td class="func">COUNTIF</td><td class="ex">=COUNTIF(C2:C31,&quot;&lt;&gt;○&quot;)</td><td>&lt;&gt; は「等しくない」</td></tr>
+<tr><td class="cat">集計</td><td>部分一致で数える（〜を含む）</td><td class="func">COUNTIF + ワイルドカード</td><td class="ex">=COUNTIF(A2:A31,&quot;*工業*&quot;)</td><td>* は何でもいい文字列</td></tr>
+<tr><td class="cat">集計</td><td>今月の分だけ数える</td><td class="func">COUNTIFS + EOMONTH</td><td class="ex">=COUNTIFS(B:B,&quot;&gt;&quot;&amp;EOMONTH(TODAY(),-1),B:B,&quot;&lt;=&quot;&amp;EOMONTH(TODAY(),0))</td><td>月初と月末を EOMONTH で作る</td></tr>
+<tr><td class="cat">集計</td><td>2条件で合計（作業列なし）</td><td class="func">SUMPRODUCT</td><td class="ex">=SUMPRODUCT((A2:A31=&quot;○○現場&quot;)*(C2:C31=&quot;×&quot;)*D2:D31)</td><td>条件は 1/0 になって掛け算される</td></tr>
+<tr><td class="cat">検索・照合</td><td>横方向の表から探す</td><td class="func">HLOOKUP / XLOOKUP</td><td class="ex">=HLOOKUP(A2,$B$1:$Z$2,2,FALSE)</td><td>XLOOKUP は行方向もそのまま探せる</td></tr>
+<tr><td class="cat">検索・照合</td><td>2つの条件で探す</td><td class="func">INDEX + MATCH（配列）</td><td class="ex">=INDEX(D:D,MATCH(1,(A:A=&quot;○○現場&quot;)*(B:B=&quot;担当&quot;),0))</td><td>Ctrl+Shift+Enter が必要な場合あり。XLOOKUP の連結キーでも可</td></tr>
+<tr><td class="cat">検索・照合</td><td>列の一番下の値を取得する</td><td class="func">LOOKUP</td><td class="ex">=LOOKUP(2,1/(A:A&lt;&gt;&quot;&quot;),A:A)</td><td>最終行の値（最終更新日など）に</td></tr>
+<tr><td class="cat">検索・照合</td><td>セルの行番号・列番号を出す</td><td class="func">ROW / COLUMN</td><td class="ex">=ROW(A5) → 5</td><td>連番づくりに =ROW()-1 など</td></tr>
+<tr><td class="cat">検索・照合</td><td>シート名を数式で組み立てる</td><td class="func">INDIRECT</td><td class="ex">=INDIRECT(A2&amp;&quot;!B3&quot;)</td><td>月別シートから値を引くときに</td></tr>
+<tr><td class="cat">検索・照合</td><td>基準セルから○行ずらした値</td><td class="func">OFFSET</td><td class="ex">=OFFSET(A1,2,1)</td><td>再計算が多いと重くなるので多用注意</td></tr>
+<tr><td class="cat">条件分岐</td><td>番号で結果を選ぶ</td><td class="func">CHOOSE</td><td class="ex">=CHOOSE(A2,&quot;月&quot;,&quot;火&quot;,&quot;水&quot;)</td><td>IF の入れ子より読みやすい</td></tr>
+<tr><td class="cat">条件分岐</td><td>エラーなら 0 にする</td><td class="func">IFERROR</td><td class="ex">=IFERROR(B2/C2,0)</td><td>割り算の #DIV/0! 対策</td></tr>
+<tr><td class="cat">条件分岐</td><td>数値かどうか調べる</td><td class="func">ISNUMBER / ISTEXT</td><td class="ex">=IF(ISNUMBER(B2),&quot;数値&quot;,&quot;文字&quot;)</td><td>見た目が数字でも文字のことがある</td></tr>
+<tr><td class="cat">条件分岐</td><td>空白かどうか調べる</td><td class="func">ISBLANK</td><td class="ex">=IF(ISBLANK(B2),&quot;未入力&quot;,&quot;&quot;)</td><td></td></tr>
+<tr><td class="cat">日付・時刻</td><td>年齢を計算する</td><td class="func">DATEDIF</td><td class="ex">=DATEDIF(A2,TODAY(),&quot;Y&quot;)</td><td>誕生日セルと今日で満年齢</td></tr>
+<tr><td class="cat">日付・時刻</td><td>月初の日付を求める</td><td class="func">DATE</td><td class="ex">=DATE(YEAR(B2),MONTH(B2),1)</td><td>EOMONTH(B2,-1)+1 でも同じ</td></tr>
+<tr><td class="cat">日付・時刻</td><td>○営業日後の日付</td><td class="func">WORKDAY</td><td class="ex">=WORKDAY(B2,5,祝日リスト)</td><td>土日祝を除いて数える</td></tr>
+<tr><td class="cat">日付・時刻</td><td>土日かどうか判定する</td><td class="func">WEEKDAY</td><td class="ex">=IF(WEEKDAY(B2,2)&gt;=6,&quot;休日&quot;,&quot;平日&quot;)</td><td>種別2で月曜=1〜日曜=7</td></tr>
+<tr><td class="cat">日付・時刻</td><td>時刻の差を「時間」で出す</td><td class="func">引き算 ×24</td><td class="ex">=(B2-A2)*24</td><td>時刻は1日=1の小数。×24で時間になる</td></tr>
+<tr><td class="cat">日付・時刻</td><td>分を「1:30」の形で見せる</td><td class="func">TIME + 表示形式</td><td class="ex">=TIME(0,B2,0) → 表示形式 h:mm</td><td>90分なら 1:30 と表示される</td></tr>
+<tr><td class="cat">日付・時刻</td><td>今日の日付を一発入力（操作）</td><td class="func">ショートカット</td><td class="ex">Ctrl+; （セミコロン）</td><td>NOW の時刻版は Ctrl+:</td></tr>
+<tr><td class="cat">文字列</td><td>番号を 001 のように桁揃えする</td><td class="func">TEXT</td><td class="ex">=TEXT(B2,&quot;000&quot;)</td><td>3桁で0埋め。文字として返る</td></tr>
+<tr><td class="cat">文字列</td><td>カンマ区切りを列に分ける（操作）</td><td class="func">データ → 区切り位置</td><td class="ex">範囲選択 → データ → 区切り位置 → カンマ</td><td>関数なら TEXTSPLIT(A2,&quot;,&quot;)</td></tr>
+<tr><td class="cat">文字列</td><td>セル内で改行する（操作）</td><td class="func">Alt+Enter</td><td class="ex">入力中に Alt+Enter。数式では CHAR(10)</td><td>折り返し表示をONにする</td></tr>
+<tr><td class="cat">文字列</td><td>「@」より前だけ取り出す</td><td class="func">LEFT + FIND</td><td class="ex">=LEFT(A2,FIND(&quot;@&quot;,A2)-1)</td><td>メールアドレスの前半など</td></tr>
+<tr><td class="cat">文字列</td><td>全角を半角にそろえる</td><td class="func">ASC / JIS</td><td class="ex">=ASC(A2) / =JIS(A2)</td><td>カタカナや英数字の表記ゆれ対策</td></tr>
+<tr><td class="cat">文字列</td><td>頭の 0 が消えないようにする</td><td class="func">表示形式 / &#x27;</td><td class="ex">表示形式を 00000 にする、または先頭に &#x27; を付ける</td><td>郵便番号・コード類に</td></tr>
+<tr><td class="cat">文字列</td><td>同じ文字を繰り返す</td><td class="func">REPT</td><td class="ex">=REPT(&quot;■&quot;,B2)</td><td>簡易グラフ（インセルバー）に使える</td></tr>
+<tr><td class="cat">文字列</td><td>文字列を数値に直す</td><td class="func">VALUE</td><td class="ex">=VALUE(A2)</td><td>左寄せの数字（文字扱い）を計算できるように</td></tr>
+<tr><td class="cat">数学・端数</td><td>100円単位で四捨五入する</td><td class="func">MROUND</td><td class="ex">=MROUND(B2,100)</td><td>分析ツール不要の現行Excelで使える</td></tr>
+<tr><td class="cat">数学・端数</td><td>○単位で切り上げる</td><td class="func">CEILING</td><td class="ex">=CEILING(B2,10)</td><td>10単位なら CEILING(B2,10)。切り捨て版は FLOOR</td></tr>
+<tr><td class="cat">数学・端数</td><td>平方根・べき乗</td><td class="func">SQRT / POWER</td><td class="ex">=SQRT(B2) / =POWER(B2,2)</td><td>^ 演算子でも可： =B2^2</td></tr>
+<tr><td class="cat">数学・端数</td><td>税込から税抜・税額を出す</td><td class="func">INT / 割り算</td><td class="ex">税抜 =INT(B2/1.1)、税額 =B2-税抜</td><td>10%の場合。8%は 1.08</td></tr>
+<tr><td class="cat">統計</td><td>ばらつき（標準偏差）を出す</td><td class="func">STDEV.S</td><td class="ex">=STDEV.S(B2:B31)</td><td>標本なら .S、全体なら .P</td></tr>
+<tr><td class="cat">統計</td><td>上位25%の境目の値</td><td class="func">PERCENTILE</td><td class="ex">=PERCENTILE(B2:B31,0.75)</td><td>中央値は 0.5</td></tr>
+<tr><td class="cat">統計</td><td>2つの並びの関係の強さ</td><td class="func">CORREL</td><td class="ex">=CORREL(B2:B31,C2:C31)</td><td>1に近いほど関係が強い（目安）</td></tr>
+<tr><td class="cat">重複・抽出</td><td>上位○件だけ抜き出す</td><td class="func">TAKE + SORT</td><td class="ex">=TAKE(SORT(A2:D31,4,-1),3)</td><td>大きい順に並べて先頭3件</td></tr>
+<tr><td class="cat">重複・抽出</td><td>横に広がった結果を1列にまとめる</td><td class="func">TOCOL</td><td class="ex">=TOCOL(A2:C10)</td><td>スピル系。空白を除く引数あり</td></tr>
+<tr><td class="cat">グラフ</td><td>棒グラフ・折れ線グラフを作る（操作）</td><td class="func">挿入 → グラフ</td><td class="ex">表を選択 → 挿入 → おすすめグラフ</td><td>見出しごと選択すると系列名が付く</td></tr>
+<tr><td class="cat">グラフ</td><td>単位の違う系列を第2軸にする（操作）</td><td class="func">グラフ書式</td><td class="ex">系列を右クリック → 系列の書式設定 → 第2軸</td><td>件数と金額を同じグラフに</td></tr>
+<tr><td class="cat">グラフ</td><td>グラフに数値ラベルを出す（操作）</td><td class="func">データラベル</td><td class="ex">グラフ要素（＋）→ データラベル</td><td></td></tr>
+<tr><td class="cat">グラフ</td><td>セル内にミニグラフを入れる</td><td class="func">スパークライン</td><td class="ex">挿入 → スパークライン（折れ線）</td><td>行ごとの推移を一覧で見せたいとき</td></tr>
+<tr><td class="cat">グラフ</td><td>傾向線（近似曲線）を引く（操作）</td><td class="func">グラフ要素 → 近似曲線</td><td class="ex">散布図・折れ線で使える</td><td></td></tr>
+<tr><td class="cat">表示・書式</td><td>上位3件だけ色を付ける</td><td class="func">条件付き書式 → 上位/下位ルール</td><td class="ex">範囲選択 → 条件付き書式 → 上位/下位ルール → 上位10項目</td><td>件数は変更できる</td></tr>
+<tr><td class="cat">表示・書式</td><td>期限が近い行を色付けする</td><td class="func">条件付き書式 + TODAY</td><td class="ex">数式ルール： =$B2&lt;=TODAY()+7</td><td>納期・期限管理に</td></tr>
+<tr><td class="cat">表示・書式</td><td>土日の列・行を色付けする</td><td class="func">条件付き書式 + WEEKDAY</td><td class="ex">数式ルール： =WEEKDAY(B$1,2)&gt;=6</td><td>予定表で使える</td></tr>
+<tr><td class="cat">表示・書式</td><td>セル結合せず見出しを中央に</td><td class="func">選択範囲内で中央</td><td class="ex">書式 → 配置 → 横位置「選択範囲内で中央」</td><td>結合より後で困らない</td></tr>
+<tr><td class="cat">表示・書式</td><td>入力できる値を制限する</td><td class="func">データの入力規則</td><td class="ex">データ → 入力規則 → 整数/日付/リストなど</td><td>エラーメッセージも設定できる</td></tr>
+<tr><td class="cat">入力・操作</td><td>オートSUMを一発で入れる</td><td class="func">Alt + =</td><td class="ex">合計したい範囲の下で Alt+=</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>上のセルをそのままコピー</td><td class="func">Ctrl + D</td><td class="ex">右方向は Ctrl+R</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>セルの中身を編集する</td><td class="func">F2</td><td class="ex">ダブルクリックでも可</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>書式設定を一発で開く</td><td class="func">Ctrl + 1</td><td class="ex">表示形式や罫線はここから</td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>フィルターの ON/OFF</td><td class="func">Ctrl + Shift + L</td><td class="ex"></td><td></td></tr>
+<tr><td class="cat">入力・操作</td><td>連番を自動で振る</td><td class="func">SEQUENCE / ROW</td><td class="ex">=SEQUENCE(10) で 1〜10 が縦に並ぶ</td><td>旧Excelは =ROW()-1 をコピー</td></tr>
+<tr><td class="cat">入力・操作</td><td>行を折りたたんで隠す</td><td class="func">グループ化</td><td class="ex">データ → グループ化</td><td>明細を畳んで集計だけ見せる</td></tr>
+<tr><td class="cat">入力・操作</td><td>別シートの値を参照する</td><td class="func">シート参照</td><td class="ex">=現場マスタ!B2</td><td>シート名に空白があると &#x27;現場マスタ&#x27;! のように &#x27; で囲む</td></tr>
+<tr><td class="cat">入力・操作</td><td>複数シートに同時入力する</td><td class="func">作業グループ</td><td class="ex">Ctrl+クリックでシート見出しを複数選択</td><td>終わったら解除を忘れずに</td></tr>
+<tr><td class="cat">印刷</td><td>1ページに収めて印刷する</td><td class="func">ページ設定</td><td class="ex">ページレイアウト → 拡大縮小 → 横1×縦1ページに収める</td><td></td></tr>
+<tr><td class="cat">印刷</td><td>ページ番号を入れる</td><td class="func">ヘッダー/フッター</td><td class="ex">挿入 → ヘッダーとフッター → ページ番号</td><td>&amp;P/&amp;N で「1/3ページ」形式</td></tr>
+<tr><td class="cat">印刷</td><td>印刷する範囲を決める</td><td class="func">印刷範囲</td><td class="ex">範囲選択 → ページレイアウト → 印刷範囲 → 設定</td><td></td></tr>
+<tr><td class="cat">印刷</td><td>PDFで保存する</td><td class="func">ファイル → エクスポート</td><td class="ex">名前を付けて保存で PDF を選んでも可</td><td></td></tr>
+<tr><td class="cat">保護・共有</td><td>シートを編集できないようにする</td><td class="func">シートの保護</td><td class="ex">校閲 → シートの保護</td><td>パスワードは忘れると外せないので注意</td></tr>
+<tr><td class="cat">保護・共有</td><td>一部のセルだけ入力可にする</td><td class="func">セルのロック解除 + 保護</td><td class="ex">入力可セルを選択 → 書式 → ロックを外す → シートの保護</td><td>報告書の入力欄だけ開ける定番</td></tr>
+<tr><td class="cat">保護・共有</td><td>数式を見せないようにする</td><td class="func">セルの非表示 + 保護</td><td class="ex">書式 → 保護タブ → 表示しない → シートの保護</td><td></td></tr>
+<tr><td class="cat">エラー対処</td><td>#VALUE! が出る</td><td class="func">原因：文字で計算している</td><td class="ex">数字に見える文字が混ざっていることが多い</td><td>VALUE で変換、または区切り位置で数値化</td></tr>
+<tr><td class="cat">エラー対処</td><td>#DIV/0! が出る</td><td class="func">原因：0で割っている</td><td class="ex">=IF(C2=0,&quot;&quot;,B2/C2) で回避</td><td>IFERROR でも可</td></tr>
+<tr><td class="cat">エラー対処</td><td>#N/A が出る</td><td class="func">原因：検索で見つからない</td><td class="ex">VLOOKUP/XLOOKUP の検索値が表に無い</td><td>IFERROR で「なし」表示に</td></tr>
+<tr><td class="cat">エラー対処</td><td>#REF! が出る</td><td class="func">原因：参照先が削除された</td><td class="ex">行や列を消したときに起きる</td><td>元に戻す（Ctrl+Z）のが確実</td></tr>
+<tr><td class="cat">エラー対処</td><td>セルに #### と出る</td><td class="func">原因：列幅不足 or 負の時刻</td><td class="ex">列幅を広げる</td><td>日付の計算結果がマイナスでも出る</td></tr>
+<tr><td class="cat">エラー対処</td><td>数式なのに計算されない</td><td class="func">原因：セルが文字列形式</td><td class="ex">表示形式を標準に戻して再入力（F2→Enter）</td><td>先頭に &#x27; が付いていないかも確認</td></tr>
+<tr><td class="cat">エラー対処</td><td>合計が合わない（端数）</td><td class="func">原因：見えない小数</td><td class="ex">表示は四捨五入でも実値は小数のまま</td><td>ROUND で揃える</td></tr>
+<tr><td class="cat">エラー対処</td><td>循環参照の警告が出る</td><td class="func">原因：自分のセルを含む数式</td><td class="ex">数式 → エラー チェック → 循環参照 で場所が分かる</td><td></td></tr>
+<tr><td class="cat">実務ワザ</td><td>対応率・進捗率を出す</td><td class="func">COUNTIF の割り算</td><td class="ex">=COUNTIF(状態,&quot;対応済&quot;)/COUNTA(状態)</td><td>%表示にする</td></tr>
+<tr><td class="cat">実務ワザ</td><td>残業時間を合計する</td><td class="func">SUM + 表示形式</td><td class="ex">時刻の合計は表示形式を [h]:mm にする</td><td>[h] で24時間を超えて表示できる</td></tr>
+<tr><td class="cat">実務ワザ</td><td>在庫数を管理する（入荷−出荷）</td><td class="func">SUMIF の引き算</td><td class="ex">=SUMIF(入荷表…)-SUMIF(出荷表…)</td><td>品目ごとに集計して差を取る</td></tr>
+<tr><td class="cat">実務ワザ</td><td>割り勘の1人分を出す</td><td class="func">ROUNDUP</td><td class="ex">=ROUNDUP(合計/人数,0)</td><td>端数は切り上げが無難</td></tr>
+<tr><td class="cat">実務ワザ</td><td>達成率を出す</td><td class="func">割り算 + %表示</td><td class="ex">=実績/目標 → %表示</td><td>100%超えもそのまま出る</td></tr>
+<tr><td class="cat">実務ワザ</td><td>名前リストから様付けで宛名を作る</td><td class="func">&amp; 演算子</td><td class="ex">=A2&amp;&quot; 様&quot;</td><td>敬称や単位の後付けに</td></tr>
     </tbody>
   </table>
 </main>
