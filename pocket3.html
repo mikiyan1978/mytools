@@ -1,0 +1,2288 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>DJI Osmo Pocket 3 完全ガイド — 設定・シーン別・マニュアル</title>
+<meta name="description" content="DJI Osmo Pocket 3 の撮影設定ガイド、シーン別超詳細設定集、完全マニュアルを一つの記事にまとめた個人ナレッジベース。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+
+/* === TOKEN SYSTEM === */
+:root{
+  --bg:#edf1ef;--surface:#f8faf9;--fg:#13201b;--muted:#52625b;--line:#c9d3ce;
+  --pcb:#0d6b4d;--gold:#9a6f0c;--gold-soft:#f1e3b8;--hit:#dff0e8;--warn:#8a2a1c;
+  --sky:#1264a3;--sky-soft:#ddeeff;
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613;--surface:#16211c;--fg:#e4ede8;--muted:#9bada5;--line:#2b3a33;
+  --pcb:#4fc79a;--gold:#e0b64a;--gold-soft:#3a2f10;--hit:#173629;--warn:#ff9d8a;
+  --sky:#60aaee;--sky-soft:#0d2037;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1613;--surface:#16211c;--fg:#e4ede8;--muted:#9bada5;--line:#2b3a33;
+  --pcb:#4fc79a;--gold:#e0b64a;--gold-soft:#3a2f10;--hit:#173629;--warn:#ff9d8a;
+  --sky:#60aaee;--sky-soft:#0d2037;
+  color-scheme:dark;
+}
+/* === BASE === */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.75;padding-inline:16px;padding-block:0 64px;margin:0}
+.wrap{max-width:1000px;margin-inline:auto}
+/* === HEADER === */
+header.top{padding-block:40px 24px;border-bottom:2px solid var(--fg)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.14em;color:var(--pcb);text-transform:uppercase}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(36px,8vw,72px);line-height:1;margin:8px 0 12px;letter-spacing:.01em}
+.lead{max-width:62ch;color:var(--muted);margin:0}
+/* === NAV === */
+nav.idx{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding-block:10px;margin-inline:-16px;padding-inline:16px}
+nav.idx a{flex:none;font-family:var(--font-mono);font-size:12px;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:3px;background:var(--surface)}
+nav.idx a:hover{border-color:var(--pcb);color:var(--pcb)}
+/* === SECTIONS === */
+section{padding-block:40px 8px}
+h2{font-family:var(--font-display);font-weight:700;font-size:32px;line-height:1.1;margin:0 0 4px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+h2 small{font-family:var(--font-mono);font-weight:400;font-size:12px;color:var(--gold);letter-spacing:.08em}
+p.sub{color:var(--muted);margin:0 0 16px;max-width:68ch}
+/* === TABLES === */
+.scroll{overflow-x:auto;border:1px solid var(--line);background:var(--surface);border-radius:4px}
+table{border-collapse:collapse;width:100%;min-width:540px;font-size:14px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--bg);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--font-mono);font-weight:600;white-space:nowrap;min-width:120px}
+td.v{font-weight:500}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hit td{background:var(--hit)}
+/* === TAGS / BADGES === */
+.tag{font-family:var(--font-mono);font-size:11px;background:var(--pcb);color:var(--bg);padding:1px 6px;border-radius:2px;margin-left:4px;white-space:nowrap}
+.tag.sky{background:var(--sky)}
+.tag.gold{background:var(--gold)}
+/* === NOTES === */
+.note{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;margin-top:14px;font-size:14px;max-width:72ch;border-radius:0 4px 4px 0}
+.note.tip{border-color:var(--pcb);background:var(--hit)}
+.note.warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--surface))}
+.note b{font-weight:700}
+/* === SCENE CARDS GRID === */
+.scene-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:8px}
+.scene-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;min-width:0}
+.scene-card-head{padding:14px 16px 10px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.scene-icon{font-size:28px;line-height:1;flex:none;margin-top:2px}
+.scene-title{font-family:var(--font-display);font-size:22px;font-weight:700;line-height:1.1;margin:0}
+.scene-sub{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;margin-top:2px}
+.scene-card-body{padding:12px 16px 14px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:13.5px}
+.kv dt{font-family:var(--font-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase;padding-top:1px;white-space:nowrap}
+.kv dd{margin:0;font-weight:500}
+.kv dd span.val{color:var(--pcb);font-weight:700}
+/* === COMMON SETTINGS TABLE === */
+.common{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.common table{min-width:400px}
+/* === SHUTTER RULE === */
+.rule-box{border:2px solid var(--pcb);border-radius:6px;padding:18px 20px;display:flex;gap:16px;align-items:flex-start;max-width:680px;margin-top:16px}
+.rule-formula{font-family:var(--font-display);font-size:clamp(28px,5vw,42px);font-weight:700;color:var(--pcb);white-space:nowrap;line-height:1.1}
+.rule-desc{font-size:14px;color:var(--muted)}
+.rule-desc b{color:var(--fg)}
+/* === FOOTER === */
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;max-width:72ch}
+
+
+/* ===== TOKENS ===== */
+:root{
+  --bg:#edf1ef;--surface:#f8faf9;--surface2:#f0f4f2;
+  --fg:#13201b;--muted:#52625b;--faint:#8a9c94;
+  --line:#c9d3ce;--line2:#dde5e1;
+  --pcb:#0d6b4d;--pcb-soft:#dff0e8;
+  --gold:#9a6f0c;--gold-soft:#f1e3b8;
+  --sky:#1060a0;--sky-soft:#ddeeff;
+  --warn:#8a2a1c;--warn-soft:#fce8e4;
+  --scene1:#7c4010;--scene1-soft:#fdebd6;/* Vlog 橙 */
+  --scene2:#1a5c1a;--scene2-soft:#d8f0d8;/* 旅行 緑 */
+  --scene3:#20306a;--scene3-soft:#d8e2f8;/* スポーツ 青 */
+  --scene4:#3a1070;--scene4-soft:#e8d8f8;/* 夜景 紫 */
+  --scene5:#6a1030;--scene5-soft:#f8d8e0;/* インタビュー 赤 */
+  --scene6:#206060;--scene6-soft:#d8f4f4;/* タイムラプス 青緑 */
+  --scene7:#4a4a00;--scene7-soft:#f4f4c8;/* スロー 黄 */
+  --scene8:#601040;--scene8-soft:#f8d8ee;/* 水中・雨 ピンク */
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e4ede8;--muted:#9bada5;--faint:#5d726a;
+  --line:#2b3a33;--line2:#223029;
+  --pcb:#4fc79a;--pcb-soft:#173629;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  --sky:#60aaee;--sky-soft:#0d2037;
+  --warn:#ff9d8a;--warn-soft:#3d1510;
+  --scene1:#e0906a;--scene1-soft:#2a1808;
+  --scene2:#70d070;--scene2-soft:#0a1f0a;
+  --scene3:#80aaee;--scene3-soft:#0a1428;
+  --scene4:#b080ee;--scene4-soft:#180c30;
+  --scene5:#ee6080;--scene5-soft:#280810;
+  --scene6:#60d0d0;--scene6-soft:#082020;
+  --scene7:#d0d060;--scene7-soft:#181800;
+  --scene8:#d060a0;--scene8-soft:#200812;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1613;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e4ede8;--muted:#9bada5;--faint:#5d726a;
+  --line:#2b3a33;--line2:#223029;
+  --pcb:#4fc79a;--pcb-soft:#173629;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  --sky:#60aaee;--sky-soft:#0d2037;
+  --warn:#ff9d8a;--warn-soft:#3d1510;
+  --scene1:#e0906a;--scene1-soft:#2a1808;
+  --scene2:#70d070;--scene2-soft:#0a1f0a;
+  --scene3:#80aaee;--scene3-soft:#0a1428;
+  --scene4:#b080ee;--scene4-soft:#180c30;
+  --scene5:#ee6080;--scene5-soft:#280810;
+  --scene6:#60d0d0;--scene6-soft:#082020;
+  --scene7:#d0d060;--scene7-soft:#181800;
+  --scene8:#d060a0;--scene8-soft:#200812;
+  color-scheme:dark;
+}
+/* ===== BASE ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.85;margin:0;padding-inline:16px;padding-block:0 80px}
+.wrap{max-width:1040px;margin-inline:auto}
+a{color:var(--pcb)}
+/* ===== HEADER ===== */
+header.top{padding-block:48px 28px;border-bottom:3px solid var(--fg)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--pcb);text-transform:uppercase;margin-bottom:10px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(34px,7vw,72px);line-height:.95;margin:0 0 14px;letter-spacing:.01em}
+.lead{max-width:66ch;color:var(--muted);font-size:15px;margin:0}
+/* ===== TOC ===== */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px;padding-block:8px;overflow-x:auto}
+.toc-inner{display:inline-flex;gap:4px;flex-wrap:nowrap}
+nav.toc a{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:3px;background:var(--surface);white-space:nowrap}
+nav.toc a:hover{border-color:var(--pcb);color:var(--pcb)}
+/* ===== SCENE SECTIONS ===== */
+.scene{padding-block:56px 16px;border-top:1px solid var(--line2)}
+.scene-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px}
+h2.scene-title{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,6vw,52px);line-height:1;margin:0 0 4px}
+.scene-subtitle{font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-bottom:20px}
+/* Scene accent colors */
+.s1 .scene-eyebrow{color:var(--scene1)}.s1 h2{color:var(--scene1)}
+.s2 .scene-eyebrow{color:var(--scene2)}.s2 h2{color:var(--scene2)}
+.s3 .scene-eyebrow{color:var(--scene3)}.s3 h2{color:var(--scene3)}
+.s4 .scene-eyebrow{color:var(--scene4)}.s4 h2{color:var(--scene4)}
+.s5 .scene-eyebrow{color:var(--scene5)}.s5 h2{color:var(--scene5)}
+.s6 .scene-eyebrow{color:var(--scene6)}.s6 h2{color:var(--scene6)}
+.s7 .scene-eyebrow{color:var(--scene7)}.s7 h2{color:var(--scene7)}
+.s8 .scene-eyebrow{color:var(--scene8)}.s8 h2{color:var(--scene8)}
+/* ===== QUICK SPEC BAND ===== */
+.qspec{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.qs{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:8px 14px;min-width:0}
+.qs-label{font-family:var(--font-mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.qs-val{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.1;color:var(--pcb)}
+/* ===== ARTICLE BODY ===== */
+.article{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:720px){.article{grid-template-columns:1fr 340px}}
+.article-main{min-width:0}
+.article-aside{min-width:0}
+/* ===== PROSE ===== */
+.prose h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin:28px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.prose h4{font-family:var(--font-mono);font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin:20px 0 6px}
+.prose p{margin:0 0 14px;max-width:68ch}
+.prose ul,.prose ol{margin:0 0 14px;padding-left:1.5em}
+.prose li{margin-bottom:6px}
+.prose strong{font-weight:700}
+/* ===== TABLES ===== */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:5px;background:var(--surface);margin-bottom:16px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.scroll table{min-width:400px}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--font-mono);font-weight:600;white-space:nowrap;color:var(--fg)}
+tr.hit td{background:var(--pcb-soft)}
+/* ===== ASIDE CARDS ===== */
+.aside-card{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+.aside-card-head{padding:10px 14px;font-family:var(--font-display);font-size:16px;font-weight:700;border-bottom:1px solid var(--line);background:var(--surface2);display:flex;gap:8px;align-items:center}
+.aside-card-head .ic{font-size:18px}
+.aside-card-body{padding:10px 14px;font-size:13px}
+.aside-card-body dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.aside-card-body dt{font-family:var(--font-mono);font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;padding-top:2px}
+.aside-card-body dd{margin:0;font-weight:600;color:var(--pcb)}
+/* ===== NOTES ===== */
+.note{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;font-size:13.5px;border-radius:0 4px 4px 0;margin-bottom:14px}
+.note.tip{border-color:var(--pcb);background:var(--pcb-soft)}
+.note.sky{border-color:var(--sky);background:var(--sky-soft)}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note b{font-weight:700}
+/* ===== STEP LIST ===== */
+.step-list{counter-reset:s;display:flex;flex-direction:column;gap:0;border:1px solid var(--line);border-radius:5px;overflow:hidden;background:var(--surface);margin-bottom:16px}
+.step-row{display:grid;grid-template-columns:36px 1fr;gap:0;border-bottom:1px solid var(--line);min-width:0}
+.step-row:last-child{border-bottom:0}
+.step-num{counter-increment:s;content:counter(s);background:var(--surface2);border-right:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:16px;color:var(--pcb);padding-block:12px}
+.step-num::before{content:counter(s)}
+.step-text{padding:10px 14px;font-size:13.5px;min-width:0}
+.step-text b{display:block;font-weight:700;margin-bottom:2px}
+/* ===== COMPARISON GRID ===== */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:14px}
+.cmp-cell{background:var(--surface);padding:12px 14px;min-width:0}
+.cmp-cell h5{font-family:var(--font-display);font-size:17px;font-weight:700;margin:0 0 6px}
+.cmp-cell ul{margin:0;padding-left:1.3em;font-size:13px}
+.cmp-cell li{margin-bottom:4px}
+/* ===== BADGE ===== */
+.badge{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.05em;padding:2px 7px;border-radius:2px;white-space:nowrap;font-weight:600}
+.badge.g{background:var(--pcb);color:var(--bg)}
+.badge.b{background:var(--sky);color:var(--bg)}
+.badge.y{background:var(--gold);color:var(--bg)}
+.badge.r{background:var(--warn);color:var(--bg)}
+.badge.line{border:1px solid var(--line);color:var(--muted);background:transparent}
+/* ===== FORMULA BOX ===== */
+.formula{font-family:var(--font-display);font-size:clamp(22px,4vw,36px);font-weight:700;color:var(--pcb);background:var(--pcb-soft);border:2px solid var(--pcb);border-radius:5px;padding:14px 20px;margin-bottom:14px;line-height:1.2}
+/* ===== FOOTER ===== */
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+
+
+/* ===== TOKEN SYSTEM ===== */
+:root{
+  --bg:#edf1ef; --surface:#f8faf9; --surface2:#f0f4f2;
+  --fg:#13201b; --muted:#52625b; --faint:#8a9c94;
+  --line:#c9d3ce; --line2:#dde5e1;
+  --pcb:#0d6b4d; --pcb-soft:#dff0e8;
+  --gold:#9a6f0c; --gold-soft:#f1e3b8;
+  --sky:#1060a0; --sky-soft:#ddeeff;
+  --warn:#8a2a1c; --warn-soft:#fce8e4;
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613; --surface:#16211c; --surface2:#1c2a23;
+  --fg:#e4ede8; --muted:#9bada5; --faint:#5d726a;
+  --line:#2b3a33; --line2:#223029;
+  --pcb:#4fc79a; --pcb-soft:#173629;
+  --gold:#e0b64a; --gold-soft:#3a2f10;
+  --sky:#60aaee; --sky-soft:#0d2037;
+  --warn:#ff9d8a; --warn-soft:#3d1510;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0e1613; --surface:#16211c; --surface2:#1c2a23;
+  --fg:#e4ede8; --muted:#9bada5; --faint:#5d726a;
+  --line:#2b3a33; --line2:#223029;
+  --pcb:#4fc79a; --pcb-soft:#173629;
+  --gold:#e0b64a; --gold-soft:#3a2f10;
+  --sky:#60aaee; --sky-soft:#0d2037;
+  --warn:#ff9d8a; --warn-soft:#3d1510;
+  color-scheme:dark;
+}
+
+/* ===== RESET & BASE ===== */
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.8;margin:0;padding-inline:16px;padding-block:0 80px}
+.wrap{max-width:1040px;margin-inline:auto}
+a{color:var(--pcb);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ===== HEADER ===== */
+header.top{padding-block:48px 28px;border-bottom:3px solid var(--fg)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;color:var(--pcb);text-transform:uppercase;margin-bottom:10px}
+h1{font-family:var(--font-display);font-weight:700;font-size:clamp(38px,8vw,80px);line-height:.95;margin:0 0 16px;letter-spacing:.005em;text-wrap:balance}
+.lead{max-width:64ch;color:var(--muted);margin:0;font-size:15.5px}
+
+/* ===== STICKY NAV ===== */
+nav.toc{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);margin-inline:-16px;padding-inline:16px;padding-block:8px;overflow-x:auto;white-space:nowrap}
+.toc-inner{display:inline-flex;gap:4px}
+nav.toc a{font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:3px;background:var(--surface)}
+nav.toc a:hover{border-color:var(--pcb);color:var(--pcb)}
+
+/* ===== SECTIONS ===== */
+section{padding-block:48px 4px}
+section+section{border-top:1px solid var(--line2)}
+.sec-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+h2{font-family:var(--font-display);font-weight:700;font-size:clamp(26px,5vw,38px);line-height:1.05;margin:0 0 6px;text-wrap:balance}
+h2 em{font-style:normal;color:var(--pcb)}
+h3{font-family:var(--font-display);font-size:22px;font-weight:700;margin:28px 0 8px;line-height:1.1}
+h4{font-family:var(--font-mono);font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--gold);margin:20px 0 8px;text-transform:uppercase}
+p.sub{color:var(--muted);margin:0 0 20px;max-width:68ch}
+
+/* ===== TABLES ===== */
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:5px;background:var(--surface);margin-bottom:4px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+.scroll.wide table{min-width:680px}
+.scroll.mid table{min-width:520px}
+th{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);padding:8px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.k{font-family:var(--font-mono);font-weight:600;white-space:nowrap;color:var(--fg);width:1%}
+td.v{font-weight:500}
+td.n{font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.hit td{background:var(--pcb-soft)}
+tr.alt td{background:var(--surface2)}
+
+/* ===== BADGES ===== */
+.badge{display:inline-block;font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;padding:2px 7px;border-radius:2px;white-space:nowrap;font-weight:600}
+.badge.green{background:var(--pcb);color:var(--bg)}
+.badge.gold{background:var(--gold);color:var(--bg)}
+.badge.sky{background:var(--sky);color:var(--bg)}
+.badge.warn{background:var(--warn);color:var(--bg)}
+.badge.line{background:transparent;border:1px solid var(--line);color:var(--muted)}
+
+/* ===== CALLOUT NOTES ===== */
+.note{border-left:3px solid var(--gold);background:var(--gold-soft);padding:10px 14px;font-size:13.5px;border-radius:0 4px 4px 0;max-width:72ch}
+.note.tip{border-color:var(--pcb);background:var(--pcb-soft)}
+.note.sky{border-color:var(--sky);background:var(--sky-soft)}
+.note.warn{border-color:var(--warn);background:var(--warn-soft)}
+.note b{font-weight:700}
+
+/* ===== SPEC GRID ===== */
+.spec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
+.spec-cell{background:var(--surface);padding:12px 14px;min-width:0}
+.spec-cell dt{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:2px}
+.spec-cell dd{margin:0;font-weight:500;font-size:14px}
+.spec-cell dd strong{font-family:var(--font-display);font-size:22px;font-weight:700;color:var(--pcb);display:block;line-height:1.1}
+
+/* ===== PARTS DIAGRAM ===== */
+.diagram-wrap{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:24px;overflow-x:auto}
+.diagram-wrap svg{max-width:100%;height:auto;display:block;margin-inline:auto}
+
+/* ===== BUTTON GRID ===== */
+.btn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-bottom:8px}
+.btn-card{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;min-width:0}
+.btn-card-head{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.btn-sym{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--pcb);line-height:1;flex:none}
+.btn-name{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.btn-card ul{margin:0;padding-left:1.3em;font-size:13.5px}
+.btn-card li{margin-bottom:3px}
+
+/* ===== MODE CARDS ===== */
+.mode-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.mode-card{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;min-width:0}
+.mode-head{padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface2);display:flex;gap:12px;align-items:flex-start}
+.mode-icon{font-size:24px;flex:none;margin-top:2px}
+.mode-title{font-family:var(--font-display);font-size:20px;font-weight:700;margin:0}
+.mode-sub{font-family:var(--font-mono);font-size:10px;color:var(--muted);letter-spacing:.06em;margin-top:1px}
+.mode-body{padding:12px 16px 14px;font-size:13.5px}
+.mode-body dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:0}
+.mode-body dt{font-family:var(--font-mono);font-size:10px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em;padding-top:2px;white-space:nowrap}
+.mode-body dd{margin:0;font-weight:500}
+.mode-body dd b{color:var(--pcb)}
+
+/* ===== WORKFLOW STEPS ===== */
+.steps{counter-reset:step;display:flex;flex-direction:column;gap:0}
+.step{display:grid;grid-template-columns:32px 1fr;gap:12px;padding-block:14px;border-bottom:1px solid var(--line2)}
+.step:last-child{border-bottom:0}
+.step::before{counter-increment:step;content:counter(step);font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--pcb);background:var(--pcb-soft);width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none;margin-top:2px}
+.step-content{min-width:0}
+.step-title{font-family:var(--font-display);font-size:18px;font-weight:700;margin:0 0 4px}
+.step-body{color:var(--muted);font-size:13.5px;margin:0}
+
+/* ===== COLOR PROFILE COMPARISON ===== */
+.cmp-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:640px}
+.cmp-card{border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.cmp-head{padding:10px 14px;font-family:var(--font-display);font-size:18px;font-weight:700;border-bottom:1px solid var(--line)}
+.cmp-head.normal{background:var(--sky-soft);color:var(--sky)}
+.cmp-head.dlog{background:var(--pcb-soft);color:var(--pcb)}
+.cmp-body{padding:10px 14px;font-size:13px;background:var(--surface)}
+.cmp-body li{margin-bottom:4px}
+
+/* ===== STABILIZATION GRID ===== */
+.stab-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.stab-cell{background:var(--surface);padding:14px}
+.stab-name{font-family:var(--font-display);font-size:17px;font-weight:700;margin-bottom:4px;color:var(--pcb)}
+.stab-desc{font-size:13px;color:var(--muted)}
+
+/* ===== ACCORDION ===== */
+details{border:1px solid var(--line);border-radius:4px;background:var(--surface);margin-bottom:8px}
+details+details{margin-top:0}
+summary{padding:12px 16px;font-family:var(--font-display);font-size:18px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+summary::after{content:"＋";font-family:var(--font-mono);font-size:16px;color:var(--pcb);flex:none}
+details[open] summary::after{content:"－"}
+details[open] summary{border-bottom:1px solid var(--line)}
+.details-body{padding:14px 16px;font-size:14px}
+.details-body p{margin:0 0 8px}
+.details-body ul{margin:0 0 8px;padding-left:1.4em}
+.details-body li{margin-bottom:4px}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:600px){
+  .cmp-wrap{grid-template-columns:1fr}
+  .stab-grid{grid-template-columns:1fr 1fr}
+  .btn-grid{grid-template-columns:1fr}
+}
+
+footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px}
+
+
+/* === UNIFIED ARTICLE === */
+.part-head{margin-top:72px;padding-top:28px;border-top:3px solid var(--fg)}
+.part-head .eyebrow{margin-bottom:8px}
+.part-head h2.part-title{font-family:var(--font-display);font-weight:700;font-size:clamp(30px,6vw,52px);line-height:1.05;margin:0 0 10px;display:block}
+.part-head .lead{color:var(--muted);max-width:66ch;margin:0}
+details.toc{margin-top:28px;border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:14px 18px}
+details.toc summary{cursor:pointer;font-family:var(--font-mono);font-size:12px;letter-spacing:.12em;color:var(--pcb);text-transform:uppercase}
+details.toc h3{font-family:var(--font-display);font-size:18px;margin:18px 0 6px}
+details.toc ul{margin:0;padding-left:20px}
+details.toc li{margin:2px 0}
+details.toc a{color:var(--fg);text-decoration:none}
+details.toc a:hover{color:var(--pcb);text-decoration:underline}
+html{scroll-behavior:smooth}
+section[id],.part-head[id]{scroll-margin-top:64px}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">DJI Osmo Pocket 3 — Complete Guide</div>
+  <h1>Osmo Pocket 3<br>完全ガイド</h1>
+  <p class="lead">撮影設定ガイド・シーン別超詳細設定集・完全マニュアルの3記事を一つに統合。まずPart 1で設定を決め、理由が知りたくなったらPart 2、操作や仕様はPart 3へ。</p>
+  <details class="toc">
+    <summary>目次 — 全27セクション</summary>
+      <h3><a href="#part-quick">撮影シーン別 設定ガイド</a></h3>
+      <ul>
+        <li><a href="#set-scenes">シーン別 推奨設定</a></li>
+        <li><a href="#set-common">共通設定</a></li>
+        <li><a href="#set-shutter">180° シャッター則</a></li>
+        <li><a href="#set-card">SD カード選び</a></li>
+        <li><a href="#set-post">MacBook への取り込み</a></li>
+      </ul>
+      <h3><a href="#part-scene">シーン別 超詳細設定集</a></h3>
+      <ul>
+        <li><a href="#scene-s1">日常 Vlog・街歩き</a></li>
+        <li><a href="#scene-s2">旅行・風景</a></li>
+        <li><a href="#scene-s3">スポーツ・アクション</a></li>
+        <li><a href="#scene-s4">夜景・暗所</a></li>
+        <li><a href="#scene-s5">インタビュー・トーク</a></li>
+        <li><a href="#scene-s6">タイムラプス・ハイパーラプス</a></li>
+        <li><a href="#scene-s7">スローモーション</a></li>
+        <li><a href="#scene-s8">雨天・悪条件下</a></li>
+      </ul>
+      <h3><a href="#part-manual">Osmo Pocket 3 完全マニュアル</a></h3>
+      <ul>
+        <li><a href="#man-spec">基本スペック Specifications</a></li>
+        <li><a href="#man-parts">各部名称 Parts &amp; Layout</a></li>
+        <li><a href="#man-buttons">ボタン操作リファレンス Button Controls</a></li>
+        <li><a href="#man-modes">撮影モード一覧 Shooting Modes</a></li>
+        <li><a href="#man-resolution">解像度・フレームレート選択 Resolution &amp; Frame Rate</a></li>
+        <li><a href="#man-color">カラープロファイル Color Profile</a></li>
+        <li><a href="#man-stabilization">手ブレ補正モード Stabilization</a></li>
+        <li><a href="#man-exposure">露出設定詳細 Exposure Settings</a></li>
+        <li><a href="#man-focus">フォーカス設定 Focus</a></li>
+        <li><a href="#man-audio">音声設定 Audio</a></li>
+        <li><a href="#man-accessories">アクセサリー一覧 Accessories</a></li>
+        <li><a href="#man-workflow">取り込み・編集ワークフロー Import &amp; Edit</a></li>
+        <li><a href="#man-maintenance">メンテナンス Maintenance</a></li>
+        <li><a href="#man-faq">よくある質問 FAQ</a></li>
+      </ul>
+  </details>
+</header>
+
+<nav class="idx">
+    <a href="#part-quick">撮影シーン別 設定ガイド</a>
+    <a href="#part-scene">シーン別 超詳細設定集</a>
+    <a href="#part-manual">Osmo Pocket 3 完全マニュアル</a>
+    <a href="index.html">← My Wiki</a>
+</nav>
+
+<div class="part-head" id="part-quick">
+  <div class="eyebrow">Part 1 — Quick Settings</div>
+  <h2 class="part-title">撮影シーン別 設定ガイド</h2>
+  <p class="lead">シーンごとの最適解をまとめたリファレンス。解像度・フレームレート・手ブレ補正・カラープロファイルを場面に合わせて選ぶための一覧です。</p>
+</div>
+<section id="set-scenes">
+  <h2>シーン別 推奨設定 <small>SCENE PRESETS</small></h2>
+  <p class="sub">シーンをクリックしても何も起きません。そのまま読んでください。</p>
+
+  <div class="scene-grid">
+
+    <!-- 日常 Vlog -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">🚶</div>
+        <div>
+          <div class="scene-title">日常 Vlog・街歩き</div>
+          <div class="scene-sub">EVERYDAY / STREET</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>解像度</dt>     <dd><span class="val">4K 30fps</span></dd>
+          <dt>カラー</dt>     <dd><span class="val">Normal</span>（そのまま公開向け）</dd>
+          <dt>手ブレ補正</dt> <dd><span class="val">RockSteady</span></dd>
+          <dt>AF</dt>         <dd>顔トラッキング ON</dd>
+          <dt>シャッター</dt> <dd>1/60 s（180° 則）</dd>
+          <dt>ISO</dt>        <dd>Auto（上限 800 推奨）</dd>
+          <dt>ND</dt>         <dd>晴天時 ND8〜16</dd>
+          <dt>備考</dt>       <dd>D-Log M 不要。手軽さ最優先。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- 旅行・風景 -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">🏔</div>
+        <div>
+          <div class="scene-title">旅行・風景</div>
+          <div class="scene-sub">TRAVEL / LANDSCAPE</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>解像度</dt>     <dd><span class="val">4K 30fps</span></dd>
+          <dt>カラー</dt>     <dd><span class="val">D-Log M</span>（後編集で色域最大化）</dd>
+          <dt>手ブレ補正</dt> <dd><span class="val">HorizonSteady</span></dd>
+          <dt>AF</dt>         <dd>エリア指定 or MF（遠景）</dd>
+          <dt>シャッター</dt> <dd>1/60 s</dd>
+          <dt>ISO</dt>        <dd>Auto（上限 400）</dd>
+          <dt>ND</dt>         <dd>ND16〜64（快晴）</dd>
+          <dt>備考</dt>       <dd>DaVinci Resolve で LUT 適用前提。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- スポーツ・アクション -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">🏄</div>
+        <div>
+          <div class="scene-title">スポーツ・アクション</div>
+          <div class="scene-sub">SPORTS / ACTION</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>解像度</dt>     <dd><span class="val">4K 60fps</span> / スロー: 1080p 120fps</dd>
+          <dt>カラー</dt>     <dd>Normal（レスポンス重視）</dd>
+          <dt>手ブレ補正</dt> <dd><span class="val">RockSteady MAX</span></dd>
+          <dt>AF</dt>         <dd>スポーツモード（予測AF）</dd>
+          <dt>シャッター</dt> <dd>1/120〜1/500 s（被写体ブレ防止）</dd>
+          <dt>ISO</dt>        <dd>Auto</dd>
+          <dt>ND</dt>         <dd>ND8〜32（輝度合わせ）</dd>
+          <dt>備考</dt>       <dd>スロー用 120fps は SD カードに高負荷。V30 以上必須。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- 夜景・暗所 -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">🌃</div>
+        <div>
+          <div class="scene-title">夜景・暗所</div>
+          <div class="scene-sub">NIGHT / LOW LIGHT</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>解像度</dt>     <dd><span class="val">4K 24fps</span>（露光時間を稼ぐ）</dd>
+          <dt>カラー</dt>     <dd><span class="val">D-Log M</span></dd>
+          <dt>手ブレ補正</dt> <dd>RockSteady（三脚時は OFF）</dd>
+          <dt>AF</dt>         <dd>顔優先 or MF（ピン固定）</dd>
+          <dt>シャッター</dt> <dd>1/50 s（MF 固定推奨）</dd>
+          <dt>ISO</dt>        <dd>手動 400〜3200（ノイズ確認しながら）</dd>
+          <dt>ND</dt>         <dd>ND なし（暗所では外す）</dd>
+          <dt>備考</dt>       <dd>ISO 3200 超はノイズ顕著。外部マイク併用推奨。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- インタビュー・トーク -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">🎙</div>
+        <div>
+          <div class="scene-title">インタビュー・トーク</div>
+          <div class="scene-sub">INTERVIEW / TALKING HEAD</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>解像度</dt>     <dd><span class="val">4K 24fps</span> or 30fps</dd>
+          <dt>カラー</dt>     <dd>D-Log M（肌色調整しやすい）</dd>
+          <dt>手ブレ補正</dt> <dd>OFF or RockSteady（固定撮り）</dd>
+          <dt>AF</dt>         <dd><span class="val">顔トラッキング優先</span></dd>
+          <dt>シャッター</dt> <dd>1/50〜1/60 s</dd>
+          <dt>ISO</dt>        <dd>手動（フリッカー防止）</dd>
+          <dt>ND</dt>         <dd>屋外時 ND8〜16</dd>
+          <dt>備考</dt>       <dd>外部マイク（DJI Mic 等）を USB-C 経由で接続。</dd>
+        </dl>
+      </div>
+    </div>
+
+    <!-- タイムラプス -->
+    <div class="scene-card">
+      <div class="scene-card-head">
+        <div class="scene-icon">⏱</div>
+        <div>
+          <div class="scene-title">タイムラプス</div>
+          <div class="scene-sub">TIMELAPSE / HYPERLAPSE</div>
+        </div>
+      </div>
+      <div class="scene-card-body">
+        <dl class="kv">
+          <dt>モード</dt>     <dd><span class="val">Timelapse / Hyperlapse</span></dd>
+          <dt>解像度</dt>     <dd>4K（最大画質）</dd>
+          <dt>カラー</dt>     <dd>D-Log M（空のグラデが豊か）</dd>
+          <dt>WB</dt>         <dd><span class="val">マニュアル固定</span>（変色防止）</dd>
+          <dt>露出</dt>       <dd>マニュアル（Auto は禁止）</dd>
+          <dt>シャッター</dt> <dd>間隔の 1/2 以下（例: 3 s間隔→1/6 s 以下）</dd>
+          <dt>ND</dt>         <dd>ND64〜400（スローシャッター向け）</dd>
+          <dt>備考</dt>       <dd>電池消費大。モバイルバッテリー常時接続推奨。</dd>
+        </dl>
+      </div>
+    </div>
+
+  </div><!-- /scene-grid -->
+</section>
+<section id="set-common">
+  <h2>共通設定 <small>COMMON SETTINGS</small></h2>
+  <p class="sub">全シーンで意識しておきたい基本パラメータ。</p>
+
+  <div class="scroll common">
+    <table>
+      <thead>
+        <tr>
+          <th>項目</th>
+          <th>推奨値 / 設定</th>
+          <th>理由・備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hit">
+          <td class="k">SD カード</td>
+          <td class="v">V30 / U3 / A2 、256 GB 以上</td>
+          <td>4K 60fps 連続録画に最低 30 MB/s 書込速度が必要</td>
+        </tr>
+        <tr>
+          <td class="k">ファイル形式</td>
+          <td class="v">MP4（H.264）or MOV（H.265）</td>
+          <td>H.265 は画質↑ファイルサイズ↓。古い Mac は H.264 推奨</td>
+        </tr>
+        <tr>
+          <td class="k">ホワイトバランス</td>
+          <td class="v">晴天: 5600K、曇り: 6200K</td>
+          <td>D-Log M 使用時は必ずマニュアル固定</td>
+        </tr>
+        <tr>
+          <td class="k">ND フィルター</td>
+          <td class="v">屋外昼間: ND8〜ND64</td>
+          <td>180° シャッター則を守るために必要。マグネット着脱式が便利</td>
+        </tr>
+        <tr>
+          <td class="k">ジンバルモード</td>
+          <td class="v">FPV / Pan Follow / Tilt Lock を場面で切替</td>
+          <td>Tilt Lock は水平ラインが絵になる景観に効果的</td>
+        </tr>
+        <tr>
+          <td class="k">フォーカス</td>
+          <td class="v">顔トラッキング ON（人物）/ MF（固定景色）</td>
+          <td>MF は「ピントリング」を長押しで設定画面が出る</td>
+        </tr>
+        <tr>
+          <td class="k">音声</td>
+          <td class="v">内蔵マイク: 144° 広角 or 指向性</td>
+          <td>屋外の風音はフォームウィンドジャマー併用推奨</td>
+        </tr>
+        <tr>
+          <td class="k">充電</td>
+          <td class="v">撮影前にフル充電、予備バッテリー1本以上</td>
+          <td>4K 60fps は約 70 分で電池切れ。冬は大幅に短縮</td>
+        </tr>
+        <tr>
+          <td class="k">ファームウェア</td>
+          <td class="v">DJI Mimo アプリで最新版へ更新</td>
+          <td>安定性と機能追加のため撮影前に必ず確認</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="set-shutter">
+  <h2>180° シャッター則 <small>180-DEGREE RULE</small></h2>
+  <p class="sub">自然な動きのブラーを得るための基本法則。フレームレートの 2 倍がシャッター速度の分母になります。</p>
+
+  <div class="rule-box">
+    <div class="rule-formula">SS = 1 / (fps × 2)</div>
+    <div class="rule-desc">
+      <b>24fps → 1/48 s（実用: 1/50 s）</b><br>
+      <b>30fps → 1/60 s</b><br>
+      <b>60fps → 1/120 s</b><br>
+      <b>120fps → 1/240 s</b><br>
+      <br>
+      屋外では SS を守ると露出オーバーになるため、<b>ND フィルターで光量調整</b>します。
+    </div>
+  </div>
+
+  <div class="note tip" style="margin-top:18px">
+    <b>ND フィルター選びの目安</b><br>
+    快晴 (EV 15)：ND64〜ND128 ／ 曇り (EV 13)：ND16〜ND32 ／ 薄曇り (EV 12)：ND8〜ND16
+  </div>
+</section>
+<section id="set-card">
+  <h2>SD カード選び <small>RECOMMENDED CARDS</small></h2>
+  <p class="sub">Pocket 3 は UHS-I インターフェース搭載。UHS-II カードも動作しますが速度は UHS-I 上限（約 104 MB/s）に制限されます。</p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>製品</th>
+          <th>容量</th>
+          <th>読込</th>
+          <th>書込</th>
+          <th>クラス</th>
+          <th>適合度</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hit">
+          <td class="k">SanDisk Extreme</td>
+          <td class="n">256 GB</td>
+          <td class="n">190 MB/s</td>
+          <td class="n">130 MB/s</td>
+          <td>V30 / U3 / A2</td>
+          <td><span class="tag">最適</span></td>
+        </tr>
+        <tr class="hit">
+          <td class="k">Samsung PRO Plus</td>
+          <td class="n">256 GB</td>
+          <td class="n">180 MB/s</td>
+          <td class="n">130 MB/s</td>
+          <td>V30 / U3 / A2</td>
+          <td><span class="tag">最適</span></td>
+        </tr>
+        <tr>
+          <td class="k">SanDisk Ultra</td>
+          <td class="n">256 GB</td>
+          <td class="n">150 MB/s</td>
+          <td class="n">—</td>
+          <td>U1 / A1</td>
+          <td><span class="tag sky">可（4K 30fps まで）</span></td>
+        </tr>
+        <tr>
+          <td class="k">不明ブランド大容量</td>
+          <td class="n">512 GB〜</td>
+          <td class="n">未公表</td>
+          <td class="n">未公表</td>
+          <td>不明</td>
+          <td><span class="tag" style="background:var(--warn)">非推奨</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note warn" style="margin-top:12px">
+    <b>注意:</b> 1 TB など極端に大容量でリーズナブルな無名ブランドカードは書込速度が実態と乖離しているケースがあります。4K 録画中に突然停止する原因になるため、SanDisk / Samsung / Lexar などの主要ブランドを選んでください。
+  </div>
+</section>
+<section id="set-post">
+  <h2>MacBook への取り込み <small>IMPORT WORKFLOW</small></h2>
+  <p class="sub">Pocket 3 → MacBook Pro のスムーズなフローです。</p>
+
+  <div class="scroll">
+    <table>
+      <thead>
+        <tr>
+          <th>ステップ</th>
+          <th>方法</th>
+          <th>備考</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="k">① 取り込み</td>
+          <td>SD カードリーダー（USB-C）で直接コピー</td>
+          <td>最速。Thunderbolt 対応リーダーなら実測 90〜100 MB/s</td>
+        </tr>
+        <tr class="hit">
+          <td class="k">② 保存先</td>
+          <td>外付け SSD（M.2 NVMe、USB-C）</td>
+          <td>動画は容量大。内蔵 SSD を圧迫しないよう外付けを推奨</td>
+        </tr>
+        <tr>
+          <td class="k">③ 編集</td>
+          <td>DaVinci Resolve (無料) / Final Cut Pro</td>
+          <td>D-Log M → DJI 公式 LUT を適用。Resolve は LUT 管理が強力</td>
+        </tr>
+        <tr>
+          <td class="k">④ LUT 入手</td>
+          <td>DJI 公式サイト「D-Log M to Rec.709」LUT</td>
+          <td>D-Log M 撮影素材に適用して標準色域に変換</td>
+        </tr>
+        <tr>
+          <td class="k">⑤ 書き出し</td>
+          <td>H.265 4K / YouTube 向けなら H.264 4K</td>
+          <td>Apple ProRes はファイルが巨大になるため SNS 向けには不向き</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note tip" style="margin-top:14px">
+    <b>DJI Mimo アプリ経由の転送は遅い。</b> Wi-Fi 転送は最大でも 30〜40 MB/s 程度。大量素材はカードリーダーが圧倒的に速いです。
+  </div>
+</section>
+<div class="part-head" id="part-scene">
+  <div class="eyebrow">Part 2 — Scene Encyclopedia</div>
+  <h2 class="part-title">シーン別 超詳細設定集</h2>
+  <p class="lead">日常 Vlog から夜景・スポーツ・タイムラプスまで、8シーンそれぞれの最適設定を背景理由・操作手順・トラブルシュート込みで徹底解説。</p>
+</div>
+<section class="scene s1" id="scene-s1">
+  <div class="scene-eyebrow">Scene 01 — Daily Vlog</div>
+  <h2 class="scene-title">日常 Vlog・街歩き</h2>
+  <p class="scene-subtitle">EVERYDAY VLOG / STREET WALK</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 30fps</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">Normal</div></div>
+    <div class="qs"><div class="qs-label">手ブレ補正</div><div class="qs-val">RockSteady</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/60 s</div></div>
+    <div class="qs"><div class="qs-label">ISO</div><div class="qs-val">Auto〜800</div></div>
+    <div class="qs"><div class="qs-label">ND</div><div class="qs-val">ND8〜16</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>このシーンの特性と撮影哲学</h3>
+        <p>日常 Vlog と街歩き撮影は、Osmo Pocket 3 が最も輝くユースケースのひとつです。コンパクトな本体サイズと 3 軸ジンバルの組み合わせは、スマートフォンより圧倒的に滑らかな映像を、ミラーレスカメラより圧倒的に小さな存在感で実現します。</p>
+        <p>このシーンで最優先すべきことは<strong>「即応性」と「滑らかさ」の両立</strong>です。街を歩きながら咄嗟に録画ボタンを押し、ブレのない映像を撮り続けられる。この基本性能を最大限活かすための設定です。</p>
+
+        <h3>解像度・フレームレートの選び方</h3>
+        <p><strong>4K 30fps</strong> が黄金設定です。4K を選ぶ理由は編集時のクロップ余白です。4K で撮影しておけば、1080p にダウンコンバートしても画質ロスなく、さらに縦動画（Instagram Reels / TikTok）にリフレームする場合も 4K なら上下を切り落とすだけで十分な解像度が残ります。</p>
+        <p>24fps は映画的なルックを生み出しますが、日常の動きの多い Vlog では被写体ブラーが目立ちすぎることがあります。迷ったら 30fps を選んでください。</p>
+
+        <h4>なぜ 60fps にしないのか</h4>
+        <p>4K 60fps はより滑らかですが、ファイルサイズが 2 倍になるのと、シャッタースピードを 1/120 秒に上げる必要があるため ND フィルターの選択が複雑になります。また、60fps の映像はどこかゲーム的・監視カメラ的に見える（「ソープオペラ効果」）という意見もあり、Vlog らしい自然な質感には 30fps が適しています。</p>
+
+        <h3>カラープロファイル：Normal を選ぶ理由</h3>
+        <p>日常 Vlog には <strong>Normal モード</strong> が最適です。DJI の Normal モードは単なる「無調整」ではなく、見栄えのよい色調・コントラストが適用された仕上がり済みプロファイルです。撮って出しで十分な品質があり、そのまま SNS にアップできます。</p>
+        <p>D-Log M は後編集を前提としたフラットプロファイルで、LUT を当てない限り眠い発色になります。毎日の記録に LUT グレーディングを行うのは時間がかかりすぎるため、Vlog には Normal が現実的です。</p>
+
+        <h3>手ブレ補正：RockSteady の仕組み</h3>
+        <p>Pocket 3 の <strong>RockSteady</strong> は物理 3 軸ジンバルに加え、電子手ブレ補正（EIS）を組み合わせたハイブリッド方式です。物理ジンバルが大きな振動を吸収し、残った微細なブレを EIS がデジタル処理で補正します。</p>
+        <p>EIS の副作用として若干のクロップが発生しますが、4K で撮影している場合は実用上ほとんど気になりません。RockSteady MAX にするとクロップが増えるため、歩き撮りなら通常の RockSteady で十分です。</p>
+
+        <h3>シャッタースピードと ND フィルター</h3>
+        <p>180° シャッター則から、30fps 撮影では <strong>1/60 秒</strong> が推奨シャッタースピードです。これより速いシャッターだとモーションブラーが出ず、カクついた動きに見えます（特に手の振りや歩行時）。</p>
+        <p>屋外昼間に 1/60 秒を守ると、絞りが f/2.0 固定のため大幅な露出オーバーになります。そこで <strong>ND フィルター</strong> で光量を落とします。晴れた日は ND8〜16 が目安です。</p>
+
+        <h4>ND フィルターの選び方（30fps 用）</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>天候</th><th>EV</th><th>推奨 ND</th><th>補正量</th></tr></thead>
+            <tbody>
+              <tr class="hit"><td>快晴</td><td>EV 14〜15</td><td>ND32〜ND64</td><td>5〜6段</td></tr>
+              <tr><td>晴れ</td><td>EV 13</td><td>ND16〜ND32</td><td>4〜5段</td></tr>
+              <tr><td>薄曇り</td><td>EV 12</td><td>ND8〜ND16</td><td>3〜4段</td></tr>
+              <tr><td>曇り</td><td>EV 10〜11</td><td>ND4〜ND8</td><td>2〜3段</td></tr>
+              <tr><td>屋内・夕暮れ</td><td>EV 8 以下</td><td>不要</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>オートフォーカス設定</h3>
+        <p>日常 Vlog では<strong>顔トラッキング AF</strong> を ON にしておくことを強く推奨します。自分が話している映像、街で人を撮影した映像など、人物が映る場面でピントが自動追従してくれます。</p>
+        <p>顔が画面から外れても再検出して追い直します。手動でタップしてフォーカスロックすることもでき、特定の建物や景色にピントを固定したいときに便利です。</p>
+
+        <h3>音声設定</h3>
+        <p>歩き撮りでは本体内蔵マイクの<strong>指向性モード（前方）</strong>が最適です。カメラ正面の音（自分の声・前方の街の音）を収音しつつ、背後の雑音を低減します。</p>
+        <p>屋外では風切り音が問題になります。フォームのウィンドジャマー（300〜500円程度の安価品でも効果大）を本体上部に装着するだけで大幅改善します。</p>
+
+        <h3>撮影前のチェックリスト</h3>
+      </div>
+      <div class="step-list">
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>バッテリーと SD カードの確認</b>4K/30fps は約 116 分撮影可能。長時間 Vlog ならモバイルバッテリーか Grip &amp; Tripod Combo を用意。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>保護カバーを外す</b>輸送時に付けたジンバル保護カバーを忘れずに外す。付けたまま録画するとジンバルが動かず固定された映像になる。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>設定の確認（上スワイプ）</b>4K / 30fps / Normal / RockSteady になっているかを確認。前回の設定が残っている場合がある。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>ND フィルターの装着</b>屋外なら ND8〜16 を装着。マグネット式なら数秒で着脱可能。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>顔トラッキングの ON 確認</b>クイック設定（下スワイプ）または上スワイプメニューで顔 AF が ON になっているか確認。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>ジンバルキャリブレーション（必要時）</b>映像が傾いて見える場合は平らな場所で設定 → ジンバル → キャリブレーションを実行。</div></div>
+      </div>
+
+      <div class="note tip">
+        <b>プロの一工夫：</b> 歩きながら喋るシーンでは、カメラをやや上方向に向けて自分の顔が画面下 1/3 に来るよう構えると、背景が多く映り込んで Vlog らしい雰囲気になります。真正面から撮ると証明写真的になりがち。
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K (3840×2160)</dd>
+            <dt>フレームレート</dt><dd>30 fps</dd>
+            <dt>シャッター</dt><dd>1/60 s</dd>
+            <dt>ISO</dt><dd>Auto（上限 800）</dd>
+            <dt>カラー</dt><dd>Normal</dd>
+            <dt>WB</dt><dd>Auto</dd>
+            <dt>ND</dt><dd>ND8〜ND16（屋外）</dd>
+            <dt>手ブレ補正</dt><dd>RockSteady</dd>
+            <dt>AF</dt><dd>顔トラッキング ON</dd>
+            <dt>マイク</dt><dd>指向性（前方）</dd>
+            <dt>ビットレート</dt><dd>130 Mbps (H.265)</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚠</span> よくあるミス</div>
+        <div class="aside-card-body" style="font-size:13px">
+          <ul style="margin:0;padding-left:1.3em">
+            <li>保護カバー付けたまま録画</li>
+            <li>ND なしで 1/60 秒固定 → 露出オーバー</li>
+            <li>顔 AF OFF で移動中にピントが外れる</li>
+            <li>マイクを指で塞ぐ</li>
+            <li>SD カード容量不足で途中停止</li>
+          </ul>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">📦</span> 必要なアクセサリー</div>
+        <div class="aside-card-body" style="font-size:13px">
+          <ul style="margin:0;padding-left:1.3em">
+            <li>ND8〜ND16 フィルター（マグネット式）</li>
+            <li>Grip &amp; Tripod Combo（長時間用）</li>
+            <li>ウィンドジャマー（屋外用）</li>
+            <li>microSD V30/U3、256GB 以上</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s2" id="scene-s2">
+  <div class="scene-eyebrow">Scene 02 — Travel &amp; Landscape</div>
+  <h2 class="scene-title">旅行・風景</h2>
+  <p class="scene-subtitle">TRAVEL / LANDSCAPE / NATURE</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 30fps</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">D-Log M</div></div>
+    <div class="qs"><div class="qs-label">手ブレ補正</div><div class="qs-val">HorizonSteady</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/60 s</div></div>
+    <div class="qs"><div class="qs-label">ISO</div><div class="qs-val">Auto〜400</div></div>
+    <div class="qs"><div class="qs-label">ND</div><div class="qs-val">ND16〜64</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>旅行撮影で求められるもの</h3>
+        <p>旅行映像には「その場の空気感」を残すことが求められます。青空のグラデーション、夕焼けの赤みと影の深さ、雄大な山並みの立体感。これらを後から最大限に引き出すために、撮影時点で<strong>最大限の情報量（ダイナミックレンジ）を記録</strong>することが最優先です。</p>
+        <p>そのために D-Log M カラープロファイルを使います。見た目は眠い発色ですが、ハイライトとシャドウに豊富な情報が残っており、後から好みの色調に仕上げられます。</p>
+
+        <h3>D-Log M の正しい理解</h3>
+        <p>D-Log M はDJI独自のログガンマカーブです。通常のカメラが明暗を S 字カーブで記録するのに対し、Log はほぼ直線的に記録します。これにより白飛びと黒つぶれが起きにくくなり、より広いダイナミックレンジを記録できます。</p>
+        <div class="cmp">
+          <div class="cmp-cell">
+            <h5 style="color:var(--sky)">Normal</h5>
+            <ul>
+              <li>撮って出しで完成</li>
+              <li>コントラスト・彩度が最適化済み</li>
+              <li>空は白飛びしやすい</li>
+              <li>後からの色調整余地が小さい</li>
+            </ul>
+          </div>
+          <div class="cmp-cell">
+            <h5 style="color:var(--pcb)">D-Log M</h5>
+            <ul>
+              <li>フラットで眠い発色（意図的）</li>
+              <li>ハイライト・シャドウに情報が残る</li>
+              <li>LUT 適用が必須</li>
+              <li>DaVinci Resolve で真価を発揮</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>HorizonSteady の活用</h3>
+        <p>旅行撮影でのジンバルモードは <strong>HorizonSteady</strong> が最も効果的です。坂道・斜面・乗り物の揺れの中でも水平ラインが維持され、景色が傾くことなく撮影できます。特に海辺の水平線、山並みのスカイライン、都市の高層ビル群など、「まっすぐ」が映える景色で威力を発揮します。</p>
+        <p>注意点として、本体を 45° 以上傾けると HorizonSteady の補正限界を超えて傾きます。通常の持ち歩きの範囲内（±30° 程度）では問題ありません。</p>
+
+        <h3>ホワイトバランスはマニュアル固定</h3>
+        <p>D-Log M 使用時は必ずホワイトバランスをマニュアルで固定してください。Auto WB は光源の変化に応じてリアルタイムで色調を変えます。通常モードでは自然ですが、D-Log M で Auto WB を使うと、シーンが変わるたびにグレーディング設定が狂います。</p>
+        <p>推奨値：晴天屋外 <strong>5500〜5600K</strong>、曇り <strong>6200〜6500K</strong>、日陰 <strong>7000K</strong>。撮影環境に合わせて一度設定したら変えない。</p>
+
+        <h4>LUT 適用の手順（DaVinci Resolve）</h4>
+      </div>
+      <div class="step-list">
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>DJI 公式 LUT をダウンロード</b>DJI サポートページ → 「D-Log M Color Transformation」LUT ファイル（.cube）を入手。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>Resolve に LUT を登録</b>Color ページ → LUTs タブ → Open LUT Folder に .cube ファイルをコピー → Refresh。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>LUT ノードを追加</b>Color ページのノードエディタで最後段に LUT ノードを追加（Shift+Space → LUT）。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>「D-Log M to Rec.709」を適用</b>LUT ノードを右クリック → Lookup Tables → D-Log M to Rec.709 を選択。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>前段のノードでグレーディング</b>LUT ノードの前に調整ノードを配置し、Lift/Gamma/Gain で細かく色調整。</div></div>
+      </div>
+
+      <div class="note" style="margin-top:4px">
+        <b>構図のヒント:</b> 風景撮影では三分割法（画面を縦横三等分した交点に被写体を置く）が基本ですが、Pocket 3 の 20mm 相当の広角レンズは前景を入れた奥行きのある構図で真価を発揮します。手前に花・岩・人物を入れることで立体感が生まれます。
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K (3840×2160)</dd>
+            <dt>フレームレート</dt><dd>30 fps（24 fps も可）</dd>
+            <dt>シャッター</dt><dd>1/60 s（MF）</dd>
+            <dt>ISO</dt><dd>Auto（上限 400）</dd>
+            <dt>カラー</dt><dd>D-Log M</dd>
+            <dt>WB</dt><dd>マニュアル固定</dd>
+            <dt>ND</dt><dd>ND16〜ND64（屋外）</dd>
+            <dt>手ブレ補正</dt><dd>HorizonSteady</dd>
+            <dt>AF</dt><dd>エリア / MF（遠景）</dd>
+            <dt>マイク</dt><dd>全方向（環境音）</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">🎨</span> グレーディング後の仕上げ目安</div>
+        <div class="aside-card-body" style="font-size:13px">
+          <ul style="margin:0;padding-left:1.3em">
+            <li>空の彩度をやや上げる（+10〜20）</li>
+            <li>緑の色相を黄色寄りに（自然な葉の色）</li>
+            <li>シャドウをやや持ち上げる（-20 → -10 程度）</li>
+            <li>ハイライトを少し抑える（露出オーバー防止）</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s3" id="scene-s3">
+  <div class="scene-eyebrow">Scene 03 — Sports &amp; Action</div>
+  <h2 class="scene-title">スポーツ・アクション</h2>
+  <p class="scene-subtitle">SPORTS / ACTION / FAST MOTION</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 60fps</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">Normal</div></div>
+    <div class="qs"><div class="qs-label">手ブレ補正</div><div class="qs-val">RockSteady MAX</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/500 s〜</div></div>
+    <div class="qs"><div class="qs-label">ISO</div><div class="qs-val">Auto</div></div>
+    <div class="qs"><div class="qs-label">AF</div><div class="qs-val">スポーツ AF</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>高速被写体の撮り方の原則</h3>
+        <p>スポーツ・アクション撮影の最大の敵は<strong>被写体ブラー（モーションブラー）</strong>です。走る・飛ぶ・跳ねる被写体がブレると映像がぼやけて見え、迫力が半減します。これを防ぐには高速なシャッタースピードが必要です。</p>
+        <p>ただし速すぎるシャッターも問題で、コマ送りのようにカクつく（「ストロボ効果」と呼ばれる）映像になります。理想は「被写体がわずかにブレる速度」—目安は<strong>1/250〜1/500 秒</strong>が多くの場面で適切です。</p>
+
+        <h3>フレームレートの選択</h3>
+        <p><strong>4K 60fps</strong> がスポーツ撮影の標準設定です。60fps は 30fps の 2 倍のフレームを記録するため、激しい動きでもヌルヌルとした滑らかな映像になります。また、編集時に 60fps を 30fps タイムラインに乗せると、<strong>50% スロー再生</strong>が可能になります。つまり通常速と半速スローの両方の素材として使えるという一石二鳥の利点があります。</p>
+
+        <h4>スロー優先なら 1080p 120fps / 240fps</h4>
+        <p>スローモーションが主目的なら 1080p 120fps（4× スロー）または 1080p 240fps（8× スロー）が最大効果です。ただし解像度が下がるため、メイン映像として使う場合は 4K 60fps と組み合わせることを推奨します。</p>
+
+        <h3>高速シャッターと ND フィルター</h3>
+        <p>スポーツ撮影では 180° 則（SS = 1/fps × 2）をあえて破ることがあります。被写体ブラーを完全になくすために 1/500〜1/1000 秒を使う場合、極端に露出アンダーになります。ISO を上げるか、ND を外して対応します。</p>
+
+        <div class="formula">SS: 1/250〜1/500 s<br>for 60fps Action</div>
+
+        <div class="scroll">
+          <table>
+            <thead><tr><th>シーン例</th><th>推奨 SS</th><th>理由</th></tr></thead>
+            <tbody>
+              <tr><td>ウォーキング・ジョギング</td><td class="k">1/120 s</td><td>180° 則（60fps 用）。自然なブラー</td></tr>
+              <tr class="hit"><td>サイクリング・スケート</td><td class="k">1/250 s</td><td>脚の動きが止まる速度</td></tr>
+              <tr><td>サッカー・バスケット</td><td class="k">1/500 s</td><td>ボールと選手のブレを抑える</td></tr>
+              <tr><td>モータースポーツ・飛行機</td><td class="k">1/1000 s 以上</td><td>被写体が完全に止まる</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>スポーツ AF の仕組みと限界</h3>
+        <p>Pocket 3 のスポーツ AF は、被写体の動き方向を予測して先読みフォーカスを行います。通常の AF より応答速度が上がりますが、ジンバルのパン・チルト速度に限界があるため、高速で横切る被写体を完全に追従するのは困難です。<strong>構図を固定してフレームに被写体が入ってくる撮り方</strong>（「流し撮り」の逆）の方が成功率が高いです。</p>
+
+        <h3>RockSteady MAX の使い方</h3>
+        <p>走りながらの撮影や手持ちでの激しい動きには <strong>RockSteady MAX</strong> を使います。ただしクロップが大きいため、被写体が小さく映りやすくなります。撮影距離に注意して、被写体に近めに立つことを意識してください。</p>
+        <p>自分がアクティビティをしながら撮影（サーフィン、スノーボード等）には FPV モードも選択肢です。動的で臨場感のある映像が撮れます。</p>
+
+        <h3>発熱と録画停止への対処</h3>
+        <p>4K 60fps や 120fps は処理負荷が高く、本体が発熱します。直射日光下での長時間撮影は熱保護が働き自動停止することがあります。対策として：</p>
+        <ul>
+          <li>日陰での撮影インターバルを設ける</li>
+          <li>保冷剤（ジッパーバッグに入れて）を本体に当てる（水濡れ注意）</li>
+          <li>長時間連続より、セット間に電源を切るなどのインターバル管理</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K 60fps</dd>
+            <dt>スロー用</dt><dd>1080p 120fps / 240fps</dd>
+            <dt>シャッター</dt><dd>1/250〜1/500 s</dd>
+            <dt>ISO</dt><dd>Auto</dd>
+            <dt>カラー</dt><dd>Normal</dd>
+            <dt>WB</dt><dd>Auto</dd>
+            <dt>ND</dt><dd>状況に応じて ND4〜ND32</dd>
+            <dt>手ブレ補正</dt><dd>RockSteady MAX</dd>
+            <dt>AF</dt><dd>スポーツ AF</dd>
+            <dt>マイク</dt><dd>全方向</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s4" id="scene-s4">
+  <div class="scene-eyebrow">Scene 04 — Night &amp; Low Light</div>
+  <h2 class="scene-title">夜景・暗所</h2>
+  <p class="scene-subtitle">NIGHT SCENE / LOW LIGHT</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 24fps</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">D-Log M</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/50 s（固定）</div></div>
+    <div class="qs"><div class="qs-label">ISO</div><div class="qs-val">手動 400〜3200</div></div>
+    <div class="qs"><div class="qs-label">ND</div><div class="qs-val">なし</div></div>
+    <div class="qs"><div class="qs-label">WB</div><div class="qs-val">手動固定</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>暗所撮影の根本的な問題</h3>
+        <p>夜景撮影の本質的な課題は<strong>光量不足</strong>です。カメラは光が少ないと情報を十分に取り込めず、電気的にゲインを上げて（ISO を上げて）明るさを補います。この増幅処理の副作用がノイズ（画像のざらつき）です。</p>
+        <p>Pocket 3 の 1/1.3 型センサーはスマートフォンより大きく、暗所性能は大幅に上回ります。しかし一眼レフほどではなく、ISO 3200 を超えるとノイズが目立ちはじめます。<strong>いかに ISO を低く抑えながら適正露出を確保するか</strong>が夜景撮影の技術です。</p>
+
+        <h3>フレームレートは 24fps が最善</h3>
+        <p>夜景には<strong>4K 24fps</strong> を推奨します。理由は 1 フレームあたりの露光時間です。24fps では 1 フレームの時間が 1/24 秒（約 41ms）あります。これに対し 30fps は 1/30 秒（33ms）、60fps は 1/60 秒（17ms）です。シャッタースピードを 1/50 秒（180° 則の 24fps 版）に設定すると、1 フレームの間に十分な光量を取り込めます。</p>
+        <p>60fps にすると 1/120 秒というシャッタースピードが必要になり、光量が少ない夜景では ISO を大幅に上げる必要が生じます。24fps はこの問題を最小化します。</p>
+
+        <h3>D-Log M が夜景に向く理由</h3>
+        <p>夜景は明暗差が極めて大きい（ネオン看板が明るく、路地が暗い）ため、ダイナミックレンジの広さが直接映像品質に反映されます。D-Log M はこの明暗差を最大限に記録し、後処理でシャドウを持ち上げたりハイライトを落としたりする調整幅を確保します。</p>
+
+        <h3>ISO のマニュアル制御</h3>
+        <p>夜景では Auto ISO に任せてはいけません。Auto は適正露出に向けて ISO をどんどん上げてしまい、結果的に大量のノイズが乗った映像になります。</p>
+        <p><strong>マニュアル ISO の設定手順：</strong></p>
+        <ol>
+          <li>SS を 1/50 秒に固定</li>
+          <li>ISO 400 から始める</li>
+          <li>スクリーンを見ながら明るさが適正になるよう ISO を上げる</li>
+          <li>ISO 1600 を超えたら許容できるノイズかを確認</li>
+          <li>ISO 3200 が限界目安（それ以上は Resolve でノイズ低減を検討）</li>
+        </ol>
+
+        <h4>ノイズ低減の後処理</h4>
+        <p>DaVinci Resolve の<strong>Ultra NR（Noise Reduction）</strong> は Pocket 3 の夜景素材に非常に効果的です。Temporal NR と Spatial NR を組み合わせることで、高 ISO ノイズを大幅に軽減できます。ただし処理が重いため M1 以降の Mac や GPU を積んだ PC で実行することを推奨します。</p>
+
+        <h3>三脚と固定撮影</h3>
+        <p>三脚で固定して撮影する場合はジンバル手ブレ補正を OFF にすることを検討してください。三脚使用時に EIS が誤動作して映像が揺れることがあります（固定撮影なのにわずかに動いて見える現象）。固定 + 手ブレ補正 OFF で最も安定した映像が得られます。</p>
+
+        <h3>ホワイトバランスと光源の種類</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>光源</th><th>色温度</th><th>WB 設定値</th></tr></thead>
+            <tbody>
+              <tr><td>LED 街灯（白色）</td><td>5000〜6500K</td><td>5500K</td></tr>
+              <tr class="hit"><td>ネオン・看板（混合）</td><td>混合</td><td>4000〜4500K（肌色重視）</td></tr>
+              <tr><td>白熱灯・電球</td><td>2700〜3000K</td><td>3000K</td></tr>
+              <tr><td>蛍光灯（緑がかり）</td><td>4000K 相当</td><td>4200K + マゼンタ補正</td></tr>
+              <tr><td>夜の月明かり・青空</td><td>7000〜10000K</td><td>6500K</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note warn">
+          <b>フリッカーに注意：</b> 蛍光灯・LED 照明下では電源周波数（日本は 50/60Hz）によるフリッカーが映像に縞模様として現れることがあります。SS を 1/50 秒（50Hz エリア）または 1/60 秒（60Hz エリア）に合わせることで軽減できます。
+        </div>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K 24fps</dd>
+            <dt>シャッター</dt><dd>1/50 s（MF）</dd>
+            <dt>ISO</dt><dd>手動 400〜3200</dd>
+            <dt>カラー</dt><dd>D-Log M</dd>
+            <dt>WB</dt><dd>手動固定</dd>
+            <dt>ND</dt><dd>なし（暗所は不要）</dd>
+            <dt>手ブレ補正</dt><dd>RockSteady（三脚時 OFF）</dd>
+            <dt>AF</dt><dd>顔優先 or MF</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">💡</span> 補助光のすすめ</div>
+        <div class="aside-card-body" style="font-size:13px">
+          ISO を無暗に上げる前に、小型 LED ライト（Aputure MC 等）を追加するだけで ISO を 2〜3 段下げられます。Pocket 3 のコールドシューに装着可能なアクセサリーも市販されています。
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s5" id="scene-s5">
+  <div class="scene-eyebrow">Scene 05 — Interview &amp; Talking Head</div>
+  <h2 class="scene-title">インタビュー・トーク</h2>
+  <p class="scene-subtitle">INTERVIEW / PODCAST-STYLE / TALKING HEAD</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 24fps</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">D-Log M</div></div>
+    <div class="qs"><div class="qs-label">AF</div><div class="qs-val">顔優先</div></div>
+    <div class="qs"><div class="qs-label">手ブレ補正</div><div class="qs-val">OFF or RS</div></div>
+    <div class="qs"><div class="qs-label">マイク</div><div class="qs-val">外部 or 指向性</div></div>
+    <div class="qs"><div class="qs-label">WB</div><div class="qs-val">手動固定</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>インタビュー映像で最重要な 2 要素</h3>
+        <p>インタビュー・トーク映像で視聴者が最も気にするのは<strong>①音声の明瞭さ</strong>と<strong>②ピントの正確さ</strong>の 2 点です。映像の色調や解像度は二次的な問題です。音がこもっていたりピントが外れていたりすると、内容がよくても視聴者に信頼されません。</p>
+
+        <h3>音声が最優先：外部マイクの使用</h3>
+        <p>内蔵マイクは Pocket 3 の 3 マイクアレイが十分な品質を持っていますが、<strong>収録音声の品質を一段上げるためには外部マイクが不可欠</strong>です。特に以下の場面では外部マイクを強く推奨します：</p>
+        <ul>
+          <li>複数人のインタビュー（距離が離れる）</li>
+          <li>屋外（風音・環境ノイズが多い）</li>
+          <li>エアコン・空調音がある室内</li>
+          <li>YouTube・Podcast など音声品質が問われるコンテンツ</li>
+        </ul>
+
+        <h4>外部マイクの接続方法</h4>
+        <p><strong>DJI Mic 2（ワイヤレスラベリアマイク）</strong>が最も統合性が高く推奨です。受信機を Pocket 3 の USB-C ポートに直接差すだけで認識します。電波を使うため話者が動いても問題なく、2 台の送信機を同時使用できるため 2 人対談にも対応。</p>
+        <p>有線の 3.5mm マイクを使う場合は USB-C → 3.5mm アダプター（DJI 純正またはサードパーティ）が必要です。</p>
+
+        <h4>音量レベルの設定</h4>
+        <p>収録音声のピークレベルは <strong>-12〜-6 dB</strong> に収まるよう調整します。ピークが 0 dB に達すると音割れ（クリッピング）が発生し、後から修正できません。収録時は余裕を持って低めに設定するのが鉄則です。</p>
+
+        <h3>フォーカスとフレーミング</h3>
+        <p>インタビューでは話者の<strong>目（正確には瞳）</strong>にピントが合っていることが最重要です。顔トラッキング AF を ON にすれば Pocket 3 が自動で顔を検出してピントを合わせ続けます。</p>
+        <p>フレーミングの基本は<strong>三分割法</strong>：話者の目を画面上 1/3 の高さに、顔を画面左か右の 1/3 に配置します。ただし Pocket 3 の画角（20mm 相当）は広角なので、話者に近すぎると顔が歪みます。<strong>最低 1.5m 以上離れて</strong>撮影するのが自然な顔の比率になります。</p>
+
+        <h3>カラープロファイルと肌色</h3>
+        <p>人物撮影では<strong>肌色の再現性</strong>が重要です。D-Log M で撮影し後から肌色を微調整するのが最善ですが、時間がない場合は Normal でも十分な品質があります。</p>
+        <p>D-Log M を使う場合は LUT 適用後に DaVinci Resolve の <strong>Qualifier</strong> ツールで肌色を選択し、色相・彩度を微調整すると自然で好印象な仕上がりになります。</p>
+
+        <h3>背景のボケを作る方法</h3>
+        <p>Pocket 3 のセンサーは f/2.0 ですが、焦点距離が 4mm（20mm 相当）と短いため、スマートフォン同様に背景は比較的シャープに写ります。背景をぼかしたい場合：</p>
+        <ul>
+          <li>話者をできるだけ背景から離す（背景との距離を大きくする）</li>
+          <li>カメラを話者に近づける（被写体との距離を短くする）</li>
+          <li>DaVinci Resolve の Magic Mask + Blur で後処理で背景をぼかす（時間がかかる）</li>
+        </ul>
+
+        <div class="note tip">
+          <b>照明のヒント：</b> 窓を側面に配置して自然光を「ライトボックス」として使う「サイドライト」が最もコストゼロで効果的です。話者の顔に片側から光が当たり、反対側に緩やかな影がつく立体感のある照明になります。窓の逆側に白い布や反射板を置くと影が緩和されます。
+        </div>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K 24fps（または 30fps）</dd>
+            <dt>シャッター</dt><dd>1/50 s</dd>
+            <dt>ISO</dt><dd>手動（ちらつきのない値）</dd>
+            <dt>カラー</dt><dd>D-Log M</dd>
+            <dt>WB</dt><dd>手動固定</dd>
+            <dt>ND</dt><dd>屋外時 ND8〜16</dd>
+            <dt>手ブレ補正</dt><dd>OFF（固定）or RockSteady</dd>
+            <dt>AF</dt><dd>顔トラッキング優先</dd>
+            <dt>マイク</dt><dd>DJI Mic 2（推奨）</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s6" id="scene-s6">
+  <div class="scene-eyebrow">Scene 06 — Timelapse &amp; Hyperlapse</div>
+  <h2 class="scene-title">タイムラプス・ハイパーラプス</h2>
+  <p class="scene-subtitle">TIMELAPSE / HYPERLAPSE / MOTION LAPSE</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">モード</div><div class="qs-val">Timelapse</div></div>
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">D-Log M</div></div>
+    <div class="qs"><div class="qs-label">WB</div><div class="qs-val">手動固定</div></div>
+    <div class="qs"><div class="qs-label">露出</div><div class="qs-val">手動固定</div></div>
+    <div class="qs"><div class="qs-label">電源</div><div class="qs-val">外部給電推奨</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>タイムラプスの原理と設定の考え方</h3>
+        <p>タイムラプスは一定間隔で静止画（またはフレーム）を記録し、それを連続再生することで時間を圧縮して見せる技法です。インターバルが短いほど動きが速く見え、長いほど遅く見えます。</p>
+        <p>Pocket 3 はタイムラプスを本体内で MP4 動画として書き出します（静止画連番での保存は非対応）。このため個別フレームへのアクセスはできませんが、手軽さは抜群です。</p>
+
+        <h4>インターバル時間の目安</h4>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>被写体</th><th>推奨インターバル</th><th>1分の動きを何秒に</th></tr></thead>
+            <tbody>
+              <tr><td>日の出・日の入り</td><td class="k">3〜5 s</td><td>1時間 → 約 48〜80 秒（30fps 出力）</td></tr>
+              <tr class="hit"><td>雲の流れ</td><td class="k">2〜3 s</td><td>10分 → 約 20〜30 秒</td></tr>
+              <tr><td>街の人の流れ</td><td class="k">1〜2 s</td><td>5分 → 約 25〜50 秒</td></tr>
+              <tr><td>植物の成長</td><td class="k">30〜60 s</td><td>1日 → 約 24〜48 秒</td></tr>
+              <tr><td>星の動き（星景）</td><td class="k">10〜30 s</td><td>1時間 → 約 4〜12 秒</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>露出はマニュアル固定が絶対条件</h3>
+        <p>タイムラプスで Auto 露出・Auto WB は絶対に使ってはいけません。明るさが変わるたびに 1 フレームずつ露出が変化し、完成映像でフリッカー（点滅）が発生します。1 時間撮影して再生したら全体がちかちかしていた、という最悪の失敗パターンの原因です。</p>
+
+        <h4>セットアップ手順</h4>
+      </div>
+      <div class="step-list">
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>場所と構図を決める</b>三脚で固定。画面内に動きのある要素（雲・人・光）があるか確認。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>WB をマニュアルに設定</b>現在の光源に合った色温度を手動で設定。Auto WB は OFF。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>露出をマニュアルに設定</b>SS・ISO を手動で設定。ND フィルターで明るさを調整し、ISO を下げる。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>フォーカスを MF に固定</b>ピントポイントを決めて MF でロック。AF のハンチングを防ぐ。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>D-Log M に設定</b>空のグラデーションを最大限に記録するため D-Log M を選択。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>外部電源を接続</b>Grip &amp; Tripod Combo + モバイルバッテリーで充電しながら撮影。長時間は必須。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>インターバルと時間を設定して録画開始</b>タイムラプスモードでインターバル・録画時間を設定 → 録画ボタン。</div></div>
+      </div>
+
+      <div class="prose">
+        <h3>ハイパーラプスの種類と使い方</h3>
+        <p>ハイパーラプスはカメラが移動しながらタイムラプスを撮影するモードです。Pocket 3 のジンバルが動きを滑らかにしながら記録します。</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>ハイパーラプス種類</th><th>動き方</th><th>最適な被写体</th></tr></thead>
+            <tbody>
+              <tr class="hit"><td class="k">フリー</td><td>自由に歩き撮り</td><td>街歩き・通勤路・市場</td></tr>
+              <tr><td class="k">サークル</td><td>被写体を中心に周回</td><td>建物・オブジェ・人物</td></tr>
+              <tr><td class="k">直線</td><td>一直線に移動</td><td>廊下・橋・海岸線</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note warn">
+          <b>電池消費について：</b> タイムラプス・ハイパーラプスはジンバルが常時駆動し続けるため電池消費が特に大きいです。4〜6 時間の撮影にはモバイルバッテリー（20,000mAh 以上推奨）と Grip &amp; Tripod Combo の併用が現実的です。
+        </div>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>モード</dt><dd>Timelapse / Hyperlapse</dd>
+            <dt>解像度</dt><dd>4K 最高画質</dd>
+            <dt>カラー</dt><dd>D-Log M</dd>
+            <dt>WB</dt><dd>マニュアル固定（必須）</dd>
+            <dt>露出</dt><dd>マニュアル固定（必須）</dd>
+            <dt>AF</dt><dd>MF 固定（必須）</dd>
+            <dt>ND</dt><dd>ND64〜ND400（スロー SS 用）</dd>
+            <dt>電源</dt><dd>モバイルバッテリー給電</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s7" id="scene-s7">
+  <div class="scene-eyebrow">Scene 07 — Slow Motion</div>
+  <h2 class="scene-title">スローモーション</h2>
+  <p class="scene-subtitle">SLOW MOTION / HIGH SPEED CAPTURE</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">1080p 240fps</div></div>
+    <div class="qs"><div class="qs-label">スロー倍率</div><div class="qs-val">最大 8×</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/480 s</div></div>
+    <div class="qs"><div class="qs-label">ND</div><div class="qs-val">ND8〜32</div></div>
+    <div class="qs"><div class="qs-label">マイク</div><div class="qs-val">なし（後でBGM）</div></div>
+    <div class="qs"><div class="qs-label">カード</div><div class="qs-val">V30 必須</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>Pocket 3 のスロー再生能力</h3>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>撮影 fps</th><th>出力 fps</th><th>スロー倍率</th><th>解像度</th></tr></thead>
+            <tbody>
+              <tr><td class="k">4K 120fps</td><td>30fps</td><td>4×</td><td>4K</td></tr>
+              <tr><td class="k">1080p 120fps</td><td>30fps</td><td>4×</td><td>1080p</td></tr>
+              <tr class="hit"><td class="k">1080p 240fps</td><td>30fps</td><td>8×</td><td>1080p</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>最大スロー（8×）は 1080p 240fps モードで実現します。水しぶき・炎・料理・スポーツの瞬間など、通常速では見えない動きを可視化できます。</p>
+
+        <h3>スロー撮影に必要な照明量</h3>
+        <p>240fps 撮影では 1 フレームあたりの露光時間が 1/480 秒しかありません。これは通常の 30fps（1/60 秒）の 8 分の 1 しか光を取り込めないことを意味します。<strong>暗い場所でのスロー撮影は非常に難しい</strong>です。晴天の屋外か十分な照明がある室内で撮影してください。</p>
+
+        <h3>SD カードの要件</h3>
+        <p>240fps は毎秒 240 フレームを書き込むため、カードへの書込速度要求が非常に高くなります。<strong>V30（連続書込 30 MB/s 以上）</strong>は最低条件で、V60 以上があればより安定します。書込速度不足のカードを使うと途中で録画が止まります。</p>
+
+        <h3>スロー映像の編集テクニック</h3>
+        <p>DaVinci Resolve でのスロー再生設定：</p>
+        <ol>
+          <li>30fps タイムラインに 240fps クリップを配置</li>
+          <li>クリップを右クリック → Change Clip Speed → 12.5% に設定（8× スロー）</li>
+          <li>または Clip Attributes → Frame Rate → 30fps に変更（自動でスロー化）</li>
+        </ol>
+
+        <div class="note">
+          <b>スロー映像に音はありません：</b> Pocket 3 のスローモーションモードではマイクが録音されません（または音がほぼ使えない品質）。後から BGM やナレーションをかぶせることを前提に撮影してください。
+        </div>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 推奨設定サマリー</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>モード</dt><dd>スローモーション</dd>
+            <dt>解像度</dt><dd>1080p 240fps（最大スロー）</dd>
+            <dt>シャッター</dt><dd>1/480 s</dd>
+            <dt>ISO</dt><dd>Auto（低く抑える）</dd>
+            <dt>ND</dt><dd>ND8〜32（屋外昼間）</dd>
+            <dt>手ブレ補正</dt><dd>RockSteady MAX</dd>
+            <dt>SDカード</dt><dd>V30 以上必須</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="scene s8" id="scene-s8">
+  <div class="scene-eyebrow">Scene 08 — Adverse Conditions</div>
+  <h2 class="scene-title">雨天・悪条件下</h2>
+  <p class="scene-subtitle">RAIN / DUST / HARSH ENVIRONMENT</p>
+
+  <div class="qspec">
+    <div class="qs"><div class="qs-label">防水</div><div class="qs-val">非対応（IPX なし）</div></div>
+    <div class="qs"><div class="qs-label">保護</div><div class="qs-val">防水ケース必須</div></div>
+    <div class="qs"><div class="qs-label">解像度</div><div class="qs-val">4K 30fps</div></div>
+    <div class="qs"><div class="qs-label">WB</div><div class="qs-val">手動固定</div></div>
+    <div class="qs"><div class="qs-label">カラー</div><div class="qs-val">D-Log M</div></div>
+    <div class="qs"><div class="qs-label">SS</div><div class="qs-val">1/60 s</div></div>
+  </div>
+
+  <div class="article">
+    <div class="article-main">
+      <div class="prose">
+        <h3>最重要注意事項：Pocket 3 は防水非対応</h3>
+        <p>DJI Osmo Pocket 3 は <strong>IP 防塵・防水規格を持ちません</strong>。少量の水滴でもジンバルモーターや基板にダメージを与える可能性があります。雨天・海辺・プールサイドでの撮影は必ず防水対策を施してから行ってください。</p>
+
+        <h4>防水ケースの選択肢</h4>
+        <ul>
+          <li><strong>DJI 純正防水ケース</strong>（存在する場合）：最も適合性が高いが価格が高め</li>
+          <li><strong>サードパーティ防水ハウジング</strong>：ダイビング対応品は水深 40〜60m 対応のものもある</li>
+          <li><strong>市販チャック付き防水袋 + カバー</strong>：小雨程度なら対応可能。ただし操作性は大幅低下</li>
+        </ul>
+
+        <h3>雨天での映像の特性</h3>
+        <p>雨天は映像的には非常に魅力的なシーンです。水たまりの反射、雨粒が作る波紋、霧雨の中の街並み。これらは晴天では撮れない独自の映像を生み出します。</p>
+        <p>雨天は光量が落ちるため、晴天設定からの変更が必要です：</p>
+        <ul>
+          <li>ND フィルターを外す（または薄いもの ND4 以下に変更）</li>
+          <li>ISO を上げる（400〜1600 の範囲で）</li>
+          <li>シャッタースピードは 1/60 秒を維持</li>
+          <li>WB を 6500〜7000K（曇り・雨は青みが強いため暖色側に寄せる）</li>
+        </ul>
+
+        <h3>レンズへの水滴への対処</h3>
+        <p>防水ケースを使っていても、ケースのレンズ面に水滴が付くと映像がにじみます。撮影前に必ずレンズ面を確認し、マイクロファイバークロスで拭いてください。シリコーン系レンズコーティングスプレー（eyeglass lens のもの）をケースの前面ガラスに塗布しておくと水滴が弾かれやすくなります。</p>
+
+        <h3>海辺・塩害への対策</h3>
+        <p>海辺での撮影は塩分を含む潮風が最大の敵です。塩分は電子部品を腐食させます。撮影後は必ず：</p>
+        <ol>
+          <li>真水で濡らしたクロスで外装を拭く（ジンバル可動部に水が入らないよう注意）</li>
+          <li>乾燥した環境で十分乾燥させる</li>
+          <li>USB-C ポートに塩が入っていないか確認</li>
+        </ol>
+
+        <h3>砂埃への対策</h3>
+        <p>砂漠・砂浜・工事現場など砂埃が多い環境では、ジンバルのモーター可動部に砂が入ると動作不良の原因になります。使用しない時間帯は保護カバーを装着し、エアブロワーで砂を吹き飛ばす作業を定期的に行ってください。</p>
+
+        <h3>万一水没・水濡れした場合の対処</h3>
+        <div class="step-list">
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>即座に電源 OFF</b>水が回路に触れた状態で通電し続けるとショートする。録画中でも即 OFF。</div></div>
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>SD カードを抜く</b>素材データを保護するため、できれば SD カードを取り出す。</div></div>
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>外装の水分を拭き取る</b>マイクロファイバークロスで丁寧に拭く。こすらず押し当てて吸収させる。</div></div>
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>シリカゲルとともに密封袋へ</b>乾燥剤（シリカゲル）を大量に入れたジッパーバッグに本体を入れて密封。</div></div>
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>24〜72 時間乾燥させる</b>乾燥剤が吸湿し白くなったら交換。ドライヤーは熱が強すぎるため非推奨。</div></div>
+          <div class="step-row"><div class="step-num"></div><div class="step-text"><b>動作確認してから使用</b>乾燥後に電源を入れて動作を確認。異音・誤動作がある場合は DJI サポートへ。</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="article-aside">
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚙</span> 雨天推奨設定</div>
+        <div class="aside-card-body">
+          <dl>
+            <dt>解像度</dt><dd>4K 30fps</dd>
+            <dt>シャッター</dt><dd>1/60 s</dd>
+            <dt>ISO</dt><dd>手動 400〜1600</dd>
+            <dt>カラー</dt><dd>D-Log M</dd>
+            <dt>WB</dt><dd>6500〜7000K 固定</dd>
+            <dt>ND</dt><dd>ND4 以下 or なし</dd>
+            <dt>保護</dt><dd>防水ケース必須</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="aside-card">
+        <div class="aside-card-head"><span class="ic">⚠</span> 危険度チェック</div>
+        <div class="aside-card-body" style="font-size:13px">
+          <ul style="margin:0;padding-left:1.3em">
+            <li>小雨 → 防水袋で対応可</li>
+            <li>本降り → 防水ハウジング必須</li>
+            <li>海中・水中 → ダイビングハウジング必須</li>
+            <li>砂嵐 → 保護カバーして使用禁止</li>
+            <li>-10°C 以下 → バッテリー保温が必要</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="part-head" id="part-manual">
+  <div class="eyebrow">Part 3 — Complete Field Manual</div>
+  <h2 class="part-title">Osmo Pocket 3 完全マニュアル</h2>
+  <p class="lead">本体構造から撮影モード、画質設定、ジンバル操作、後処理ワークフロー、メンテナンスまでを網羅した超詳細リファレンスです。</p>
+</div>
+<section id="man-spec">
+  <div class="sec-label">Section 01</div>
+  <h2>基本スペック <em>Specifications</em></h2>
+  <p class="sub">2023年10月発売。1/1.3型センサー搭載の3軸メカニカルジンバルカメラ。</p>
+
+  <div class="spec-grid">
+    <div class="spec-cell"><dt>センサー</dt><dd><strong>1/1.3型</strong>CMOS、9.4MP有効</dd></div>
+    <div class="spec-cell"><dt>レンズ焦点距離</dt><dd><strong>f=4.0 mm</strong>35mm換算 20mm相当</dd></div>
+    <div class="spec-cell"><dt>絞り</dt><dd><strong>f/2.0</strong>固定</dd></div>
+    <div class="spec-cell"><dt>最大動画解像度</dt><dd><strong>4K 120fps</strong>（H.265）</dd></div>
+    <div class="spec-cell"><dt>ジンバル軸</dt><dd><strong>3軸</strong>チルト±160° / パン±30° / ロール±45°</dd></div>
+    <div class="spec-cell"><dt>タッチスクリーン</dt><dd><strong>1.4型</strong>OLED、314ppi</dd></div>
+    <div class="spec-cell"><dt>バッテリー容量</dt><dd><strong>1300 mAh</strong>内蔵（非交換）</dd></div>
+    <div class="spec-cell"><dt>連続撮影時間</dt><dd><strong>116分</strong>（4K/30fps Normal）</dd></div>
+    <div class="spec-cell"><dt>充電端子</dt><dd><strong>USB-C</strong>（5V 2A / 9V 1.8A）</dd></div>
+    <div class="spec-cell"><dt>重量</dt><dd><strong>179 g</strong>（拡張ポート付き）</dd></div>
+    <div class="spec-cell"><dt>寸法</dt><dd><strong>146.8 × 45.8 × 35.0 mm</strong></dd></div>
+    <div class="spec-cell"><dt>防水・防塵</dt><dd>なし（IPX非対応）</dd></div>
+    <div class="spec-cell"><dt>対応SDカード</dt><dd>microSDXC / UHS-I / <strong>最大1TB</strong></dd></div>
+    <div class="spec-cell"><dt>マイク</dt><dd>3マイクアレイ / 8チャンネル</dd></div>
+    <div class="spec-cell"><dt>Bluetooth</dt><dd>BT 5.0（DJI Mic / RC連携）</dd></div>
+    <div class="spec-cell"><dt>Wi-Fi</dt><dd>2.4GHz / 5GHz（DJI Mimo転送用）</dd></div>
+  </div>
+
+  <div class="scroll mid" style="margin-top:16px">
+    <table>
+      <thead><tr><th>解像度</th><th>最大fps</th><th>ビットレート</th><th>コーデック</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="k">4K (3840×2160)</td><td class="n">120 fps</td><td class="n">130 Mbps</td><td>H.265</td><td><span class="badge green">推奨</span> 120fps はスロー専用</td></tr>
+        <tr><td class="k">4K (3840×2160)</td><td class="n">60 fps</td><td class="n">130 Mbps</td><td>H.265 / H.264</td><td>アクション・スポーツ向け</td></tr>
+        <tr><td class="k">4K (3840×2160)</td><td class="n">30 fps</td><td class="n">130 Mbps</td><td>H.265 / H.264</td><td>標準 Vlog 設定</td></tr>
+        <tr><td class="k">4K (3840×2160)</td><td class="n">24 fps</td><td class="n">130 Mbps</td><td>H.265 / H.264</td><td>映画的ルック</td></tr>
+        <tr><td class="k">1080p (1920×1080)</td><td class="n">240 fps</td><td class="n">60 Mbps</td><td>H.265</td><td>スロー最大。容量小</td></tr>
+        <tr><td class="k">1080p (1920×1080)</td><td class="n">60 fps</td><td class="n">60 Mbps</td><td>H.265 / H.264</td><td>軽量素材向け</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note tip" style="margin-top:12px">
+    <b>H.265 と H.264 どちらを選ぶ？</b><br>
+    H.265（HEVC）はファイルサイズが約30〜40%小さく画質も高い。Mac は Apple Silicon（M1以降）でハードウェア H.265 デコードに対応。古い Intel Mac では再生・編集が重いため H.264 が実用的。
+  </div>
+</section>
+<section id="man-parts">
+  <div class="sec-label">Section 02</div>
+  <h2>各部名称 <em>Parts &amp; Layout</em></h2>
+  <p class="sub">本体の各部位と役割の一覧です。</p>
+
+  <div class="diagram-wrap">
+    <!-- SVG diagram of Pocket 3 simplified -->
+    <svg viewBox="0 0 600 340" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Osmo Pocket 3 各部名称図">
+      <!-- Body -->
+      <rect x="220" y="60" width="160" height="260" rx="18" fill="var(--surface2)" stroke="var(--line)" stroke-width="2"/>
+      <!-- Screen -->
+      <rect x="234" y="74" width="80" height="72" rx="4" fill="var(--bg)" stroke="var(--pcb)" stroke-width="1.5"/>
+      <text x="274" y="114" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="var(--pcb)">1.4" OLED</text>
+      <!-- Camera module top -->
+      <rect x="236" y="160" width="44" height="44" rx="8" fill="var(--fg)" stroke="var(--line)" stroke-width="1.5"/>
+      <circle cx="258" cy="182" r="14" fill="#222" stroke="var(--pcb)" stroke-width="1.5"/>
+      <circle cx="258" cy="182" r="7" fill="#111"/>
+      <!-- Gimbal arm indicator -->
+      <line x1="280" y1="182" x2="310" y2="182" stroke="var(--pcb)" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="314" y="186" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">ジンバルカメラ</text>
+      <!-- Power button -->
+      <rect x="316" y="130" width="14" height="28" rx="4" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="330" y1="144" x2="380" y2="130" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="382" y="134" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">電源 / モードボタン</text>
+      <!-- Record button -->
+      <circle cx="380" cy="236" r="10" fill="var(--warn)" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="370" y1="236" x2="334" y2="236" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="390" y="240" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">録画ボタン</text>
+      <!-- USB-C bottom -->
+      <rect x="268" y="300" width="24" height="10" rx="3" fill="var(--sky)" stroke="var(--line)" stroke-width="1.5"/>
+      <line x1="268" y1="305" x2="220" y2="322" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="140" y="326" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">USB-C（充電/転送）</text>
+      <!-- microSD slot -->
+      <rect x="316" y="260" width="14" height="22" rx="2" fill="var(--gold-soft)" stroke="var(--gold)" stroke-width="1.5"/>
+      <line x1="330" y1="271" x2="380" y2="271" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="382" y="275" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">microSDスロット</text>
+      <!-- Screen label -->
+      <line x1="234" y1="110" x2="190" y2="95" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="110" y="99" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">タッチスクリーン</text>
+      <!-- Mic -->
+      <circle cx="300" cy="72" r="4" fill="var(--muted)" stroke="var(--line)" stroke-width="1"/>
+      <line x1="300" y1="68" x2="300" y2="40" stroke="var(--faint)" stroke-width="1" stroke-dasharray="4 3"/>
+      <text x="270" y="34" font-family="IBM Plex Mono,monospace" font-size="11" fill="var(--fg)">上部マイク</text>
+    </svg>
+  </div>
+
+  <div class="scroll mid" style="margin-top:16px">
+    <table>
+      <thead><tr><th>部位</th><th>機能</th><th>操作・備考</th></tr></thead>
+      <tbody>
+        <tr><td class="k">電源ボタン</td><td>電源ON/OFF、モード切替</td><td>短押し: モード切替 / 長押し2秒: 電源</td></tr>
+        <tr><td class="k">録画ボタン</td><td>録画開始/停止、写真撮影</td><td>赤いボタン。撮影モードによって挙動が変わる</td></tr>
+        <tr><td class="k">タッチスクリーン</td><td>設定変更、フォーカス指定、プレビュー</td><td>上スワイプ: 設定メニュー / 下スワイプ: クイック設定</td></tr>
+        <tr><td class="k">ジンバルカメラ</td><td>3軸電動スタビライザー + カメラユニット</td><td>輸送時は保護カバーを装着。水濡れ厳禁</td></tr>
+        <tr><td class="k">USB-C ポート</td><td>充電、データ転送、外部マイク接続</td><td>スマートフォン直結にも対応（要アダプター）</td></tr>
+        <tr><td class="k">microSD スロット</td><td>外部ストレージ</td><td>本体右側面。カードは電源OFF後に抜き差し推奨</td></tr>
+        <tr><td class="k">マイク (×3)</td><td>3マイクアレイ収音</td><td>上面 + 側面に配置。指で塞がないよう注意</td></tr>
+        <tr><td class="k">拡張ポート</td><td>DJI アクセサリー接続</td><td>底面 USB-C ポート兼用。Grip &amp; Tripod Combo など</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="man-buttons">
+  <div class="sec-label">Section 03</div>
+  <h2>ボタン操作リファレンス <em>Button Controls</em></h2>
+  <p class="sub">電源ボタンと録画ボタン、スクリーンスワイプの組み合わせで全操作が完結します。</p>
+
+  <div class="btn-grid">
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym">⏻</div>
+        <div class="btn-name">電源ボタン</div>
+      </div>
+      <ul>
+        <li><b>長押し 2 秒</b> → 電源 ON / OFF</li>
+        <li><b>短押し 1 回</b> → 動画 ↔ 写真 ↔ パノラマ モード切替</li>
+        <li><b>撮影中に短押し</b> → ジンバル方向リセット（正面に戻す）</li>
+        <li><b>ダブルタップ</b> → 録画停止後に先頭フレームへジャンプ（プレビュー）</li>
+      </ul>
+    </div>
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym" style="color:var(--warn)">⏺</div>
+        <div class="btn-name">録画ボタン</div>
+      </div>
+      <ul>
+        <li><b>短押し（動画モード）</b> → 録画開始 / 停止</li>
+        <li><b>短押し（写真モード）</b> → シャッター</li>
+        <li><b>長押し（動画中）</b> → スナップショット（動画継続しながら静止画保存）</li>
+        <li><b>タイムラプスモード中</b> → タイムラプス開始 / 停止</li>
+      </ul>
+    </div>
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym" style="color:var(--sky)">↑</div>
+        <div class="btn-name">スクリーン — 上スワイプ</div>
+      </div>
+      <ul>
+        <li>設定メニュー（解像度・fps・カラー・ND 等）を表示</li>
+        <li>設定後は画面タップまたは下スワイプで戻る</li>
+      </ul>
+    </div>
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym" style="color:var(--sky)">↓</div>
+        <div class="btn-name">スクリーン — 下スワイプ</div>
+      </div>
+      <ul>
+        <li>クイック設定（ND・WB・安定化モード）のショートカット</li>
+        <li>設定メニューを閉じる</li>
+      </ul>
+    </div>
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym" style="color:var(--gold)">↔</div>
+        <div class="btn-name">スクリーン — 左右スワイプ</div>
+      </div>
+      <ul>
+        <li>撮影モードの切替（動画 → タイムラプス → スロー → パノラマ）</li>
+        <li>DJI Mimo アプリ接続時は追加モードも表示</li>
+      </ul>
+    </div>
+    <div class="btn-card">
+      <div class="btn-card-head">
+        <div class="btn-sym">👆</div>
+        <div class="btn-name">スクリーン — タップ</div>
+      </div>
+      <ul>
+        <li>フォーカスポイントの変更（タップした位置にピント）</li>
+        <li>顔検出 ON 中: タップした人物をロック</li>
+        <li>被写体追跡（ActiveTrack）の開始</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:4px">
+    <b>ジンバルのジョイスティック操作</b>（拡張グリップ装着時）：上下 = チルト / 左右 = パン。DJI Mimo アプリのジョイスティックUI でもリモート操作可能。
+  </div>
+</section>
+<section id="man-modes">
+  <div class="sec-label">Section 04</div>
+  <h2>撮影モード一覧 <em>Shooting Modes</em></h2>
+  <p class="sub">スクリーンを左右スワイプしてモードを切り替えます。</p>
+
+  <div class="mode-list">
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">🎬</div>
+        <div><div class="mode-title">動画 Video</div><div class="mode-sub">VIDEO MODE</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>解像度</dt><dd><b>4K〜1080p</b></dd>
+          <dt>フレームレート</dt><dd><b>24 / 30 / 60 / 120 fps</b></dd>
+          <dt>カラー</dt><dd>Normal / D-Log M</dd>
+          <dt>特徴</dt><dd>メインの撮影モード。全設定が利用可能</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">⏩</div>
+        <div><div class="mode-title">スローモーション</div><div class="mode-sub">SLOW MOTION</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>最大</dt><dd><b>4K 120fps / 1080p 240fps</b></dd>
+          <dt>再生倍率</dt><dd>4×（120fps → 30fps 出力）</dd>
+          <dt>注意</dt><dd>マイク録音なし（後でBGM追加推奨）</dd>
+          <dt>SDカード</dt><dd>V30 以上必須。発熱大</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">⏱</div>
+        <div><div class="mode-title">タイムラプス</div><div class="mode-sub">TIMELAPSE</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>インターバル</dt><dd><b>2 s〜60 s</b> 選択可</dd>
+          <dt>出力</dt><dd>動画（MP4）で書き出し</dd>
+          <dt>露出</dt><dd>マニュアル推奨（Auto は禁止）</dd>
+          <dt>WB</dt><dd>マニュアル固定必須</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">🌀</div>
+        <div><div class="mode-title">ハイパーラプス</div><div class="mode-sub">HYPERLAPSE</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>種類</dt><dd><b>フリー / サークル / 直線</b></dd>
+          <dt>特徴</dt><dd>ジンバルが滑らかに動きながらタイムラプス撮影</dd>
+          <dt>最適</dt><dd>歩き撮り、車窓、建物周回</dd>
+          <dt>注意</dt><dd>電池消費が特に大きい</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">📷</div>
+        <div><div class="mode-title">写真 Photo</div><div class="mode-sub">PHOTO MODE</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>最大解像度</dt><dd><b>9.4 MP（4000×2250）</b></dd>
+          <dt>形式</dt><dd>JPEG / RAW（DNG）</dd>
+          <dt>モード</dt><dd>シングル / 連写 / 夜景 / スマートモード</dd>
+          <dt>RAW</dt><dd>DNG 形式。Lightroom / Capture One で現像</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">🌐</div>
+        <div><div class="mode-title">パノラマ</div><div class="mode-sub">PANORAMA</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>種類</dt><dd><b>180° / 広角 / 球体 / Tiny Planet</b></dd>
+          <dt>処理</dt><dd>本体内合成（数秒で完成）</dd>
+          <dt>注意</dt><dd>動く被写体が映ると歪む。静止した景観に最適</dd>
+          <dt>出力</dt><dd>JPEG 単一ファイル</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">📡</div>
+        <div><div class="mode-title">ライブストリーミング</div><div class="mode-sub">LIVE STREAM</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>要件</dt><dd>DJI Mimo アプリ + スマートフォン接続</dd>
+          <dt>解像度</dt><dd>最大 1080p 30fps（配信先依存）</dd>
+          <dt>配信先</dt><dd>YouTube / Facebook / カスタム RTMP</dd>
+          <dt>注意</dt><dd>スマホのデータ通信を使用</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="mode-card">
+      <div class="mode-head">
+        <div class="mode-icon">🎯</div>
+        <div><div class="mode-title">ActiveTrack 3.0</div><div class="mode-sub">SUBJECT TRACKING</div></div>
+      </div>
+      <div class="mode-body">
+        <dl>
+          <dt>操作</dt><dd>スクリーンで被写体をタップ</dd>
+          <dt>追跡対象</dt><dd>人物・動物・乗り物など</dd>
+          <dt>ジンバル</dt><dd>被写体に自動追従（パン + チルト）</dd>
+          <dt>備考</dt><dd>DJI Mimo アプリから拡張設定可能</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="man-resolution">
+  <div class="sec-label">Section 05</div>
+  <h2>解像度・フレームレート選択 <em>Resolution &amp; Frame Rate</em></h2>
+  <p class="sub">目的に応じた解像度と fps の組み合わせガイドです。</p>
+
+  <div class="scroll wide">
+    <table>
+      <thead>
+        <tr><th>解像度</th><th>fps</th><th>ビットレート</th><th>用途</th><th>ファイルサイズ目安<br>（1分）</th><th>推奨度</th></tr>
+      </thead>
+      <tbody>
+        <tr class="hit"><td class="k">4K</td><td class="n">30</td><td class="n">130 Mbps</td><td>標準 Vlog・旅行・日常記録</td><td class="n">約 975 MB</td><td><span class="badge green">◎ 最推奨</span></td></tr>
+        <tr class="hit"><td class="k">4K</td><td class="n">60</td><td class="n">130 Mbps</td><td>スポーツ・アクション・スロー元素材</td><td class="n">約 975 MB</td><td><span class="badge green">◎</span></td></tr>
+        <tr><td class="k">4K</td><td class="n">24</td><td class="n">130 Mbps</td><td>映画的ルック・インタビュー</td><td class="n">約 975 MB</td><td><span class="badge sky">○</span></td></tr>
+        <tr><td class="k">4K</td><td class="n">120</td><td class="n">130 Mbps</td><td>4× スロー（30fps 出力時）</td><td class="n">約 975 MB</td><td><span class="badge sky">○ スロー用</span></td></tr>
+        <tr><td class="k">1080p</td><td class="n">60</td><td class="n">60 Mbps</td><td>軽量素材・SNS 向け縦動画</td><td class="n">約 450 MB</td><td><span class="badge line">△</span></td></tr>
+        <tr><td class="k">1080p</td><td class="n">120</td><td class="n">60 Mbps</td><td>4× スロー（30fps 出力）</td><td class="n">約 450 MB</td><td><span class="badge sky">○ スロー用</span></td></tr>
+        <tr><td class="k">1080p</td><td class="n">240</td><td class="n">60 Mbps</td><td>8× スロー（30fps 出力）</td><td class="n">約 450 MB</td><td><span class="badge gold">超スロー</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:14px">
+    <b>256 GB カード容量目安:</b> 4K/30fps (130 Mbps) で約 266 分（≈ 4.4 時間）。4K/120fps でも同じビットレートなので録画時間は同じ。ファイル数が増えるので整理しやすい名前付けを推奨。
+  </div>
+</section>
+<section id="man-color">
+  <div class="sec-label">Section 06</div>
+  <h2>カラープロファイル <em>Color Profile</em></h2>
+  <p class="sub">Normal と D-Log M の2択。使い分けが画質を大きく左右します。</p>
+
+  <div class="cmp-wrap" style="margin-bottom:20px">
+    <div class="cmp-card">
+      <div class="cmp-head normal">Normal</div>
+      <div class="cmp-body">
+        <ul>
+          <li>コントラスト・彩度が仕上がり済み</li>
+          <li>撮って出しで完成、後編集不要</li>
+          <li>SNS 直接アップに最適</li>
+          <li>ダイナミックレンジは狭め</li>
+          <li>空が白飛びしやすい</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cmp-card">
+      <div class="cmp-head dlog">D-Log M</div>
+      <div class="cmp-body">
+        <ul>
+          <li>フラットな発色で DR を最大化</li>
+          <li>後編集で色調整が大幅に効く</li>
+          <li>旅行・風景・シネマ向け</li>
+          <li>要: LUT または手動グレーディング</li>
+          <li>DJI 公式 LUT（Rec.709）を適用</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>設定</th><th>推奨シーン</th><th>編集</th><th>LUT</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="k">D-Log M</td><td>旅行・風景・夜景・インタビュー</td><td>必須</td><td>DJI 公式「D-Log M to Rec.709」</td></tr>
+        <tr><td class="k">Normal</td><td>日常 Vlog・アクション・SNS 直投稿</td><td>不要</td><td>不要（LUT 適用不可）</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note tip" style="margin-top:12px">
+    <b>DJI 公式 LUT の入手:</b> DJI 公式サイト → サポート → ダウンロード → 「D-Log M Color Transformation」をダウンロード。DaVinci Resolve では Color ページ → LUT → Open LUT Folder に配置。Final Cut Pro は Custom LUT エフェクトとして追加。
+  </div>
+</section>
+<section id="man-stabilization">
+  <div class="sec-label">Section 07</div>
+  <h2>手ブレ補正モード <em>Stabilization</em></h2>
+  <p class="sub">物理3軸ジンバル＋電子補正の組み合わせ。シーンに合わせて選択します。</p>
+
+  <div class="stab-grid" style="margin-bottom:16px">
+    <div class="stab-cell">
+      <div class="stab-name">RockSteady</div>
+      <div class="stab-desc">電子手ブレ補正のみ。ジンバルの物理補正と併用で強力な安定化。歩き撮り・移動中に最適。クロップ量やや大。</div>
+    </div>
+    <div class="stab-cell">
+      <div class="stab-name">RockSteady MAX</div>
+      <div class="stab-desc">最大レベルの電子補正。アクション・激しい動きに対応。クロップ量が最も大きい。4K素材でも若干画角が狭くなる。</div>
+    </div>
+    <div class="stab-cell">
+      <div class="stab-name">HorizonSteady</div>
+      <div class="stab-desc">水平ライン維持を最優先。本体を傾けても画が水平を保つ。旅行・ドライブ・ウォーキングに効果的。</div>
+    </div>
+    <div class="stab-cell">
+      <div class="stab-name">HorizonBalancing</div>
+      <div class="stab-desc">水平保持しながら本体傾きに一部追従。自然な揺れを残しつつ水平崩れを防ぐ。FPV 的ルックに。</div>
+    </div>
+    <div class="stab-cell">
+      <div class="stab-name">FPV モード</div>
+      <div class="stab-desc">ジンバルをフリーに。本体の動きがそのまま映像に反映。ダイナミックな一人称視点映像向け。</div>
+    </div>
+    <div class="stab-cell">
+      <div class="stab-name">OFF（固定撮影）</div>
+      <div class="stab-desc">三脚使用時や、ジンバルアクションを使わない固定撮影時に。バッテリー消費を抑えられる。</div>
+    </div>
+  </div>
+
+  <div class="note">
+    <b>選び方まとめ:</b> 歩き撮り → RockSteady ／ 走る・スポーツ → RockSteady MAX ／ 旅行・風景 → HorizonSteady ／ ダイナミック映像 → FPV ／ 三脚固定 → OFF
+  </div>
+</section>
+<section id="man-exposure">
+  <div class="sec-label">Section 08</div>
+  <h2>露出設定詳細 <em>Exposure Settings</em></h2>
+  <p class="sub">絞りは f/2.0 固定のため、シャッタースピード・ISO・NDフィルターで露出をコントロールします。</p>
+
+  <h3>シャッタースピード</h3>
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>fps</th><th>180°則（推奨SS）</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td class="n">24</td><td class="n">1/48 s → <b>1/50 s</b></td><td>最も映画的なモーションブラー</td></tr>
+        <tr class="hit"><td class="n">30</td><td class="n"><b>1/60 s</b></td><td>標準 Vlog の黄金則</td></tr>
+        <tr><td class="n">60</td><td class="n"><b>1/120 s</b></td><td>スポーツ・アクション</td></tr>
+        <tr><td class="n">120</td><td class="n"><b>1/240 s</b></td><td>スローモーション素材</td></tr>
+        <tr><td class="n">240</td><td class="n"><b>1/480 s</b></td><td>超スロー。被写体ブレほぼなし</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>ISO と露出インデックス</h3>
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>ISO</th><th>ノイズレベル</th><th>推奨用途</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="n">100〜400</td><td>最小</td><td>屋外昼間・明るい室内。画質最優先</td></tr>
+        <tr><td class="n">400〜800</td><td>低〜中</td><td>薄曇り・夕方・軽い室内</td></tr>
+        <tr><td class="n">800〜1600</td><td>中</td><td>夜景・薄暗い室内。許容範囲内</td></tr>
+        <tr><td class="n">1600〜3200</td><td>高</td><td>暗所。Resolve でノイズ低減推奨</td></tr>
+        <tr><td class="n">3200〜6400</td><td>非常に高</td><td>緊急時のみ。実用品質の限界</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>ND フィルター選択表</h3>
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>天候 / 光量</th><th>30fps（SS 1/60）</th><th>60fps（SS 1/120）</th><th>120fps（SS 1/240）</th></tr></thead>
+      <tbody>
+        <tr><td>快晴（EV 15）</td><td class="n">ND64〜ND128</td><td class="n">ND32〜ND64</td><td class="n">ND16〜ND32</td></tr>
+        <tr class="hit"><td>晴れ（EV 14）</td><td class="n"><b>ND32〜ND64</b></td><td class="n">ND16〜ND32</td><td class="n">ND8〜ND16</td></tr>
+        <tr><td>薄曇り（EV 12）</td><td class="n">ND8〜ND16</td><td class="n">ND4〜ND8</td><td class="n">ND4</td></tr>
+        <tr><td>曇り（EV 10）</td><td class="n">ND4〜ND8</td><td class="n">ND4 or なし</td><td class="n">なし</td></tr>
+        <tr><td>屋内 / 夜間</td><td class="n">なし</td><td class="n">なし</td><td class="n">なし</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note" style="margin-top:12px">
+    <b>ND フィルターの種類:</b> 固定 ND（安価・扱いやすい）と可変 ND（1枚で幅広い光量に対応。ただし廉価品はX字ノイズが出やすい）があります。Pocket 3 専用マグネット着脱タイプが最も便利です。
+  </div>
+</section>
+<section id="man-focus">
+  <div class="sec-label">Section 09</div>
+  <h2>フォーカス設定 <em>Focus</em></h2>
+  <p class="sub">AF（オートフォーカス）と MF（マニュアルフォーカス）を場面に応じて切り替えます。</p>
+
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>モード</th><th>操作</th><th>最適シーン</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="k">顔トラッキング AF</td><td>設定 → AF → 顔優先</td><td>Vlog・インタビュー・自撮り。人物が画面外に出ても再検出</td></tr>
+        <tr><td class="k">エリア AF</td><td>スクリーンをタップ</td><td>特定ポイントにピントを合わせたい時。タップしたポイントに固定</td></tr>
+        <tr><td class="k">スポーツ AF</td><td>設定 → AF → スポーツ</td><td>高速移動する被写体。予測 AF で追従精度アップ</td></tr>
+        <tr><td class="k">MF（手動）</td><td>設定 → MF → フォーカスリング</td><td>タイムラプス・固定景色・マクロ的な撮影。ピン固定が必要な場合</td></tr>
+        <tr><td class="k">被写体追跡（ActiveTrack）</td><td>スクリーンで被写体を長押し</td><td>動く人物・動物・乗り物をジンバルが自動追従</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note tip" style="margin-top:12px">
+    <b>MF の設定方法:</b> 上スワイプ → フォーカス → MF に切替 → スクリーンのフォーカスバーをドラッグで距離調整。ピーキング（輪郭強調表示）を ON にするとピント確認が容易。
+  </div>
+</section>
+<section id="man-audio">
+  <div class="sec-label">Section 10</div>
+  <h2>音声設定 <em>Audio</em></h2>
+  <p class="sub">内蔵3マイクアレイと外部マイクの組み合わせで多様な収音に対応します。</p>
+
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>マイク設定</th><th>指向性</th><th>最適用途</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td class="k">全方向</td><td>無指向性</td><td>環境音・自然音・BGV収録</td><td>風音を拾いやすい</td></tr>
+        <tr class="hit"><td class="k">指向性（前方）</td><td>単一指向性</td><td>カメラ正面の被写体・インタビュー</td><td>背後のノイズを低減</td></tr>
+        <tr><td class="k">144° ワイド</td><td>広指向性</td><td>Vlog・景色・自撮り</td><td>バランスよく収音</td></tr>
+        <tr><td class="k">外部マイク（USB-C）</td><td>マイク依存</td><td>高品質インタビュー・ナレーション</td><td>DJI Mic 2 / ラベリアマイク等</td></tr>
+        <tr><td class="k">3.5mm（アダプター経由）</td><td>マイク依存</td><td>既存マイク資産の活用</td><td>USB-C → 3.5mm アダプター必要</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="scroll mid" style="margin-top:14px">
+    <table>
+      <thead><tr><th>音声パラメータ</th><th>設定値</th><th>備考</th></tr></thead>
+      <tbody>
+        <tr><td class="k">サンプリングレート</td><td class="n">48 kHz</td><td>動画標準。YouTube・編集ソフト最適値</td></tr>
+        <tr><td class="k">ビット深度</td><td class="n">16 bit</td><td>標準品質。プロ用途なら外部レコーダーで 24 bit</td></tr>
+        <tr class="hit"><td class="k">音量レベル</td><td>設定から -6〜+6 dB 調整可</td><td>ピーク -6 dB 以下を目安に設定</td></tr>
+        <tr><td class="k">ウィンドカット</td><td>ON / OFF</td><td>屋外では ON。低域を削るため音楽収録は OFF</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn" style="margin-top:12px">
+    <b>外部マイク接続時の注意:</b> USB-C 接続中は充電できません。長時間撮影時はモバイルバッテリーを別ポートから給電するか、Grip &amp; Tripod Combo（別売）を使用して充電しながら録音できる構成を組んでください。
+  </div>
+</section>
+<section id="man-accessories">
+  <div class="sec-label">Section 11</div>
+  <h2>アクセサリー一覧 <em>Accessories</em></h2>
+  <p class="sub">DJI 純正品と汎用品の組み合わせで機能を拡張できます。</p>
+
+  <div class="scroll wide">
+    <table>
+      <thead><tr><th>アクセサリー</th><th>役割</th><th>必要度</th><th>価格帯</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="k">Grip &amp; Tripod Combo（純正）</td><td>グリップ延長 + 三脚 + 充電ポート + スピーカー</td><td><span class="badge green">必須級</span></td><td>¥6,000〜8,000</td></tr>
+        <tr class="hit"><td class="k">ND フィルターセット（専用マグネット式）</td><td>ND4 / 8 / 16 / 64 のセット</td><td><span class="badge green">強く推奨</span></td><td>¥5,000〜10,000</td></tr>
+        <tr><td class="k">DJI Mic 2（ワイヤレスマイク）</td><td>ラベリアマイクの無線伝送。受信機を USB-C に接続</td><td><span class="badge sky">高品質音声向け</span></td><td>¥30,000〜</td></tr>
+        <tr><td class="k">カバーアクセサリー（保護カバー）</td><td>ジンバルとレンズを輸送時に保護</td><td><span class="badge green">必須</span></td><td>付属品</td></tr>
+        <tr><td class="k">USB-C カードリーダー</td><td>MacBook へのデータ転送高速化</td><td><span class="badge sky">推奨</span></td><td>¥2,000〜5,000</td></tr>
+        <tr><td class="k">外付け SSD（USB-C NVMe）</td><td>動画素材の保管・編集ドライブ</td><td><span class="badge sky">推奨</span></td><td>¥10,000〜20,000</td></tr>
+        <tr><td class="k">三脚 / ミニ三脚</td><td>タイムラプス・固定撮影・インタビュー</td><td><span class="badge sky">用途次第</span></td><td>¥2,000〜</td></tr>
+        <tr><td class="k">ウィンドジャマー（フォーム素材）</td><td>屋外の風切り音軽減</td><td><span class="badge line">屋外多用者向け</span></td><td>¥500〜2,000</td></tr>
+        <tr><td class="k">モバイルバッテリー（20,000 mAh）</td><td>長時間撮影時の給電。USB-C PD 対応品</td><td><span class="badge line">長期撮影向け</span></td><td>¥3,000〜8,000</td></tr>
+        <tr><td class="k">清掃キット（ブロワー + クロス）</td><td>レンズ・センサー周りのホコリ除去</td><td><span class="badge green">必須</span></td><td>¥1,000〜</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="man-workflow">
+  <div class="sec-label">Section 12</div>
+  <h2>取り込み・編集ワークフロー <em>Import &amp; Edit</em></h2>
+  <p class="sub">Pocket 3 → MacBook Pro の最適フローです。</p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">SD カードを抜いてカードリーダーで接続</div>
+        <p class="step-body">電源 OFF 後に microSD を抜く。USB-C カードリーダー（Thunderbolt 対応品推奨）を MacBook に接続。実測 90〜100 MB/s でコピー可能。Wi-Fi 転送の 2〜3 倍速い。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">外付け SSD へコピー（内蔵 SSD は温存）</div>
+        <p class="step-body">4K/30fps で 1 時間≒約 58 GB。内蔵 SSD を圧迫しないよう、Samsung T7 Shield や WD My Passport SSD 等の外付け SSD（500 GB〜1 TB）に保管。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">フォルダ構成で整理</div>
+        <p class="step-body">例: <code>2025-10-01_Tokyo-Vlog / 2025-10-02_Nikko /</code> のように日付 + 場所名で管理。DJI が生成するファイル名（DJI_0001.MP4 等）はそのまま保持。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">DaVinci Resolve でプロジェクト作成</div>
+        <p class="step-body">Project Settings → Master Settings → Timeline resolution を 4K (3840×2160) に。Frame rate を撮影 fps に合わせる。Color Science は DaVinci YRGB Color Managed 推奨。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">D-Log M 素材に LUT を適用（D-Log M 使用時のみ）</div>
+        <p class="step-body">Color ページ → ノードの最後段に LUT ノードを追加 → 「D-Log M to Rec.709」LUT を適用。Log to Display になるため Output Color Space を Rec.709 に設定。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">編集・カラーグレーディング</div>
+        <p class="step-body">Cut / Edit ページでカット編集 → Color ページで Lift / Gamma / Gain 調整、肌色微調整。Fairlight ページで音声正規化（ラウドネス -14 LUFS 目安 for YouTube）。</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-content">
+        <div class="step-title">書き出し（Deliver ページ）</div>
+        <p class="step-body">YouTube 向け: H.264 4K 30fps、Restrict to 50 Mbps。Instagram 向け: H.264 1080p 30fps 縦アスペクト。アーカイブ用: Apple ProRes 422（ファイル大だが高品質）。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note tip" style="margin-top:16px">
+    <b>Final Cut Pro ユーザーへ:</b> D-Log M LUT は エフェクト → カスタム LUT として追加可能。Apple ProRes RAW には非対応（LUT はカメラ内グレーディング素材用）。
+  </div>
+</section>
+<section id="man-maintenance">
+  <div class="sec-label">Section 13</div>
+  <h2>メンテナンス <em>Maintenance</em></h2>
+  <p class="sub">ジンバルカメラは精密機器です。適切なケアで長く使えます。</p>
+
+  <div class="scroll mid">
+    <table>
+      <thead><tr><th>作業</th><th>頻度</th><th>方法・注意</th></tr></thead>
+      <tbody>
+        <tr class="hit"><td class="k">レンズ清掃</td><td>撮影前後</td><td>ブロワーでホコリを飛ばしてから、マイクロファイバークロスで円を描くように拭く。液体クリーナーは少量を布に付けてから</td></tr>
+        <tr><td class="k">ジンバルキャリブレーション</td><td>月 1 回 or 異常時</td><td>設定 → ジンバル → キャリブレーション → 平らな場所に置いて実行</td></tr>
+        <tr><td class="k">ファームウェア更新</td><td>月 1〜2 回確認</td><td>DJI Mimo アプリ起動 → Pocket 3 接続 → アップデート通知を確認</td></tr>
+        <tr><td class="k">SDカード フォーマット</td><td>50〜100 時間使用毎</td><td>本体内フォーマット（設定 → ストレージ → フォーマット）を推奨。PC フォーマットより安定</td></tr>
+        <tr><td class="k">保管時の保護カバー</td><td>毎回</td><td>専用保護カバーを必ず装着。ジンバルアームへの衝撃を防止</td></tr>
+        <tr><td class="k">バッテリー管理</td><td>長期保管時</td><td>30〜60% で保管。フル充電・完全放電での長期保管は劣化の原因</td></tr>
+        <tr><td class="k">ジンバルモーター部の清掃</td><td>砂埃・塩害後</td><td>エアダスターで優しく吹く。水洗い厳禁（防水非対応）</td></tr>
+        <tr><td class="k">USB-C ポートの清掃</td><td>3〜6 ヶ月毎</td><td>爪楊枝 + 乾いた布でゴミを取り除く。金属片は使わない</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note warn" style="margin-top:12px">
+    <b>水濡れに注意:</b> Pocket 3 は防水・防塵非対応（IPX なし）です。雨天・海辺・プールサイドでは防水ケースまたは防水ハウジングの使用を強く推奨します。万一水に濡れた場合は即電源 OFF にし、乾燥剤（シリカゲル）とともに袋に入れて 24〜48 時間乾燥させてください。
+  </div>
+</section>
+<section id="man-faq">
+  <div class="sec-label">Section 14</div>
+  <h2>よくある質問 <em>FAQ</em></h2>
+  <p class="sub">トラブルシューティングと疑問の解決集。</p>
+
+  <details>
+    <summary>録画中に突然停止する・エラーが出る</summary>
+    <div class="details-body">
+      <p><b>原因の多くは SDカードの書込速度不足です。</b></p>
+      <ul>
+        <li>V30（30 MB/s）以上の規格カードを使用しているか確認</li>
+        <li>カードを本体内でフォーマットし直す（設定 → ストレージ → フォーマット）</li>
+        <li>長時間使用で本体が過熱すると自動停止する場合がある → 風通しのよい場所で冷却</li>
+        <li>カードが古い・傷んでいる場合は新品に交換</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>映像がジャダー（カクつき）する</summary>
+    <div class="details-body">
+      <ul>
+        <li>シャッタースピードが fps の 2 倍になっているか確認（180° 則）</li>
+        <li>電子手ブレ補正をオフにして確認 → ジンバルの物理的な問題かを切り分け</li>
+        <li>編集ソフトでの再生ジャダーは PC スペック不足の可能性 → プロキシ編集を試す</li>
+        <li>ファームウェアを最新版に更新する</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>D-Log M の映像が白っぽく見える（編集前）</summary>
+    <div class="details-body">
+      <p>D-Log M はフラットなガンマカーブで記録されているため、LUT 適用前は白っぽく眠い発色に見えます。これは正常です。</p>
+      <ul>
+        <li>DaVinci Resolve / Final Cut Pro で「D-Log M to Rec.709」LUT を適用する</li>
+        <li>LUT は DJI 公式サイトからダウンロード（無料）</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>ジンバルが水平にならない・傾いて見える</summary>
+    <div class="details-body">
+      <ul>
+        <li>設定 → ジンバル → キャリブレーション を実行（平らな場所で）</li>
+        <li>保護カバーが付いたままだとキャリブレーション不可。外して実行</li>
+        <li>強い磁場（スピーカー・モーター付近）を避ける</li>
+        <li>解決しない場合は DJI サポートに問い合わせ</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>DJI Mimo アプリと接続できない</summary>
+    <div class="details-body">
+      <ul>
+        <li>Pocket 3 と Mimo アプリを最新バージョンに更新する</li>
+        <li>Bluetooth と Wi-Fi の両方を ON にした状態で接続を試みる</li>
+        <li>スマートフォンの Bluetooth をオフ → オンで再起動してペアリングをリセット</li>
+        <li>それでも繋がらない場合: Pocket 3 を長押し 8 秒で工場出荷設定にリセット後、再ペアリング</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>夜間撮影でノイズが多い</summary>
+    <div class="details-body">
+      <ul>
+        <li>ISO を下げる（ISO 800 以下を目標に、シャッタースピードと ND を調整）</li>
+        <li>フレームレートを 24fps に下げて露光時間を稼ぐ（1/50 s → より多くの光を取り込む）</li>
+        <li>D-Log M で撮影し Resolve の Noise Reduction（Ultra NR）を適用</li>
+        <li>補助光（LED ライト）の使用</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>バッテリーの持ちが短い</summary>
+    <div class="details-body">
+      <ul>
+        <li>4K/60fps・スローモーションは消費が大きい。用途に合わせて 4K/30fps に落とす</li>
+        <li>タイムラプスは特に消費が大きい → USB-C からの給電（モバイルバッテリー）を併用</li>
+        <li>冬場は寒さでバッテリー性能が低下（気温 0°C で通常比 50〜60% 程度になる場合も）</li>
+        <li>Grip &amp; Tripod Combo 経由でモバイルバッテリーを接続すると充電しながら撮影可能</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>MacBook で H.265 動画の編集が重い・コマ落ちする</summary>
+    <div class="details-body">
+      <ul>
+        <li>M1 以降の Apple Silicon Mac は H.265 をハードウェアデコード。基本的に問題ない</li>
+        <li>Intel Mac の場合: DaVinci Resolve でプロキシ生成（Optimized Media / Proxy）を使用</li>
+        <li>H.264 で再撮影するか、ffmpeg で H.264 にバッチ変換してから編集</li>
+        <li>編集ドライブが HDD の場合は SSD に変更するだけでも大幅改善</li>
+      </ul>
+    </div>
+  </details>
+
+</section>
+
+<footer>
+  DJI Osmo Pocket 3 完全ガイド · mikiyan1978 · 設定値は2025年時点のファームウェアに基づいています。仕様変更の可能性があるため、最新情報は<a href="https://www.dji.com/osmo-pocket-3" target="_blank" rel="noopener" style="color:var(--pcb)">DJI公式</a>も合わせてご確認ください。 · <a href="index.html" style="color:var(--pcb)">My Wiki トップへ</a>
+</footer>
+
+</div>
+</body>
+</html>
