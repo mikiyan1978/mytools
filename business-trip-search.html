@@ -744,7 +744,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0412';
+        var PAGE_VERSION = '20261208-0418';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1377,7 +1377,8 @@
         }
         function loadPublicData() {
           fetch('business-trip-data.json?_=' + Date.now(), { cache: 'no-store' })
-            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (r) { if (!r.ok) { updatePrivateCard('非公開データを取得できませんでした（' + r.status + '）。開き直してください。'); return null; }
+            return r.json(); })
             .then(function (data) { applyRemoteData(data, 'マイツール'); })
             .catch(function () {});
         }
@@ -1404,6 +1405,8 @@
             if (data && applyRemoteData(data, '非公開データ')) {
               updatePrivateCard('非公開データを読み込み済みです。次回からも自動で最新を表示します。');
               document.getElementById('privateDataCard').classList.remove('show-setup');
+            } else if (data) {
+              updatePrivateCard('非公開データは取得できましたが、端末の保存が新しいため表示していません。');
             }
           }).catch(function () {
             updatePrivateCard('非公開データを取得できませんでした。通信状態を確認して開き直してください。');
