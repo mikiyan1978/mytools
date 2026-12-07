@@ -38,8 +38,21 @@ var $=function(id){return document.getElementById(id)};
 function parseDate(v){var p=(v||'').split('-');if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
 function fmt(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'}
-function load(){try{var d=JSON.parse(localStorage.getItem('businessTripSearch.v1')||'{}');
- if(d.workDate)$('workDate').value=d.workDate; if(d.siteAddress)$('siteAddress').value=d.siteAddress;}catch(e){}}
+function load(){try{var q=new URLSearchParams(location.search);
+ if(q.get('workDate'))$('workDate').value=q.get('workDate');
+ if(q.get('siteAddress'))$('siteAddress').value=q.get('siteAddress');
+ var d=JSON.parse(localStorage.getItem('businessTripSearch.v1')||'{}');
+ if(!$('workDate').value&&d.workDate)$('workDate').value=d.workDate;
+ if(!$('siteAddress').value&&d.siteAddress)$('siteAddress').value=d.siteAddress;}catch(e){}
+ if(!$('siteAddress').value||!$('workDate').value)loadPrivate();}
+function loadPrivate(){try{var token=localStorage.getItem('businessTripToken.v1');if(!token)return;
+ fetch('https://api.github.com/repos/mikiyan1978/business-trip-data/contents/business-trip-data.json?ref=main',
+  {cache:'no-store',headers:{'Accept':'application/vnd.github.raw+json','Authorization':'Bearer '+token}})
+ .then(function(r){return r.ok?r.json():null}).then(function(d){if(!d)return;
+  var f=d.fields||d;
+  if(!$('workDate').value&&f.workDate)$('workDate').value=f.workDate;
+  if(!$('siteAddress').value&&f.siteAddress)$('siteAddress').value=f.siteAddress;
+  save();update();}).catch(function(){});}catch(e){}}
 function save(){try{var d=JSON.parse(localStorage.getItem('businessTripSearch.v1')||'{}');
  d.workDate=$('workDate').value; d.siteAddress=$('siteAddress').value; d._savedAt=new Date().toISOString();
  localStorage.setItem('businessTripSearch.v1',JSON.stringify(d));}catch(e){}}
