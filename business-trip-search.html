@@ -743,7 +743,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0402';
+        var PAGE_VERSION = '20261208-0404';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -991,6 +991,7 @@
             '<div class="ov-when">チェックアウト ' + fmtShort(next) + ' 〜' + esc(v('hotelCheckout') || '10:00') + '（2泊）</div>' +
             '<div class="tr-chips"><span class="tr-chip">喫煙</span><span class="tr-chip">朝食</span><span class="tr-chip">駐車場</span></div>' +
             (hotelAddress ? '<div class="ov-detail">住所：' + esc(hotelAddress) + '</div>' : '') +
+            (hotelPhone ? '<div class="ov-detail">電話：' + esc(hotelPhone) + '</div>' : '') +
             (hotelReservation ? '<div class="ov-detail">予約番号：' + esc(hotelReservation) + '</div>' : '') +
             '<div class="map-btns">' +
             (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
@@ -1004,6 +1005,7 @@
             '<div class="ov-when">返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
             '<div class="tr-chips"><span class="tr-chip seat">ヤリス</span></div>' +
             (carAddress ? '<div class="ov-detail">住所：' + esc(carAddress) + '</div>' : '') +
+            (carPhone ? '<div class="ov-detail">電話：' + esc(carPhone) + '</div>' : '') +
             (carReservation ? '<div class="ov-detail">予約番号：' + esc(carReservation) + '</div>' : '') +
             '<div class="map-btns">' +
             (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
