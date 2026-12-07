@@ -303,6 +303,14 @@
         </div>
         <div class="train-form">
           <h3>列車（決まったものを入力）</h3>
+          <div class="ocr-box" style="margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;">
+            <div style="font-weight:900;">Y!乗換案内のスクショから読み込む</div>
+            <p class="note" style="margin:6px 0;">スクリーンショットを選ぶと、発着時刻・駅名・番線・列車名を読み取って下の欄へ入れます。読み取り後に内容を確認・修正してください。</p>
+            <label>入れる先 <select id="ocrTarget"><option value="out">往路</option><option value="ret">復路</option></select></label>
+            <input type="file" id="ocrFile" accept="image/*" />
+            <div id="ocrStatus" class="note" style="margin-top:6px;"></div>
+            <textarea id="ocrText" rows="4" style="width:100%;margin-top:6px;display:none;" readonly></textarea>
+          </div>
           <p class="note" style="margin:0;">こちらで決めた列車をそのまま入れます。入れた内容は下の「前乗り当日ボード」に大きく掲示され、タイムスケジュールにも組み込まれます。乗り換えがある場合は第2区間を使ってください。</p>
 
           <fieldset class="leg-group">
@@ -665,7 +673,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0228';
+        var PAGE_VERSION = '20261208-0314';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1312,6 +1320,63 @@
           if (!e.persisted) return;
           checkForUpdate();
           if (!testMode) { loadState(); render(); loadRemoteData(); }
+        });
+
+
+        // --- Y!乗換案内スクショOCR ---
+        function parseTransitText(text) {
+          var t = text.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+                      .replace(/：/g, ':').replace(/\s+/g, ' ');
+          var legs = [], re = /(\d{1,2}:\d{2})\s*(発|着)\s*([^\s、。]+)/g, m, cur = null;
+          while ((m = re.exec(t))) {
+            var station = m[3].replace(/(駅|発|着)$/, '');
+            if (m[2] === '発') { cur = { from: station, dep: m[1], to: '', arr: '' }; legs.push(cur); }
+            else if (cur && !cur.arr) { cur.to = station; cur.arr = m[1]; }
+          }
+          var platforms = [], pm, pre = /(\d{1,2})\s*番線/g;
+          while ((pm = pre.exec(t))) platforms.push(pm[1] + '番線');
+          var trains = [], lines = text.split(/\n/);
+          lines.forEach(function (ln) {
+            var x = ln.replace(/\s+/g, '');
+            if (/(線|新幹線|特急|急行|快速)/.test(x) && x.length >= 3 && x.length <= 30 && !/乗換|案内|検索/.test(x)) trains.push(x);
+          });
+          legs.forEach(function (l, i) { l.platform = platforms[i] || ''; l.train = trains[i] || ''; });
+          return legs.slice(0, 4);
+        }
+        function fillLegs(prefix, legs) {
+          legs.forEach(function (l, i) {
+            var b = prefix + (i + 1);
+            var set = function (id, v) { var el = document.getElementById(id); if (el && v) el.value = v; };
+            set(b + 'From', l.from); set(b + 'Dep', l.dep); set(b + 'To', l.to); set(b + 'Arr', l.arr);
+            set(b + 'Platform', l.platform); set(b + 'Train', l.train);
+          });
+        }
+        var ocrFile = document.getElementById('ocrFile');
+        if (ocrFile) ocrFile.addEventListener('change', function () {
+          var file = ocrFile.files && ocrFile.files[0];
+          if (!file) return;
+          var status = document.getElementById('ocrStatus');
+          status.textContent = '読み取り中です…（初回は少し時間がかかります）';
+          var run = function () {
+            Tesseract.recognize(file, 'jpn').then(function (r) {
+              var text = (r && r.data && r.data.text) || '';
+              var box = document.getElementById('ocrText');
+              box.style.display = 'block'; box.value = text;
+              var legs = parseTransitText(text);
+              if (!legs.length) { status.textContent = '発着時刻を読み取れませんでした。下の読み取り結果を確認してください。'; return; }
+              fillLegs(document.getElementById('ocrTarget').value, legs);
+              testMode = false; render(); saveState();
+              status.textContent = legs.length + '区間を入れました。駅名・番線・列車名を確認してください。';
+            }).catch(function () { status.textContent = '読み取りに失敗しました。通信状態を確認してください。'; });
+          };
+          if (window.Tesseract) run();
+          else {
+            var sc = document.createElement('script');
+            sc.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+            sc.onload = run;
+            sc.onerror = function () { status.textContent = '読み取り部品を読み込めませんでした。'; };
+            document.head.appendChild(sc);
+          }
         });
 
         loadState();
