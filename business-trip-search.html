@@ -643,7 +643,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-0941';
+        var PAGE_VERSION = '20261207-0943';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -729,6 +729,9 @@
         function mapBtn(label, href) {
           return '<a class="map-btn" href="' + href + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>';
         }
+        function cleanPlace(name) {
+          return String(name || '').replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
+        }
         function stationQ(name) { return name ? (name.slice(-1) === '駅' ? name : name + '駅') : ''; }
 
         var testMode = false;
@@ -802,8 +805,9 @@
           var hotelAddress = v('hotelAddress'), carAddress = v('carAddress');
           var hotelPhone = v('hotelPhone'), carPhone = v('carPhone');
           var hotelReservation = v('hotelReservation'), carReservation = v('carReservation');
-          var hotelQ = [hotelName, hotelAddress].filter(Boolean).join(' ');
-          var carQ = [carShop, carAddress].filter(Boolean).join(' ');
+          var hotelQ = [cleanPlace(hotelName), hotelAddress].filter(Boolean).join(' ');
+          var carQ = [cleanPlace(carShop), carAddress].filter(Boolean).join(' ');
+          var siteQ = cleanPlace(addr);
           var arrivalStation = outLegs.length ? stationQ(outLegs[outLegs.length - 1].to) : '';
           var departureStation = retLegs.length ? stationQ(retLegs[0].from) : '';
 
@@ -822,8 +826,8 @@
             '<div class="ov-main">' + fmt(work) + '</div>' +
             '<div class="ov-sub">' + esc(addr || '現場住所（未入力）') + '</div>' +
             '<div class="map-btns">' +
-            (addr ? mapBtn('現場を地図で開く', mapSearch(addr)) : '') +
-            (hotelQ && addr ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, addr)) : '') +
+            (siteQ ? mapBtn('現場を地図で開く', mapSearch(siteQ)) : '') +
+            (hotelQ && siteQ ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, siteQ)) : '') +
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">列車</div>' +
             trainLines(outLegs, '往路') + trainLines(retLegs, '復路') + '</div>';
@@ -835,7 +839,7 @@
             '<div class="map-btns">' +
             (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
             (carQ && hotelQ ? mapBtn('レンタカー→ホテル', mapDir(carQ, hotelQ)) : '') +
-            (hotelQ && addr ? mapBtn('ホテル→現場', mapDir(hotelQ, addr)) : '') +
+            (hotelQ && siteQ ? mapBtn('ホテル→現場', mapDir(hotelQ, siteQ)) : '') +
             (hotelPhone ? '<a class="map-btn" href="tel:' + esc(hotelPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">レンタカー</div>' +
@@ -855,7 +859,7 @@
           /* 前乗り当日ボード */
           document.getElementById('boardDate').innerHTML =
             '前乗り当日 <b>' + fmt(prev) + '</b>　現場：' + esc(addr || '（未入力）') +
-            (addr ? '　<a class="bd-map" href="' + mapSearch(addr) + '" target="_blank" rel="noopener">現場を地図で開く ↗</a>' : '');
+            (siteQ ? '　<a class="bd-map" href="' + mapSearch(siteQ) + '" target="_blank" rel="noopener">現場を地図で開く ↗</a>' : '');
           var items = '';
           if (outLegs.length) {
             outLegs.forEach(function (l) { items += boardLeg(l); });
@@ -879,7 +883,7 @@
             '<div class="bd-sub">喫煙・朝食つき・駐車場あり／2泊（' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '）</div>' +
             '<div class="map-btns">' +
             (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
-            (hotelQ && addr ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, addr)) : '') +
+            (hotelQ && siteQ ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, siteQ)) : '') +
             '</div>' +
             '</div></li>';
           document.getElementById('boardList').innerHTML = items;
