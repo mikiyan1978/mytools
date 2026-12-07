@@ -27,7 +27,7 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#ffd166;co
 <div class="dates" id="dates">工事当日を入れてください</div>
 </div>
 <div class="card"><a class="btn" id="linkMap" target="_blank" rel="noopener">Googleマップで現場近くの店舗を見る</a>
-<a class="btn sub" href="https://rent.toyota.co.jp/" target="_blank" rel="noopener">トヨタレンタカー公式で検索</a>
+<a class="btn sub" id="linkToyota" href="https://rent.toyota.co.jp/" target="_blank" rel="noopener">トヨタレンタカー公式で店舗検索</a>
 <a class="btn sub" id="linkGoogle" target="_blank" rel="noopener">Googleでヤリスを条件検索</a>
 <p class="note">空室・在庫と料金はリンク先で確認してください。実検索と比較は下の依頼文をレムへ送れば進めます。予約は旦那様が選ぶまでしません。</p></div>
 <div class="card"><label>レムへの依頼文</label><textarea id="req" readonly></textarea>
@@ -67,6 +67,8 @@ function update(){
  $('dates').innerHTML='貸出：<b>'+fmt(prev)+' 16:00</b><br>返却：<b>'+fmt(next)+' 18:00</b><br>車種：<b>ヤリスオンリー</b>';
  $('linkMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('トヨタレンタカー '+(addr||''));
  $('linkGoogle').href='https://www.google.com/search?q='+encodeURIComponent('トヨタレンタカー ヤリス '+(addr||''));
+ var kw=(addr.match(/^.*?[市区町村]/)||[addr])[0];
+ $('linkToyota').href='https://rent.toyota.co.jp/shop/?keyword='+encodeURIComponent(kw);
  $('req').value='出張のレンタカーを実検索して、候補を候補表形式で比べてください。\n現場住所：'+(addr||'（未入力）')+
   '\n工事当日：'+fmt(d)+'\nレンタカー（トヨタレンタカーのみ）：'+fmt(prev)+' 16:00〜'+fmt(next)+' 18:00\n車種：ヤリスオンリー、補償込み予算総額¥25,000、運転者48歳・日本免許\nレンタカー確保を最優先し、到着駅・ホテル・現場・返却後の帰路まで含めて負担が一番少ない店舗を選んでください。予約はまだしないでください。';
 }
