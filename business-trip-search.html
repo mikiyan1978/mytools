@@ -258,7 +258,7 @@
   <body>
     <div class="wrap">
       <h1>出張ホテル・レンタカー自動検索</h1>
-      <p class="lead">入力は<strong>工事当日</strong>と<strong>現場住所</strong>の2つだけ。前日を前乗り、翌日を帰社として自動計算し、ホテル（喫煙・朝食・駐車場／総額2万円以内）とトヨタレンタカー（コンパクト・補償込み総額2万5千円以内）の検索リンク・候補比較表・レムへの依頼文に加えて、<strong>3日分の出張タイムスケジュール</strong>まで自動で作ります。決まった<strong>列車（時刻・番線・号車・座席）</strong>を入れておくと、<strong>前乗り当日は専用の一画面だけ見ればいい</strong>形で大きく掲示されます。</p>
+      <p class="lead">入力は<strong>工事当日</strong>と<strong>現場住所</strong>の2つだけ。前日を前乗り、翌日を帰社として自動計算し、ホテル（喫煙・朝食・駐車場／総額2万円以内）とトヨタレンタカー（ヤリス・補償込み総額2万5千円以内）の検索リンク・候補比較表・レムへの依頼文に加えて、<strong>3日分の出張タイムスケジュール</strong>まで自動で作ります。決まった<strong>列車（時刻・番線・号車・座席）</strong>を入れておくと、<strong>前乗り当日は専用の一画面だけ見ればいい</strong>形で大きく掲示されます。</p>
 
       <div id="scheduleOnlyBar">
         <div class="schedule-only-title">出張タイムスケジュール</div>
@@ -549,13 +549,13 @@
 
         <h3 style="font-size:15px;margin:20px 0 6px;">レンタカー（トヨタレンタカーのみ）</h3>
         <div class="cond-tags">
-          <span>トヨタレンタカーのみ</span><span>コンパクト</span><span>補償込み総額 ¥25,000</span><span>確保最優先</span><span>負担最小の店舗</span>
+          <span>トヨタレンタカーのみ</span><span>ヤリス</span><span>補償込み総額 ¥25,000</span><span>確保最優先</span><span>負担最小の店舗</span>
         </div>
         <div class="link-grid">
           <a class="search-link" href="https://rent.toyota.co.jp/" target="_blank" rel="noopener">
             <span class="sl-arrow">↗</span>
             <div class="sl-name">トヨタレンタカー公式</div>
-            <div class="sl-desc">店舗検索→コンパクトクラスで在庫と補償込み総額を確認</div>
+            <div class="sl-desc">店舗検索→ヤリスで在庫と補償込み総額を確認</div>
           </a>
           <a class="search-link" id="linkMapToyota" href="#" target="_blank" rel="noopener">
             <span class="sl-arrow">↗</span>
@@ -619,7 +619,7 @@
             <h3>レンタカー（固定）</h3>
             <ul>
               <li>会社：<b>トヨタレンタカーのみ</b></li>
-              <li>車種：<b>コンパクトクラス</b></li>
+              <li>車種：<b>ヤリス</b></li>
               <li>期間：<b>前乗り日 16:00 貸出 〜 帰社日 18:00 返却</b></li>
               <li>予算：<b>補償込み総額 ¥25,000</b></li>
               <li>運転者：<b>48歳・日本免許</b></li>
@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1035';
+        var PAGE_VERSION = '20261207-1648';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -890,7 +890,7 @@
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">レンタカー</div>' +
             '<div class="ov-main">' + esc(carShop || '店舗未入力') + '</div>' +
-            '<div class="ov-sub">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '／コンパクト' +
+            '<div class="ov-sub">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '／ヤリス' +
             (carAddress ? '<br>' + esc(carAddress) : '') +
             (carReservation ? '<br>予約番号：' + esc(carReservation) : '') + '</div>' +
             '<div class="map-btns">' +
@@ -917,7 +917,7 @@
           items += '<li class="bd-item hero"><div class="bd-time">' + esc(pickup) + '</div><div>' +
             '<div class="bd-route">レンタカー受取</div>' +
             '<div class="bd-name">' + esc(carShop || 'トヨタレンタカー（店舗未入力）') + '</div>' +
-            '<div class="bd-sub">コンパクトクラス／貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
+            '<div class="bd-sub">ヤリス／貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
             '<div class="map-btns">' +
             (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
             (arrivalStation && carQ ? mapBtn('到着駅→店舗ルート', mapDir(arrivalStation, carQ, 'walking')) : '') +
@@ -962,7 +962,7 @@
           }
           var day1Events = outLegs.map(legEvent);
           day1Events.push(
-            [pickup, 'トヨタレンタカー貸出（コンパクトクラス）', carShop || '店舗は候補比較で確定。到着駅・ホテル・現場の動線で負担最小の店舗を選ぶ'],
+            [pickup, 'トヨタレンタカー貸出（ヤリス）', carShop || '店舗は候補比較で確定。到着駅・ホテル・現場の動線で負担最小の店舗を選ぶ'],
             ['貸出後', 'ホテルへ移動・チェックイン', (hotelName ? hotelName + '／' : '') + '喫煙室・朝食・駐車場つきプラン。駐車位置と翌朝の朝食時間を確認'],
             ['夜', '翌日の準備', '現場住所・集合時刻・持ち物を確認して早めに就寝']
           );
@@ -1009,7 +1009,7 @@
             '現場住所：' + (addr || '（未入力）'),
             '工事当日：' + fmt(work),
             'ホテル：' + fmt(prev) + '〜' + fmt(next) + '（2泊）、1名、1部屋、予算総額' + yen(hb) + '、喫煙、朝食必要、駐車場必要',
-            'レンタカー（トヨタレンタカーのみ）：' + fmt(prev) + ' ' + pickup + '〜' + fmt(next) + ' ' + ret + '、車種：コンパクト、補償込み予算総額' + yen(cb),
+            'レンタカー（トヨタレンタカーのみ）：' + fmt(prev) + ' ' + pickup + '〜' + fmt(next) + ' ' + ret + '、車種：ヤリス、補償込み予算総額' + yen(cb),
             '運転者年齢：48、免許取得国：日本',
             'メモ：',
             'レンタカーは確保最優先でお願いします。店舗は現場に近いだけでなく、到着駅・ホテル・現場・返却までの動線を含めて一番負担が少ないところを本命にしてください。',
@@ -1034,7 +1034,7 @@
             url: 'https://www.jalan.net/' },
           { type: 'ホテル', name: 'サンプルホテルB', cond: '喫煙・朝食付き・駐車場無料', price: '¥19,350', dist: '現場から約22km／車約42分（サンプル）', stock: '空室あり（サンプル表示）', best: false,
             url: 'https://www.jalan.net/' },
-          { type: 'レンタカー', name: 'トヨタレンタカー ○○駅前店（C1クラス）', cond: 'コンパクト・補償込み（サンプル）', price: '¥23,430', dist: '到着駅すぐ。受け取り・返却の負担が最小（サンプル）', stock: '在庫あり（サンプル表示）', best: true,
+          { type: 'レンタカー', name: 'トヨタレンタカー ○○駅前店（C1クラス）', cond: 'ヤリス・補償込み（サンプル）', price: '¥23,430', dist: '到着駅すぐ。受け取り・返却の負担が最小（サンプル）', stock: '在庫あり（サンプル表示）', best: true,
             url: 'https://rent.toyota.co.jp/' }
         ];
 
