@@ -215,7 +215,7 @@
       .ov-sub { font-size: 13.5px; color: var(--ink2); margin-top: 3px; overflow-wrap: anywhere; }
 
 
-      .bd-list, .board-return { display: none; }
+      .bd-list, .board-return { display: none !important; }
       .ov-when { font-size: 17px; font-weight: 900; margin-top: 6px; font-variant-numeric: tabular-nums; }
       .ov-detail { font-size: 13.5px; font-weight: 700; color: var(--ink2); margin-top: 8px; line-height: 1.6; overflow-wrap: anywhere; }
       .tr-head { font-size: 13px; font-weight: 900; color: var(--petrol); margin: 10px 0 4px; }
@@ -699,7 +699,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0342';
+        var PAGE_VERSION = '20261208-0344';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
