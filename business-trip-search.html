@@ -290,6 +290,23 @@
       .ov-when { color: #fbbf24; font-size: 19px; }
       .ov-main { font-size: 19px; }
       .map-btn { border-color: #34d399; color: #6ee7b7; }
+
+      /* Y!乗換案内風 */
+      details.ov-card summary { cursor: pointer; list-style: none; }
+      details.ov-card summary::-webkit-details-marker { display: none; }
+      details.ov-card summary::after { content: ' ▾'; color: var(--ink2); }
+      details.ov-card[open] summary::after { content: ' ▴'; }
+      .yt { margin-top: 6px; }
+      .yt-station { display: flex; align-items: center; gap: 10px; }
+      .yt-time { flex: 0 0 76px; text-align: right; font-weight: 900; font-variant-numeric: tabular-nums; white-space: nowrap; }
+      .yt-time.dep { color: #fbbf24; font-size: 18px; }
+      .yt-time.arr { color: #34d399; font-size: 16px; }
+      .yt-dot { flex: 0 0 14px; width: 14px; height: 14px; border-radius: 50%; border: 4px solid #f97316; background: var(--surface2); margin-left: 2px; }
+      .yt-name { font-size: 20px; font-weight: 900; color: #7dd3fc; }
+      .yt-name.sub { font-size: 16px; color: var(--ink2); }
+      .yt-leg { margin-left: 93px; border-left: 5px solid #f97316; padding: 8px 0 8px 16px; }
+      .yt-train { font-size: 16px; font-weight: 900; }
+      .yt-meta { font-size: 14px; font-weight: 700; color: var(--ink2); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     </style>
   </head>
   <body>
@@ -726,7 +743,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0358';
+        var PAGE_VERSION = '20261208-0402';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -914,20 +931,30 @@
           /* 一目瞭然の概要 */
           function trainLines(legs, label) {
             if (!legs.length) return '<div class="tr-head">' + label + '：未入力</div>';
-            return '<div class="tr-head">' + label + '</div>' + legs.map(function (l) {
-              var chips = '';
-              if (l.platform) chips += '<span class="tr-chip">' + esc(l.platform) + '発</span>';
-              if (legSeat(l)) chips += '<span class="tr-chip seat">' + esc(legSeat(l)) + '（指定席）</span>';
-              return '<div class="tr-leg">' +
-                '<div class="tr-times"><div class="dep">' + esc(l.dep || '--:--') + '<small>発</small></div>' +
-                '<div class="arr">' + esc(l.arr || '--:--') + '着</div></div>' +
-                '<div class="tr-main">' +
-                '<div class="tr-station">' + esc(l.from || '出発駅') + '</div>' +
-                (l.train ? '<div class="tr-train">' + esc(l.train) + '</div>' : '') +
-                (chips ? '<div class="tr-chips">' + chips + '</div>' : '') +
-                '<div class="tr-station to">' + esc(l.to || '到着駅') + '</div>' +
+            var colors = ['#f97316', '#3b82f6', '#22c55e', '#a855f7'];
+            var html = '<div class="tr-head">' + label + '</div><div class="yt">';
+            legs.forEach(function (l, i) {
+              var c = colors[i % colors.length];
+              html += '<div class="yt-station"><div class="yt-time dep">' + esc(l.dep || '--:--') + '発</div>' +
+                '<div class="yt-dot" style="border-color:' + c + '"></div>' +
+                '<div class="yt-name">' + esc(l.from || '出発駅') + '</div></div>';
+              html += '<div class="yt-leg" style="border-left-color:' + c + '">' +
+                (l.train ? '<div class="yt-train">' + esc(l.train) + '</div>' : '') +
+                '<div class="yt-meta">' +
+                (l.platform ? '[発] ' + esc(l.platform) + '　' : '') +
+                (legSeat(l) ? '<span class="tr-chip seat">' + esc(legSeat(l)) + '（指定席）</span>' : '') +
                 '</div></div>';
-            }).join('');
+              if (i === legs.length - 1) {
+                html += '<div class="yt-station"><div class="yt-time arr">' + esc(l.arr || '--:--') + '着</div>' +
+                  '<div class="yt-dot end" style="border-color:' + c + '"></div>' +
+                  '<div class="yt-name">' + esc(l.to || '到着駅') + '</div></div>';
+              } else {
+                html += '<div class="yt-station"><div class="yt-time arr">' + esc(l.arr || '--:--') + '着</div>' +
+                  '<div class="yt-dot" style="border-color:' + c + '"></div>' +
+                  '<div class="yt-name sub">' + esc(l.to || '') + '</div></div>';
+              }
+            });
+            return html + '</div>';
           }
 
           function bookedBadge(v) {
@@ -947,16 +974,17 @@
           var outTo = outLegs.length ? outLegs[outLegs.length - 1].to : '';
           var retFrom = retLegs.length ? retLegs[0].from : outTo;
           var retTo = retLegs.length ? retLegs[retLegs.length - 1].to : outFrom;
-          ov += '<div class="ov-card"><div class="ov-label">往路（列車）' + bookedBadge(v('bookedTrain')) + '</div>' +
+          var nowD = new Date(); nowD.setHours(0,0,0,0); var outOpen = nowD <= work;
+          ov += '<details class="ov-card"' + (outOpen ? ' open' : '') + '><summary class="ov-label">往路（列車）' + bookedBadge(v('bookedTrain')) + '</summary>' +
             trainLines(outLegs, fmtShort(prev)) +
             '<div class="map-btns">' +
             (outFrom && outTo ? mapBtn('往路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(outFrom, outTo, prev, outLegs[0].dep || '09:00'))) : '') +
-            '</div></div>';
-          ov += '<div class="ov-card"><div class="ov-label">復路（列車）' + bookedBadge(v('bookedTrain')) + '</div>' +
+            '</div></details>';
+          ov += '<details class="ov-card"' + (!outOpen ? ' open' : '') + '><summary class="ov-label">復路（列車）' + bookedBadge(v('bookedTrain')) + '</summary>' +
             trainLines(retLegs, fmtShort(next)) +
             '<div class="map-btns">' +
             (retFrom && retTo ? mapBtn('復路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(retFrom, retTo, next, (retLegs.length && retLegs[0].dep) || ret))) : '') +
-            '</div></div>';
+            '</div></details>';
           ov += '<div class="ov-card"><div class="ov-label">ホテル' + bookedBadge(v('bookedHotel')) + '</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
             '<div class="ov-when">チェックイン ' + fmtShort(prev) + ' ' + esc(v('hotelCheckin') || '15:00') + '〜</div>' +
