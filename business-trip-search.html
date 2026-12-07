@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1010';
+        var PAGE_VERSION = '20261207-1013';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -763,7 +763,7 @@
         function yahooTransitAppUrl(webUrl) {
           if (!/Android/i.test(navigator.userAgent || '')) return webUrl;
           return 'intent://' + webUrl.replace(/^https:\/\//, '') +
-            '#Intent;scheme=https;package=jp.co.yahoo.android.apps.transit' +
+            '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=jp.co.yahoo.android.apps.transit' +
             ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
         }
         function cleanPlace(name) {
