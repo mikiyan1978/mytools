@@ -446,6 +446,18 @@
 
           <div class="decided-grid">
             <div>
+              <label for="bookedTrain">列車チケット予約</label>
+              <select class="decided-input" id="bookedTrain"><option value="">未予約</option><option value="予約済">予約済</option></select>
+            </div>
+            <div>
+              <label for="bookedHotel">ホテル予約</label>
+              <select class="decided-input" id="bookedHotel"><option value="">未予約</option><option value="予約済">予約済</option></select>
+            </div>
+            <div>
+              <label for="bookedCar">レンタカー予約</label>
+              <select class="decided-input" id="bookedCar"><option value="">未予約</option><option value="予約済">予約済</option></select>
+            </div>
+            <div>
               <label for="hotelName">ホテル（決定したら入力）</label>
               <input type="text" class="decided-input" id="hotelName" placeholder="例：○○ホテル" autocomplete="off" />
             </div>
@@ -686,7 +698,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0337';
+        var PAGE_VERSION = '20261208-0340';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -805,7 +817,7 @@
           'ret2From','ret2Dep','ret2Platform','ret2Train','ret2To','ret2Arr','ret2Car','ret2Seat',
           'ret3From','ret3Dep','ret3Platform','ret3Train','ret3To','ret3Arr','ret3Car','ret3Seat',
           'ret4From','ret4Dep','ret4Platform','ret4Train','ret4To','ret4Arr','ret4Car','ret4Seat',
-          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','hotelBudget','carBudget','pickupTime','returnTime'];
+          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','bookedTrain','bookedHotel','bookedCar','hotelBudget','carBudget','pickupTime','returnTime'];
         function saveState() {
           try {
             var data = {};
@@ -889,6 +901,12 @@
                 '</div></div>';
             }).join('');
           }
+
+          function bookedBadge(v) {
+            return v === '予約済'
+              ? ' <span class="tr-chip seat">予約済</span>'
+              : ' <span class="tr-chip">未予約</span>';
+          }
           var ov = '';
           ov += '<div class="ov-card"><div class="ov-label">工事・現場</div>' +
             '<div class="ov-main">' + fmt(work) + '</div>' +
@@ -901,13 +919,13 @@
           var outTo = outLegs.length ? outLegs[outLegs.length - 1].to : '';
           var retFrom = retLegs.length ? retLegs[0].from : outTo;
           var retTo = retLegs.length ? retLegs[retLegs.length - 1].to : outFrom;
-          ov += '<div class="ov-card"><div class="ov-label">列車</div>' +
+          ov += '<div class="ov-card"><div class="ov-label">列車' + bookedBadge(v('bookedTrain')) + '</div>' +
             trainLines(outLegs, '往路') + trainLines(retLegs, '復路') +
             '<div class="map-btns">' +
             (outFrom && outTo ? mapBtn('往路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(outFrom, outTo, prev, outLegs[0].dep || '09:00'))) : '') +
             (retFrom && retTo ? mapBtn('復路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(retFrom, retTo, next, (retLegs.length && retLegs[0].dep) || ret))) : '') +
             '</div></div>';
-          ov += '<div class="ov-card"><div class="ov-label">ホテル</div>' +
+          ov += '<div class="ov-card"><div class="ov-label">ホテル' + bookedBadge(v('bookedHotel')) + '</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
             '<div class="ov-when">' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '（2泊）</div>' +
             '<div class="tr-chips"><span class="tr-chip">喫煙</span><span class="tr-chip">朝食</span><span class="tr-chip">駐車場</span></div>' +
@@ -919,7 +937,7 @@
             (hotelQ && siteQ ? mapBtn('ホテル→現場', mapDir(hotelQ, siteQ)) : '') +
             (hotelPhone ? '<a class="map-btn" href="tel:' + esc(hotelPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
             '</div></div>';
-          ov += '<div class="ov-card"><div class="ov-label">レンタカー</div>' +
+          ov += '<div class="ov-card"><div class="ov-label">レンタカー' + bookedBadge(v('bookedCar')) + '</div>' +
             '<div class="ov-main">' + esc(carShop || '店舗未入力') + '</div>' +
             '<div class="ov-when">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + '</div>' +
             '<div class="ov-when">返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
