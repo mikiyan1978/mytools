@@ -669,7 +669,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0324';
+        var PAGE_VERSION = '20261208-0331';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1249,7 +1249,7 @@
           if (!fields.workDate) return false;
           var updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
           var localWork = document.getElementById('workDate').value;
-          if (localWork && localSavedAt && updatedAt && updatedAt <= localSavedAt) return false;
+          if (localWork && localSavedAt && updatedAt && Date.parse(updatedAt) <= Date.parse(localSavedAt)) return false;
           FIELD_IDS.forEach(function (id) {
             var e = document.getElementById(id);
             if (!e) return;
