@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>出張ホテル・レンタカー自動検索</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      * { box-sizing: border-box; }
+      :root {
+        --bg: #eef1f0;
+        --surface: #ffffff;
+        --surface2: #f4f7f6;
+        --ink: #17252b;
+        --ink2: #43565e;
+        --line: #cfd9d6;
+        --petrol: #0b5563;
+        --petrol-dark: #083f49;
+        --petrol-soft: #e2efec;
+        --amber: #b45309;
+        --amber-soft: #fdf0dd;
+        --red: #b3261e;
+        --shadow: 0 10px 28px rgba(11, 60, 70, .10);
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #10171a;
+          --surface: #1a2429;
+          --surface2: #212e34;
+          --ink: #e8efec;
+          --ink2: #a9bcb6;
+          --line: #35464d;
+          --petrol: #2e93a6;
+          --petrol-dark: #7fc4d1;
+          --petrol-soft: #17333a;
+          --amber: #e8a24a;
+          --amber-soft: #3a2c14;
+          --shadow: 0 10px 28px rgba(0,0,0,.35);
+          color-scheme: dark;
+        }
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 960px; margin: 0 auto; padding: 20px 16px 56px; }
+      h1 {
+        font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+        font-size: clamp(24px, 5.4vw, 36px);
+        font-weight: 900;
+        line-height: 1.3;
+        margin: 10px 0 6px;
+        letter-spacing: .01em;
+      }
+      .lead { color: var(--ink2); font-size: 15px; margin: 0 0 20px; max-width: 44em; }
+      .lead strong { color: var(--ink); }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: var(--shadow);
+        padding: 20px;
+        margin-bottom: 18px;
+      }
+      .card h2 {
+        font-size: 18px; font-weight: 900; margin: 0 0 4px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      .card h2 .num {
+        flex: none; width: 28px; height: 28px; border-radius: 50%;
+        background: var(--petrol); color: #fff; font-size: 14px;
+        display: inline-flex; align-items: center; justify-content: center;
+      }
+      @media (prefers-color-scheme: dark) { .card h2 .num { color: #0d1b1f; } }
+      .card .sub { color: var(--ink2); font-size: 13.5px; margin: 0 0 14px 38px; }
+      /* 入力フォーム */
+      .form-grid { display: grid; grid-template-columns: 220px 1fr; gap: 14px; }
+      @media (max-width: 620px) { .form-grid { grid-template-columns: 1fr; } }
+      label.flabel { display: block; font-size: 13px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+      input[type="date"], input[type="text"], input[type="number"], input[type="time"], select {
+        width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+        background: var(--surface2); border: 1.5px solid var(--line); border-radius: 8px;
+        padding: 9px 12px; min-height: 48px;
+      }
+      input:focus, select:focus { outline: 2px solid var(--petrol); outline-offset: 1px; border-color: var(--petrol); }
+      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      button {
+        font: inherit; font-weight: 700; cursor: pointer; border-radius: 8px;
+        border: 1.5px solid transparent; padding: 10px 20px; min-height: 48px; font-size: 15.5px;
+      }
+      .btn-primary { background: var(--petrol); color: #fff; }
+      .btn-primary:hover { background: var(--petrol-dark); }
+      @media (prefers-color-scheme: dark) { .btn-primary { color: #0d1b1f; } .btn-primary:hover { color: #0d1b1f; } }
+      .btn-ghost { background: transparent; color: var(--petrol); border-color: var(--petrol); }
+      .btn-ghost:hover { background: var(--petrol-soft); }
+      .btn-small { min-height: 40px; padding: 6px 14px; font-size: 14px; }
+      /* スケジュール帯 */
+      .schedule { display: none; }
+      .schedule.show { display: block; }
+      .timeline { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 0; margin-top: 6px; }
+      @media (max-width: 620px) { .timeline { grid-template-columns: 1fr; gap: 8px; } .t-arrow { transform: rotate(90deg); justify-self: center; } }
+      .t-node { background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-align: center; }
+      .t-node.main { background: var(--petrol-soft); border-color: var(--petrol); }
+      .t-node .t-label { font-size: 12.5px; font-weight: 700; color: var(--petrol); letter-spacing: .06em; }
+      .t-node .t-date { font-size: 19px; font-weight: 900; margin-top: 2px; }
+      .t-node .t-note { font-size: 12.5px; color: var(--ink2); }
+      .t-arrow { align-self: center; padding: 0 8px; color: var(--ink2); font-weight: 900; }
+      .stay-summary { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      /* 日別タイムスケジュール */
+      .day-plan { margin-top: 18px; display: grid; gap: 12px; }
+      .day-block { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+      .day-head { background: var(--surface2); padding: 9px 14px; font-weight: 900; font-size: 15px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+      .day-head .day-tag { font-size: 12px; font-weight: 700; color: var(--petrol); letter-spacing: .05em; }
+      .day-events { list-style: none; margin: 0; padding: 6px 0; }
+      .day-events li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 7px 14px; font-size: 14px; }
+      .day-events li + li { border-top: 1px dashed var(--line); }
+      .day-events .ev-time { font-weight: 900; color: var(--petrol); white-space: nowrap; }
+      .day-events .ev-note { color: var(--ink2); font-size: 12.5px; display: block; }
+      @media (max-width: 620px) { .day-events li { grid-template-columns: 76px 1fr; } }
+      .chip {
+        background: var(--surface2); border: 1px solid var(--line); border-radius: 999px;
+        padding: 5px 13px; font-size: 13.5px; font-weight: 500;
+      }
+      .chip b { color: var(--petrol); }
+      /* 検索リンク */
+      .link-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 620px) { .link-grid { grid-template-columns: 1fr; } }
+      a.search-link {
+        display: block; text-decoration: none; color: var(--ink);
+        border: 1.5px solid var(--line); border-radius: 10px; padding: 14px 16px;
+        background: var(--surface2); transition: border-color .15s;
+      }
+      a.search-link:hover { border-color: var(--petrol); }
+      a.search-link .sl-name { font-weight: 900; font-size: 15.5px; color: var(--petrol); }
+      a.search-link .sl-desc { font-size: 13px; color: var(--ink2); margin-top: 2px; }
+      a.search-link .sl-arrow { float: right; color: var(--petrol); font-weight: 900; }
+      .cond-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+      .cond-tags span { font-size: 12.5px; background: var(--amber-soft); color: var(--amber); border-radius: 6px; padding: 3px 9px; font-weight: 700; }
+      /* 比較表 */
+      .table-wrap { overflow-x: auto; }
+      table { border-collapse: collapse; width: 100%; font-size: 14px; min-width: 640px; }
+      @media (max-width: 620px) {
+        table { min-width: 0; }
+        table thead { display: none; }
+        table, table tbody, table tr, table td { display: block; width: 100%; }
+        table tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 12px; overflow: hidden; }
+        table td { border: none; border-bottom: 1px solid var(--line); padding: 8px 12px; }
+        table td:last-child { border-bottom: none; }
+        table td::before {
+          content: attr(data-label); display: block; font-size: 11.5px; font-weight: 700;
+          color: var(--petrol); letter-spacing: .05em; margin-bottom: 2px;
+        }
+        table td.price { white-space: normal; }
+      }
+      th, td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+      th { background: var(--surface2); font-weight: 700; white-space: nowrap; }
+      td.price { font-weight: 900; white-space: nowrap; }
+      tr.best td { background: var(--petrol-soft); }
+      .badge-best { display: inline-block; background: var(--petrol); color: #fff; font-size: 11.5px; font-weight: 700; border-radius: 5px; padding: 1px 7px; margin-left: 6px; vertical-align: middle; }
+      @media (prefers-color-scheme: dark) { .badge-best { color: #0d1b1f; } }
+      .empty-note { color: var(--ink2); font-size: 14px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 16px; text-align: center; }
+      .test-banner {
+        display: none; background: var(--amber-soft); border: 1.5px solid var(--amber);
+        border-radius: 10px; padding: 12px 16px; font-size: 13.5px; margin-bottom: 12px;
+      }
+      .test-banner.show { display: block; }
+      .test-banner b { color: var(--amber); }
+      /* 依頼文 */
+      textarea#requestText {
+        width: 100%; min-height: 250px; font: inherit; font-size: 14px; line-height: 1.7;
+        color: var(--ink); background: var(--surface2); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: 14px; resize: vertical;
+      }
+      .copy-status { font-size: 13.5px; color: var(--petrol); font-weight: 700; margin-left: 4px; }
+      /* 折りたたみ詳細 */
+      details.cond { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); padding: 4px 20px; margin-bottom: 18px; }
+      details.cond summary { cursor: pointer; font-weight: 900; font-size: 15.5px; padding: 12px 0; min-height: 48px; display: flex; align-items: center; }
+      .cond-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; padding: 6px 0 18px; }
+      @media (max-width: 620px) { .cond-grid { grid-template-columns: 1fr; } }
+      .cond-grid h3 { font-size: 14px; margin: 0 0 8px; color: var(--petrol); }
+      .cond-grid ul { margin: 0; padding-left: 1.2em; font-size: 14px; color: var(--ink2); }
+      .cond-grid ul b { color: var(--ink); }
+      .mini-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      .mini-grid label { font-size: 12.5px; font-weight: 700; color: var(--ink2); display: block; }
+      .mini-grid input, .mini-grid select { min-height: 42px; font-size: 14.5px; margin-top: 4px; }
+      .note { font-size: 13px; color: var(--ink2); }
+      footer { color: var(--ink2); font-size: 13px; text-align: center; margin-top: 8px; }
+      .hidden { display: none !important; }
+      /* 列車入力 */
+      .train-form { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
+      .train-form h3 { font-size: 15.5px; margin: 0 0 2px; }
+      fieldset.leg-group { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px 14px; margin: 12px 0 0; background: var(--surface2); }
+      fieldset.leg-group legend { font-weight: 900; font-size: 14px; color: var(--petrol); padding: 0 6px; }
+      .leg { margin-top: 8px; }
+      .leg + .leg { margin-top: 14px; border-top: 1px dashed var(--line); padding-top: 12px; }
+      .leg-title { font-size: 12.5px; font-weight: 700; color: var(--ink2); margin-bottom: 6px; }
+      .leg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 620px) { .leg-grid { grid-template-columns: 1fr 1fr; } }
+      .leg-grid label { font-size: 12px; font-weight: 700; color: var(--ink2); display: block; margin-bottom: 4px; }
+      .leg-grid input { min-height: 44px; font-size: 15px; background: var(--surface); }
+      .decided-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+      @media (max-width: 620px) { .decided-grid { grid-template-columns: 1fr; } }
+      .decided-grid label { font-size: 12.5px; font-weight: 700; color: var(--ink2); display: block; margin-bottom: 4px; }
+      /* 前乗り当日ボード */
+      .dayboard { border: 2px solid var(--petrol); }
+      .board-date { font-size: 15px; font-weight: 700; color: var(--ink2); margin-top: 2px; }
+      .board-date b { color: var(--ink); font-size: 21px; }
+      .bd-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px; }
+      .bd-item { display: grid; grid-template-columns: 118px 1fr; gap: 14px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; align-items: center; }
+      @media (max-width: 620px) { .bd-item { grid-template-columns: 88px 1fr; gap: 10px; padding: 12px; } }
+      .bd-time { font-size: 30px; font-weight: 900; color: var(--petrol); line-height: 1.1; white-space: nowrap; }
+      .bd-time small { font-size: 14px; font-weight: 700; margin-left: 2px; }
+      @media (max-width: 620px) { .bd-time { font-size: 23px; } .bd-time small { font-size: 12px; } }
+      .bd-route { font-size: 20px; font-weight: 900; line-height: 1.35; }
+      @media (max-width: 620px) { .bd-route { font-size: 17px; } }
+      .bd-name { font-size: 22px; font-weight: 900; line-height: 1.35; margin-top: 1px; }
+      @media (max-width: 620px) { .bd-name { font-size: 19px; } }
+      .bd-sub { font-size: 13.5px; color: var(--ink2); margin-top: 3px; }
+      .bd-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+      .bd-badge { font-size: 13.5px; font-weight: 700; border-radius: 6px; padding: 3px 10px; background: var(--petrol-soft); color: var(--petrol); }
+      .bd-badge.seat { background: var(--amber-soft); color: var(--amber); }
+      .bd-item.hero { background: var(--petrol-soft); border-color: var(--petrol); }
+      .board-return { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
+      .board-return h3 { font-size: 15px; margin: 0 0 4px; }
+      a.bd-map { display: inline-block; font-size: 13.5px; font-weight: 700; color: var(--petrol); margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>出張ホテル・レンタカー自動検索</h1>
+      <p class="lead">入力は<strong>工事当日</strong>と<strong>現場住所</strong>の2つだけ。前日を前乗り、翌日を帰社として自動計算し、ホテル（喫煙・朝食・駐車場／総額2万円以内）とトヨタレンタカー（コンパクト・補償込み総額2万5千円以内）の検索リンク・候補比較表・レムへの依頼文に加えて、<strong>3日分の出張タイムスケジュール</strong>まで自動で作ります。決まった<strong>列車（時刻・番線・号車・座席）</strong>を入れておくと、<strong>前乗り当日は専用の一画面だけ見ればいい</strong>形で大きく掲示されます。</p>
+
+      <!-- 1. 入力 -->
+      <section class="card" aria-label="入力">
+        <h2><span class="num">1</span>工事日と現場住所を入れる</h2>
+        <p class="sub">入力した時点で下のスケジュールと依頼文が自動で組み上がります。</p>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="workDate">工事当日</label>
+            <input type="date" id="workDate" />
+          </div>
+          <div>
+            <label class="flabel" for="siteAddress">現場住所（現場名があれば併記）</label>
+            <input type="text" id="siteAddress" placeholder="例：○○県○○市○○町1-2-3" autocomplete="off" />
+          </div>
+        </div>
+        <div class="train-form">
+          <h3>列車（決まったものを入力）</h3>
+          <p class="note" style="margin:0;">こちらで決めた列車をそのまま入れます。入れた内容は下の「前乗り当日ボード」に大きく掲示され、タイムスケジュールにも組み込まれます。乗り換えがある場合は第2区間を使ってください。</p>
+
+          <fieldset class="leg-group">
+            <legend>往路（前乗り日）</legend>
+            <div class="leg">
+              <div class="leg-title">第1区間</div>
+              <div class="leg-grid">
+                <div><label for="out1From">出発駅</label><input type="text" class="train-input" id="out1From" placeholder="出発駅" autocomplete="off" /></div>
+                <div><label for="out1Dep">発時刻</label><input type="time" class="train-input" id="out1Dep" /></div>
+                <div><label for="out1Platform">発車番線</label><input type="text" class="train-input" id="out1Platform" placeholder="2番線" autocomplete="off" /></div>
+                <div><label for="out1Train">列車名・号数</label><input type="text" class="train-input" id="out1Train" placeholder="埼京線 など" autocomplete="off" /></div>
+                <div><label for="out1To">到着駅</label><input type="text" class="train-input" id="out1To" placeholder="東京" autocomplete="off" /></div>
+                <div><label for="out1Arr">着時刻</label><input type="time" class="train-input" id="out1Arr" /></div>
+                <div><label for="out1Car">号車</label><input type="text" class="train-input" id="out1Car" placeholder="4号車" autocomplete="off" /></div>
+                <div><label for="out1Seat">座席（指定席）</label><input type="text" class="train-input" id="out1Seat" placeholder="11A" autocomplete="off" /></div>
+              </div>
+            </div>
+            <div class="leg">
+              <div class="leg-title">第2区間（乗り換え後）</div>
+              <div class="leg-grid">
+                <div><label for="out2From">出発駅</label><input type="text" class="train-input" id="out2From" placeholder="東京" autocomplete="off" /></div>
+                <div><label for="out2Dep">発時刻</label><input type="time" class="train-input" id="out2Dep" /></div>
+                <div><label for="out2Platform">発車番線</label><input type="text" class="train-input" id="out2Platform" placeholder="18番線" autocomplete="off" /></div>
+                <div><label for="out2Train">列車名・号数</label><input type="text" class="train-input" id="out2Train" placeholder="のぞみ25号" autocomplete="off" /></div>
+                <div><label for="out2To">到着駅</label><input type="text" class="train-input" id="out2To" placeholder="到着駅" autocomplete="off" /></div>
+                <div><label for="out2Arr">着時刻</label><input type="time" class="train-input" id="out2Arr" /></div>
+                <div><label for="out2Car">号車</label><input type="text" class="train-input" id="out2Car" placeholder="4号車" autocomplete="off" /></div>
+                <div><label for="out2Seat">座席（指定席）</label><input type="text" class="train-input" id="out2Seat" placeholder="11A" autocomplete="off" /></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="leg-group">
+            <legend>復路（帰社日）</legend>
+            <div class="leg">
+              <div class="leg-title">第1区間</div>
+              <div class="leg-grid">
+                <div><label for="ret1From">出発駅</label><input type="text" class="train-input" id="ret1From" placeholder="出発駅" autocomplete="off" /></div>
+                <div><label for="ret1Dep">発時刻</label><input type="time" class="train-input" id="ret1Dep" /></div>
+                <div><label for="ret1Platform">発車番線</label><input type="text" class="train-input" id="ret1Platform" placeholder="番線" autocomplete="off" /></div>
+                <div><label for="ret1Train">列車名・号数</label><input type="text" class="train-input" id="ret1Train" placeholder="列車名・号数" autocomplete="off" /></div>
+                <div><label for="ret1To">到着駅</label><input type="text" class="train-input" id="ret1To" placeholder="到着駅" autocomplete="off" /></div>
+                <div><label for="ret1Arr">着時刻</label><input type="time" class="train-input" id="ret1Arr" /></div>
+                <div><label for="ret1Car">号車</label><input type="text" class="train-input" id="ret1Car" placeholder="号車" autocomplete="off" /></div>
+                <div><label for="ret1Seat">座席（指定席）</label><input type="text" class="train-input" id="ret1Seat" placeholder="座席" autocomplete="off" /></div>
+              </div>
+            </div>
+            <div class="leg">
+              <div class="leg-title">第2区間（乗り換え後）</div>
+              <div class="leg-grid">
+                <div><label for="ret2From">出発駅</label><input type="text" class="train-input" id="ret2From" placeholder="乗り換え駅" autocomplete="off" /></div>
+                <div><label for="ret2Dep">発時刻</label><input type="time" class="train-input" id="ret2Dep" /></div>
+                <div><label for="ret2Platform">発車番線</label><input type="text" class="train-input" id="ret2Platform" placeholder="番線" autocomplete="off" /></div>
+                <div><label for="ret2Train">列車名・号数</label><input type="text" class="train-input" id="ret2Train" placeholder="列車名・号数" autocomplete="off" /></div>
+                <div><label for="ret2To">到着駅</label><input type="text" class="train-input" id="ret2To" placeholder="到着駅" autocomplete="off" /></div>
+                <div><label for="ret2Arr">着時刻</label><input type="time" class="train-input" id="ret2Arr" /></div>
+                <div><label for="ret2Car">号車</label><input type="text" class="train-input" id="ret2Car" placeholder="号車" autocomplete="off" /></div>
+                <div><label for="ret2Seat">座席（指定席）</label><input type="text" class="train-input" id="ret2Seat" placeholder="座席" autocomplete="off" /></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="decided-grid">
+            <div>
+              <label for="hotelName">ホテル（決定したら入力）</label>
+              <input type="text" id="hotelName" placeholder="例：○○ホテル" autocomplete="off" />
+            </div>
+            <div>
+              <label for="carShop">レンタカー店舗（決定したら入力）</label>
+              <input type="text" id="carShop" placeholder="例：トヨタレンタカー ○○駅前店" autocomplete="off" />
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="searchBtn">スケジュールと検索リンクを作る</button>
+          <button type="button" class="btn-ghost" id="testBtn">テスト例を入れる</button>
+        </div>
+      </section>
+
+      <!-- 前乗り当日ボード -->
+      <section class="card dayboard hidden" id="boardCard" aria-label="前乗り当日ボード">
+        <h2><span class="num">★</span>前乗り当日はこれだけ</h2>
+        <p class="sub" style="margin-left:38px;">当日の行動はこの画面だけ見れば大丈夫です。上から順に進めてください。</p>
+        <div class="board-date" id="boardDate"></div>
+        <ul class="bd-list" id="boardList"></ul>
+        <div class="board-return">
+          <h3>帰社日（<span id="boardReturnDate">—</span>）・復路</h3>
+          <div id="boardReturnBody"></div>
+        </div>
+      </section>
+
+      <!-- 2. スケジュール -->
+      <section class="card schedule" id="scheduleCard" aria-label="自動計算スケジュール">
+        <h2><span class="num">2</span>自動計算スケジュール</h2>
+        <p class="sub">工事当日を基準に、前日＝前乗り・翌日＝帰社で固定しています。</p>
+        <div class="timeline">
+          <div class="t-node">
+            <div class="t-label">前乗り（前日）</div>
+            <div class="t-date" id="dPrev">—</div>
+            <div class="t-note">ホテル チェックイン／レンタカー 16:00 貸出</div>
+          </div>
+          <div class="t-arrow">→</div>
+          <div class="t-node main">
+            <div class="t-label">工事当日</div>
+            <div class="t-date" id="dWork">—</div>
+            <div class="t-note">現場作業日</div>
+          </div>
+          <div class="t-arrow">→</div>
+          <div class="t-node">
+            <div class="t-label">帰社（翌日）</div>
+            <div class="t-date" id="dNext">—</div>
+            <div class="t-note">ホテル チェックアウト／レンタカー 18:00 返却</div>
+          </div>
+        </div>
+        <div class="stay-summary" id="staySummary"></div>
+
+        <h3 style="font-size:15.5px;margin:20px 0 4px;">出張タイムスケジュール（自動生成）</h3>
+        <p class="note" style="margin:0 0 6px;">貸出・返却の固定時刻と宿泊日程から自動で組み立てます。移動時間は店舗・ホテルが決まってから逆算して調整してください。</p>
+        <div class="day-plan" id="dayPlan"></div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-small" id="copyScheduleBtn">タイムスケジュールをコピーする</button>
+          <span class="copy-status" id="copyScheduleStatus" role="status"></span>
+        </div>
+      </section>
+
+      <!-- 3. 検索リンク -->
+      <section class="card hidden" id="linksCard" aria-label="候補検索リンク">
+        <h2><span class="num">3</span>候補を検索する</h2>
+        <p class="sub">日程と住所が入った検索リンクです。空室・在庫・料金は各サイトの表示が正です（このページでは自動取得しません）。</p>
+
+        <h3 style="font-size:15px;margin:14px 0 6px;">ホテル</h3>
+        <div class="cond-tags">
+          <span>2泊</span><span>1名・1部屋</span><span>予算総額 ¥20,000</span><span>喫煙</span><span>朝食 必要</span><span>駐車場 必要</span>
+        </div>
+        <div class="link-grid">
+          <a class="search-link" id="linkBooking" href="#" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">Booking.com で探す</div>
+            <div class="sl-desc">住所・日程・1名1部屋をセット済み。喫煙・朝食・駐車場は絞り込みで確認</div>
+          </a>
+          <a class="search-link" id="linkMapHotel" href="#" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">Googleマップで現場周辺のホテル</div>
+            <div class="sl-desc">現場からの距離と動線を確認しながら探せます</div>
+          </a>
+          <a class="search-link" id="linkJalan" href="https://www.jalan.net/" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">じゃらんnet</div>
+            <div class="sl-desc">国内ホテルの空室・朝食付きプラン確認に（トップから住所で検索）</div>
+          </a>
+          <a class="search-link" id="linkRakuten" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">楽天トラベル</div>
+            <div class="sl-desc">駐車場付き・朝食付きプランの比較に（トップから住所で検索）</div>
+          </a>
+        </div>
+
+        <h3 style="font-size:15px;margin:20px 0 6px;">レンタカー（トヨタレンタカーのみ）</h3>
+        <div class="cond-tags">
+          <span>トヨタレンタカーのみ</span><span>コンパクト</span><span>補償込み総額 ¥25,000</span><span>確保最優先</span><span>負担最小の店舗</span>
+        </div>
+        <div class="link-grid">
+          <a class="search-link" href="https://rent.toyota.co.jp/" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">トヨタレンタカー公式</div>
+            <div class="sl-desc">店舗検索→コンパクトクラスで在庫と補償込み総額を確認</div>
+          </a>
+          <a class="search-link" id="linkMapToyota" href="#" target="_blank" rel="noopener">
+            <span class="sl-arrow">↗</span>
+            <div class="sl-name">Googleマップで最寄りのトヨタレンタカー</div>
+            <div class="sl-desc">現場・ホテル・到着駅からの距離で店舗候補を洗い出し</div>
+          </a>
+        </div>
+        <p class="note" style="margin-top:12px;">店舗選びの考え方：現場に一番近い店が最適とは限りません。到着駅での受け取りやすさ、ホテルとの距離、返却後の帰路まで含めて、いちばん負担が少ない店舗を本命にします。在庫確保が最優先です。</p>
+      </section>
+
+      <!-- 4. 候補比較表 -->
+      <section class="card hidden" id="tableCard" aria-label="候補比較表">
+        <h2><span class="num">4</span>候補比較表</h2>
+        <p class="sub">実検索の結果をここに並べる形式です。レムに実検索を頼むと、この表と同じ形式で候補が返ってきます。</p>
+        <div class="test-banner" id="testBanner">
+          <b>テスト例の表示中：</b>以下は表示確認用のサンプルです。実際の候補ではありません。空室・在庫・料金は実検索で確認してください。
+        </div>
+        <div class="empty-note" id="tableEmpty">まだ候補は入っていません。下の「レムへの依頼文」をコピーして送ると、実検索した候補がこの表の形式で返ってきます。見つけた候補は各検索リンク先で確認してください。</div>
+        <div class="table-wrap hidden" id="tableWrap">
+          <table id="candidateTable">
+            <thead>
+              <tr>
+                <th>種別</th><th>候補</th><th>条件</th><th>税込総額</th><th>距離・負担</th><th>空室／在庫・備考</th>
+              </tr>
+            </thead>
+            <tbody id="candidateBody"></tbody>
+          </table>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn-ghost btn-small" id="csvBtn">候補表をCSVでダウンロード（Excelで開けます）</button>
+        </div>
+      </section>
+
+      <!-- 5. レムへの依頼文 -->
+      <section class="card hidden" id="requestCard" aria-label="レムへの依頼文">
+        <h2><span class="num">5</span>レムへの依頼文（自動生成）</h2>
+        <p class="sub">この文をコピーしてレムに送ると、条件どおりに実検索して候補比較表で返します。予約はしません。</p>
+        <textarea id="requestText" readonly></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn-primary" id="copyBtn">依頼文をコピーする</button>
+          <span class="copy-status" id="copyStatus" role="status"></span>
+        </div>
+      </section>
+
+      <!-- 詳細条件（折りたたみ） -->
+      <details class="cond" id="condDetails">
+        <summary>固定条件の詳細（必要なときだけ開く）</summary>
+        <div class="cond-grid">
+          <div>
+            <h3>ホテル（固定）</h3>
+            <ul>
+              <li>宿泊：<b>前乗り日から2泊</b>（チェックアウトは帰社日）</li>
+              <li>人数・部屋：<b>1名・1部屋</b></li>
+              <li>予算：<b>総額 ¥20,000</b>（税込・駐車場込みで判定）</li>
+              <li>喫煙：<b>喫煙室</b></li>
+              <li>朝食：<b>必要</b></li>
+              <li>駐車場：<b>必要</b></li>
+            </ul>
+          </div>
+          <div>
+            <h3>レンタカー（固定）</h3>
+            <ul>
+              <li>会社：<b>トヨタレンタカーのみ</b></li>
+              <li>車種：<b>コンパクトクラス</b></li>
+              <li>期間：<b>前乗り日 16:00 貸出 〜 帰社日 18:00 返却</b></li>
+              <li>予算：<b>補償込み総額 ¥25,000</b></li>
+              <li>運転者：<b>48歳・日本免許</b></li>
+              <li>方針：<b>確保最優先</b>。到着駅・ホテル・現場・返却の動線を含め<b>負担最小</b>の店舗を選ぶ</li>
+            </ul>
+          </div>
+          <div>
+            <h3>予算だけ変更する場合</h3>
+            <div class="mini-grid">
+              <div>
+                <label for="hotelBudget">ホテル予算総額（円）</label>
+                <input type="number" id="hotelBudget" value="20000" step="1000" min="0" />
+              </div>
+              <div>
+                <label for="carBudget">レンタカー予算総額（円）</label>
+                <input type="number" id="carBudget" value="25000" step="1000" min="0" />
+              </div>
+              <div>
+                <label for="pickupTime">貸出時刻</label>
+                <input type="time" id="pickupTime" value="16:00" />
+              </div>
+              <div>
+                <label for="returnTime">返却時刻</label>
+                <input type="time" id="returnTime" value="18:00" />
+              </div>
+            </div>
+            <p class="note">変更すると依頼文と検索条件に即反映されます。それ以外の条件は固定です。</p>
+          </div>
+          <div>
+            <h3>進め方</h3>
+            <ul>
+              <li>このページは静的ページのため、空室・料金の自動取得はしません（数字を勝手に作らないため）。</li>
+              <li>実検索はレムへの依頼文から行い、結果を候補比較表の形式で受け取ります。</li>
+              <li>予約は候補を選んでから。勝手に予約はしません。</li>
+            </ul>
+          </div>
+        </div>
+      </details>
+
+      <footer>出張ホテル・レンタカー自動検索 ／ テスト運用中</footer>
+    </div>
+
+    <script>
+      (function () {
+        var workDateEl = document.getElementById('workDate');
+        var addrEl = document.getElementById('siteAddress');
+        var hotelBudgetEl = document.getElementById('hotelBudget');
+        var carBudgetEl = document.getElementById('carBudget');
+        var pickupTimeEl = document.getElementById('pickupTime');
+        var returnTimeEl = document.getElementById('returnTime');
+
+        var WD = ['日', '月', '火', '水', '木', '金', '土'];
+        function parseDate(v) {
+          if (!v) return null;
+          var p = v.split('-');
+          if (p.length !== 3) return null;
+          var d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+          return isNaN(d.getTime()) ? null : d;
+        }
+        function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); return x; }
+        function fmt(d) { return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日（' + WD[d.getDay()] + '）'; }
+        function fmtShort(d) { return (d.getMonth() + 1) + '/' + d.getDate() + '（' + WD[d.getDay()] + '）'; }
+        function iso(d) {
+          var m = ('0' + (d.getMonth() + 1)).slice(-2), day = ('0' + d.getDate()).slice(-2);
+          return d.getFullYear() + '-' + m + '-' + day;
+        }
+        function yen(n) { return '¥' + Number(n).toLocaleString('ja-JP'); }
+        function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+        function v(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+        function getLeg(p) {
+          return { from: v(p + 'From'), dep: v(p + 'Dep'), platform: v(p + 'Platform'), train: v(p + 'Train'), to: v(p + 'To'), arr: v(p + 'Arr'), car: v(p + 'Car'), seat: v(p + 'Seat') };
+        }
+        function legHas(l) { return !!(l.from || l.dep || l.to || l.arr || l.train); }
+        function legSeat(l) { return [l.car, l.seat].filter(Boolean).join(' '); }
+        function legText(l) {
+          var bits = [];
+          if (l.platform) bits.push(l.platform);
+          if (l.train) bits.push(l.train);
+          if (legSeat(l)) bits.push(legSeat(l));
+          return (l.dep || '--:--') + ' ' + (l.from || '出発駅') + '発' + (bits.length ? '（' + bits.join('／') + '）' : '') + ' → ' + (l.arr || '--:--') + ' ' + (l.to || '到着駅') + '着';
+        }
+        function boardLeg(l) {
+          var badges = '';
+          if (l.platform) badges += '<span class="bd-badge">' + esc(l.platform) + '</span>';
+          if (l.train) badges += '<span class="bd-badge">' + esc(l.train) + '</span>';
+          if (legSeat(l)) badges += '<span class="bd-badge seat">' + esc(legSeat(l)) + (l.seat ? '（指定席）' : '') + '</span>';
+          return '<li class="bd-item"><div class="bd-time">' + esc(l.dep || '--:--') + '<small>発</small></div>' +
+            '<div><div class="bd-route">' + esc(l.from || '出発駅') + ' → ' + esc(l.to || '到着駅') + '</div>' +
+            (badges ? '<div class="bd-badges">' + badges + '</div>' : '') +
+            '<div class="bd-sub">' + esc(l.to || '到着駅') + ' ' + esc(l.arr || '--:--') + '着</div></div></li>';
+        }
+
+        var testMode = false;
+        var scheduleText = '';
+
+        function render() {
+          var work = parseDate(workDateEl.value);
+          var addr = addrEl.value.trim();
+          var has = !!work;
+          document.getElementById('scheduleCard').classList.toggle('show', has);
+          document.getElementById('boardCard').classList.toggle('hidden', !has);
+          document.getElementById('linksCard').classList.toggle('hidden', !has);
+          document.getElementById('tableCard').classList.toggle('hidden', !has);
+          document.getElementById('requestCard').classList.toggle('hidden', !has);
+          if (!has) return;
+
+          var prev = addDays(work, -1), next = addDays(work, 1);
+          document.getElementById('dPrev').textContent = fmtShort(prev);
+          document.getElementById('dWork').textContent = fmtShort(work);
+          document.getElementById('dNext').textContent = fmtShort(next);
+
+          var pickup = pickupTimeEl.value || '16:00';
+          var ret = returnTimeEl.value || '18:00';
+          var hb = hotelBudgetEl.value || 20000;
+          var cb = carBudgetEl.value || 25000;
+
+          var outLegs = [getLeg('out1'), getLeg('out2')].filter(legHas);
+          var retLegs = [getLeg('ret1'), getLeg('ret2')].filter(legHas);
+          var hotelName = v('hotelName');
+          var carShop = v('carShop');
+
+          /* 前乗り当日ボード */
+          document.getElementById('boardDate').innerHTML =
+            '前乗り当日 <b>' + fmt(prev) + '</b>　現場：' + esc(addr || '（未入力）');
+          var items = '';
+          if (outLegs.length) {
+            outLegs.forEach(function (l) { items += boardLeg(l); });
+          } else {
+            items += '<li class="bd-item"><div class="bd-time"><small>列車</small></div><div>' +
+              '<div class="bd-route">列車は未入力</div>' +
+              '<div class="bd-sub">決まったら上の「列車（往路）」欄に入力すると、ここに時刻・番線・指定席が大きく表示されます</div></div></li>';
+          }
+          items += '<li class="bd-item hero"><div class="bd-time">' + esc(pickup) + '</div><div>' +
+            '<div class="bd-route">レンタカー受取</div>' +
+            '<div class="bd-name">' + esc(carShop || 'トヨタレンタカー（店舗未入力）') + '</div>' +
+            '<div class="bd-sub">コンパクトクラス／貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div></div></li>';
+          items += '<li class="bd-item hero"><div class="bd-time"><small>宿泊</small></div><div>' +
+            '<div class="bd-route">ホテル チェックイン</div>' +
+            '<div class="bd-name">' + esc(hotelName || 'ホテル未入力') + '</div>' +
+            '<div class="bd-sub">喫煙・朝食つき・駐車場あり／2泊（' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '）</div>' +
+            (hotelName ? '<a class="bd-map" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(hotelName) + '" target="_blank" rel="noopener">ホテルを地図で開く ↗</a>' : '') +
+            '</div></li>';
+          document.getElementById('boardList').innerHTML = items;
+          document.getElementById('boardReturnDate').textContent = fmt(next);
+          if (retLegs.length) {
+            document.getElementById('boardReturnBody').innerHTML =
+              '<ul class="bd-list">' + retLegs.map(boardLeg).join('') + '</ul>' +
+              '<p class="note" style="margin:8px 0 0;">レンタカー返却は ' + esc(ret) + ' まで（' + esc(carShop || 'トヨタレンタカー') + '）。</p>';
+          } else {
+            document.getElementById('boardReturnBody').innerHTML =
+              '<p class="note" style="margin:0;">復路の列車は未入力です。決まったら上の「列車（復路）」欄に入力すると、ここに同じ形式で大きく表示されます。レンタカー返却は ' + esc(ret) + ' です。</p>';
+          }
+
+          document.getElementById('staySummary').innerHTML =
+            '<span class="chip">ホテル <b>' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '・2泊</b></span>' +
+            '<span class="chip">レンタカー <b>' + fmtShort(prev) + ' ' + pickup + ' 〜 ' + fmtShort(next) + ' ' + ret + '</b></span>' +
+            '<span class="chip">合計予算の目安 <b>' + yen(Number(hb) + Number(cb)) + '</b>（ホテル ' + yen(hb) + '＋車 ' + yen(cb) + '）</span>';
+
+          /* 日別タイムスケジュール生成 */
+          function legEvent(l) {
+            var bits = [];
+            if (l.platform) bits.push(l.platform);
+            if (legSeat(l)) bits.push(legSeat(l));
+            return [l.dep || '—', (l.from || '出発駅') + '発 → ' + (l.to || '到着駅') + '着' + (l.train ? '（' + l.train + '）' : ''), bits.join('／') + (l.arr ? (bits.length ? ' ・ ' : '') + (l.to || '') + ' ' + l.arr + '着' : '')];
+          }
+          var day1Events = outLegs.map(legEvent);
+          day1Events.push(
+            [pickup, 'トヨタレンタカー貸出（コンパクトクラス）', carShop || '店舗は候補比較で確定。到着駅・ホテル・現場の動線で負担最小の店舗を選ぶ'],
+            ['貸出後', 'ホテルへ移動・チェックイン', (hotelName ? hotelName + '／' : '') + '喫煙室・朝食・駐車場つきプラン。駐車位置と翌朝の朝食時間を確認'],
+            ['夜', '翌日の準備', '現場住所・集合時刻・持ち物を確認して早めに就寝']
+          );
+          var day3Events = [
+            ['朝', 'ホテル チェックアウト', '忘れ物確認。領収書を受け取る'],
+            ['日中', '返却店舗へ移動', '給油の要否は貸出時の条件に従う'],
+            [ret, 'トヨタレンタカー返却', '返却後は帰社']
+          ];
+          retLegs.forEach(function (l) { day3Events.push(legEvent(l)); });
+          var days = [
+            { tag: '前乗り', date: prev, events: day1Events },
+            { tag: '工事当日', date: work, events: [
+              ['朝', 'ホテルで朝食', '朝食つきプラン'],
+              ['午前〜', '現場作業', addr || '現場住所（未入力）'],
+              ['作業後', 'ホテルへ戻る', '翌日のチェックアウトと返却ルートを確認']
+            ]},
+            { tag: '帰社', date: next, events: day3Events }
+          ];
+          var planHtml = '', planLines = ['【出張タイムスケジュール】', '現場住所：' + (addr || '（未入力）')];
+          days.forEach(function (d) {
+            planHtml += '<div class="day-block"><div class="day-head"><span class="day-tag">' + d.tag + '</span>' + fmt(d.date) + '</div><ul class="day-events">';
+            planLines.push('', '■ ' + fmt(d.date) + '（' + d.tag + '）');
+            d.events.forEach(function (ev) {
+              var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); };
+              planHtml += '<li><span class="ev-time">' + esc(ev[0]) + '</span><span>' + esc(ev[1]) + (ev[2] ? '<span class="ev-note">' + esc(ev[2]) + '</span>' : '') + '</span></li>';
+              planLines.push('・' + ev[0] + '　' + ev[1]);
+            });
+            planHtml += '</ul></div>';
+          });
+          document.getElementById('dayPlan').innerHTML = planHtml;
+          scheduleText = planLines.join('\n');
+
+          var q = encodeURIComponent(addr || '現場');
+          document.getElementById('linkBooking').href =
+            'https://www.booking.com/searchresults.ja.html?ss=' + q +
+            '&checkin=' + iso(prev) + '&checkout=' + iso(next) + '&group_adults=1&no_rooms=1&group_children=0';
+          document.getElementById('linkMapHotel').href =
+            'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('ビジネスホテル ' + addr);
+          document.getElementById('linkMapToyota').href =
+            'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('トヨタレンタカー ' + addr);
+
+          var lines = [
+            '出張のホテルとレンタカーを実検索して、候補を候補表形式で比べてください。',
+            '現場住所：' + (addr || '（未入力）'),
+            '工事当日：' + fmt(work),
+            'ホテル：' + fmt(prev) + '〜' + fmt(next) + '（2泊）、1名、1部屋、予算総額' + yen(hb) + '、喫煙、朝食必要、駐車場必要',
+            'レンタカー（トヨタレンタカーのみ）：' + fmt(prev) + ' ' + pickup + '〜' + fmt(next) + ' ' + ret + '、車種：コンパクト、補償込み予算総額' + yen(cb),
+            '運転者年齢：48、免許取得国：日本',
+            'メモ：',
+            'レンタカーは確保最優先でお願いします。店舗は現場に近いだけでなく、到着駅・ホテル・現場・返却までの動線を含めて一番負担が少ないところを本命にしてください。',
+            '空室・在庫、税込総額、距離、キャンセル条件、営業時間、補償を確認して、予約はまだしないでください。',
+            '結果は「種別／候補／条件／税込総額／距離・負担／空室・在庫」の候補表形式で返してください。',
+            '',
+            scheduleText
+          ];
+          var extra = [];
+          if (outLegs.length) extra.push('往路列車（決定済み・前乗り日）：' + outLegs.map(legText).join(' ／ '));
+          if (retLegs.length) extra.push('復路列車（決定済み・帰社日）：' + retLegs.map(legText).join(' ／ '));
+          if (hotelName) extra.push('ホテル（決定済み）：' + hotelName);
+          if (carShop) extra.push('レンタカー店舗（決定済み）：' + carShop);
+          if (extra.length) lines.splice(lines.length - 2, 0, extra.join('\n'));
+          document.getElementById('requestText').value = lines.join('\n');
+
+          document.getElementById('testBanner').classList.toggle('show', testMode);
+        }
+
+        var TEST_ROWS = [
+          { type: 'ホテル', name: 'サンプルホテルA', cond: '喫煙・朝食付き・駐車場込み', price: '¥18,000', dist: '現場から約7km／車約16分（サンプル）', stock: '空室あり（サンプル表示）', best: true,
+            url: 'https://www.jalan.net/' },
+          { type: 'ホテル', name: 'サンプルホテルB', cond: '喫煙・朝食付き・駐車場無料', price: '¥19,350', dist: '現場から約22km／車約42分（サンプル）', stock: '空室あり（サンプル表示）', best: false,
+            url: 'https://www.jalan.net/' },
+          { type: 'レンタカー', name: 'トヨタレンタカー ○○駅前店（C1クラス）', cond: 'コンパクト・補償込み（サンプル）', price: '¥23,430', dist: '到着駅すぐ。受け取り・返却の負担が最小（サンプル）', stock: '在庫あり（サンプル表示）', best: true,
+            url: 'https://rent.toyota.co.jp/' }
+        ];
+
+        function showTestRows() {
+          var body = document.getElementById('candidateBody');
+          body.innerHTML = '';
+          TEST_ROWS.forEach(function (r) {
+            var tr = document.createElement('tr');
+            if (r.best) tr.className = 'best';
+            var nameHtml = r.name + (r.best ? '<span class="badge-best">おすすめ</span>' : '') +
+              '<br><a href="' + r.url + '" target="_blank" rel="noopener" style="font-size:12.5px;">予約ページを開く ↗</a>';
+            var labels = ['種別', '候補', '条件', '税込総額', '距離・負担', '空室／在庫・備考'];
+            [r.type, nameHtml, r.cond, r.price, r.dist, r.stock].forEach(function (cell, i) {
+              var td = document.createElement('td');
+              td.setAttribute('data-label', labels[i]);
+              if (i === 1) { td.innerHTML = cell; } else { td.textContent = cell; }
+              if (i === 3) td.className = 'price';
+              tr.appendChild(td);
+            });
+            body.appendChild(tr);
+          });
+          document.getElementById('tableEmpty').classList.add('hidden');
+          document.getElementById('tableWrap').classList.remove('hidden');
+        }
+
+        document.getElementById('testBtn').addEventListener('click', function () {
+          var _d = new Date(); _d.setDate(_d.getDate() + 7); workDateEl.value = _d.getFullYear() + '-' + String(_d.getMonth()+1).padStart(2,'0') + '-' + String(_d.getDate()).padStart(2,'0');
+          addrEl.value = '○○県○○市○○町1-2-3';
+          function setVal(id, val) { document.getElementById(id).value = val; }
+          setVal('out1From', '出発駅'); setVal('out1Dep', '09:34'); setVal('out1Platform', '2番線'); setVal('out1Train', '');
+          setVal('out1To', '乗換駅'); setVal('out1Arr', ''); setVal('out1Car', ''); setVal('out1Seat', '');
+          setVal('out2From', '乗換駅'); setVal('out2Dep', '10:30'); setVal('out2Platform', '18番線'); setVal('out2Train', 'のぞみ25号');
+          setVal('out2To', '到着駅'); setVal('out2Arr', '14:15'); setVal('out2Car', '4号車'); setVal('out2Seat', '11A');
+          setVal('hotelName', '○○ホテル');
+          setVal('carShop', 'トヨタレンタカー ○○駅前店');
+          testMode = true;
+          render();
+          showTestRows();
+          document.getElementById('boardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        document.getElementById('searchBtn').addEventListener('click', function () {
+          testMode = false;
+          render();
+          if (parseDate(workDateEl.value)) {
+            document.getElementById('scheduleCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            workDateEl.focus();
+          }
+        });
+
+        [workDateEl, addrEl].forEach(function (el) {
+          el.addEventListener('input', function () { testMode = false; render(); });
+          el.addEventListener('change', function () { testMode = false; render(); });
+        });
+        [hotelBudgetEl, carBudgetEl, pickupTimeEl, returnTimeEl].forEach(function (el) {
+          el.addEventListener('input', render);
+          el.addEventListener('change', render);
+        });
+        Array.prototype.forEach.call(document.querySelectorAll('.train-input, #hotelName, #carShop'), function (el) {
+          el.addEventListener('input', render);
+          el.addEventListener('change', render);
+        });
+
+        document.getElementById('copyScheduleBtn').addEventListener('click', function () {
+          var status = document.getElementById('copyScheduleStatus');
+          function done() { status.textContent = 'コピーしました。'; }
+          if (!scheduleText) { status.textContent = '先に工事日を入力してください。'; return; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(scheduleText).then(done, function () { status.textContent = 'コピーに失敗しました。'; });
+          } else {
+            status.textContent = 'このブラウザではコピーに対応していません。';
+          }
+        });
+
+        document.getElementById('copyBtn').addEventListener('click', function () {
+          var ta = document.getElementById('requestText');
+          var status = document.getElementById('copyStatus');
+          function done() { status.textContent = 'コピーしました。そのままレムに送ってください。'; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(ta.value).then(done, function () {
+              ta.select(); document.execCommand('copy'); done();
+            });
+          } else {
+            ta.select(); document.execCommand('copy'); done();
+          }
+        });
+
+        document.getElementById('csvBtn').addEventListener('click', function () {
+          var work = parseDate(workDateEl.value);
+          var prev = work ? addDays(work, -1) : null, next = work ? addDays(work, 1) : null;
+          var rows = [
+            ['出張ホテル・レンタカー候補表'],
+            ['工事当日', work ? fmt(work) : ''],
+            ['前乗り（前日）', prev ? fmt(prev) : ''],
+            ['帰社（翌日）', next ? fmt(next) : ''],
+            ['現場住所', addrEl.value.trim()],
+            [],
+            ['種別', '候補', '条件', '税込総額', '距離・負担', '空室／在庫・備考']
+          ];
+          if (testMode) {
+            TEST_ROWS.forEach(function (r) { rows.push([r.type, r.name, r.cond, r.price, r.dist, r.stock]); });
+          }
+          var csv = rows.map(function (r) {
+            return r.map(function (c) { return '"' + String(c == null ? '' : c).replace(/"/g, '""') + '"'; }).join(',');
+          }).join('\r\n');
+          var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = '出張候補表.csv';
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+        });
+
+        render();
+      })();
+    </script>
+  </body>
+</html>
