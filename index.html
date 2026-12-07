@@ -65,23 +65,6 @@ a{color:inherit;text-decoration:none}
 .card-arrow{display:flex;align-items:center;padding:0 18px;font-size:20px;color:var(--line);flex-shrink:0}
 .card:hover .card-arrow{color:var(--pcb)}
 
-/* SCENE GRID */
-.scene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px}
-.scene-tile{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:14px 16px;transition:border-color .15s}
-.scene-tile:hover{border-color:var(--pcb)}
-.scene-tile .ic{font-size:26px;margin-bottom:6px;display:block}
-.scene-tile .st{font-family:var(--font-display);font-weight:700;font-size:17px;line-height:1.1;margin-bottom:3px}
-.scene-tile .ss{font-family:var(--font-mono);font-size:10px;color:var(--pcb);letter-spacing:.04em}
-
-/* QUICK REF TABLE */
-.qref{background:var(--surface);border:1px solid var(--line);border-radius:5px;overflow:hidden;margin-bottom:16px}
-.qref table{border-collapse:collapse;width:100%;font-size:13px}
-.qref th{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);padding:7px 12px;border-bottom:1px solid var(--line)}
-.qref td{padding:7px 12px;border-bottom:1px solid var(--line)}
-.qref tr:last-child td{border-bottom:0}
-.qref td.k{font-family:var(--font-mono);font-weight:600;white-space:nowrap;color:var(--pcb)}
-.qref tr.hit td{background:var(--pcb-soft)}
-
 /* FOOTER */
 footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12px;font-family:var(--font-mono)}
 </style>
@@ -183,7 +166,7 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);color:v
     <div class="card-body">
       <div class="card-tag">Complete Guide</div>
       <div class="card-title">Osmo Pocket 3 完全ガイド</div>
-      <div class="card-desc">撮影設定ガイド・シーン別超詳細設定集・完全マニュアルを一つに統合した記事。設定の早見から8シーンの詳細解説、操作・仕様・保守まで全27セクション。</div>
+      <div class="card-desc">撮影設定ガイド・シーン別超詳細設定集・完全マニュアルを一つに統合した記事。設定の早見から8シーンの詳細解説、操作・仕様・保守まで全28セクション。</div>
       <div class="card-chips">
         <span class="chip">設定ガイド</span>
         <span class="chip">8シーン詳細</span>
@@ -250,72 +233,6 @@ footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--line);color:v
     <div class="card-arrow">→</div>
   </a>
 
-</div>
-
-<!-- SCENE QUICK NAV -->
-<div class="sec-head">
-  <h2>Osmo Pocket 3 シーン早見き</h2>
-  <span class="count">8 SCENES</span>
-</div>
-<div class="scene-grid">
-  <a class="scene-tile" href="pocket3.html#scene-s1">
-    <span class="ic">🚶</span>
-    <div class="st">Vlog・街歩き</div>
-    <div class="ss">4K 30fps · Normal · ND8</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s2">
-    <span class="ic">🏔</span>
-    <div class="st">旅行・風景</div>
-    <div class="ss">4K 30fps · D-Log M · ND16</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s3">
-    <span class="ic">🏄</span>
-    <div class="st">スポーツ</div>
-    <div class="ss">4K 60fps · SS 1/500</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s4">
-    <span class="ic">🌃</span>
-    <div class="st">夜景・暗所</div>
-    <div class="ss">4K 24fps · ISO 手動</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s5">
-    <span class="ic">🎙</span>
-    <div class="st">インタビュー</div>
-    <div class="ss">4K 24fps · DJI Mic 2</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s6">
-    <span class="ic">⏱</span>
-    <div class="st">タイムラプス</div>
-    <div class="ss">露出・WB 手動固定</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s7">
-    <span class="ic">⏩</span>
-    <div class="st">スローモーション</div>
-    <div class="ss">1080p 240fps · 8×</div>
-  </a>
-  <a class="scene-tile" href="pocket3.html#scene-s8">
-    <span class="ic">🌧</span>
-    <div class="st">雨天・悪条件</div>
-    <div class="ss">防水ケース必須</div>
-  </a>
-</div>
-
-<!-- QUICK REF -->
-<div class="sec-head">
-  <h2>Osmo Pocket 3 180° シャッター則</h2>
-  <span class="count">QUICK REF</span>
-</div>
-<div class="qref">
-  <table>
-    <thead><tr><th>fps</th><th>推奨 SS</th><th>用途</th></tr></thead>
-    <tbody>
-      <tr><td class="k">24 fps</td><td>1/50 s</td><td>映画的ルック・夜景・インタビュー</td></tr>
-      <tr class="hit"><td class="k">30 fps</td><td>1/60 s</td><td>日常 Vlog・旅行・標準</td></tr>
-      <tr><td class="k">60 fps</td><td>1/120 s</td><td>スポーツ・スムーズ映像</td></tr>
-      <tr><td class="k">120 fps</td><td>1/240 s</td><td>スロー 4×</td></tr>
-      <tr><td class="k">240 fps</td><td>1/480 s</td><td>スロー 8×（最大）</td></tr>
-    </tbody>
-  </table>
 </div>
 
 </div><!-- /wrap -->
