@@ -260,6 +260,7 @@
       <div id="scheduleOnlyBar">
         <div class="schedule-only-title">出張タイムスケジュール</div>
         <p class="schedule-only-sub">確定した予定の確認用画面です。入力内容はこの端末のブラウザに保存されています。</p>
+        <div class="test-banner" id="testNotice"><b>テスト表示中：</b>全項目を入力済みにしたサンプルです。実際の予定は保存されていません（上書きもされません）。</div>
         <div class="empty-note hidden" id="scheduleEmpty">まだ保存された予定がありません。編集画面で工事日・住所・列車・ホテル・レンタカー店舗を入力してください。</div>
         <p><a href="business-trip-search.html">← 編集画面に戻る</a></p>
       </div>
@@ -916,19 +917,37 @@
           document.getElementById('tableWrap').classList.remove('hidden');
         }
 
-        document.getElementById('testBtn').addEventListener('click', function () {
-          var _d = new Date(); _d.setDate(_d.getDate() + 7); workDateEl.value = _d.getFullYear() + '-' + String(_d.getMonth()+1).padStart(2,'0') + '-' + String(_d.getDate()).padStart(2,'0');
-          addrEl.value = '○○県○○市○○町1-2-3';
+        function fillTest() {
+          var _d = new Date(); _d.setDate(_d.getDate() + 7);
+          workDateEl.value = _d.getFullYear() + '-' + String(_d.getMonth()+1).padStart(2,'0') + '-' + String(_d.getDate()).padStart(2,'0');
+          addrEl.value = '大阪府大阪市北区梅田3-1-1（テスト現場）';
           function setVal(id, val) { document.getElementById(id).value = val; }
-          setVal('out1From', '出発駅'); setVal('out1Dep', '09:34'); setVal('out1Platform', '2番線'); setVal('out1Train', '');
-          setVal('out1To', '乗換駅'); setVal('out1Arr', ''); setVal('out1Car', ''); setVal('out1Seat', '');
-          setVal('out2From', '乗換駅'); setVal('out2Dep', '10:30'); setVal('out2Platform', '18番線'); setVal('out2Train', 'のぞみ25号');
-          setVal('out2To', '到着駅'); setVal('out2Arr', '14:15'); setVal('out2Car', '4号車'); setVal('out2Seat', '11A');
-          setVal('hotelName', '○○ホテル');
-          setVal('carShop', 'トヨタレンタカー ○○駅前店');
+          setVal('out1From', '大宮'); setVal('out1Dep', '09:00'); setVal('out1Platform', '13番線'); setVal('out1Train', '上野東京ライン');
+          setVal('out1To', '東京'); setVal('out1Arr', '09:25'); setVal('out1Car', '4号車'); setVal('out1Seat', '11A');
+          setVal('out2From', '東京'); setVal('out2Dep', '09:40'); setVal('out2Platform', '18番線'); setVal('out2Train', 'のぞみ25号');
+          setVal('out2To', '新大阪'); setVal('out2Arr', '12:10'); setVal('out2Car', '4号車'); setVal('out2Seat', '11A');
+          setVal('ret1From', '新大阪'); setVal('ret1Dep', '18:00'); setVal('ret1Platform', '24番線'); setVal('ret1Train', 'のぞみ64号');
+          setVal('ret1To', '東京'); setVal('ret1Arr', '20:30'); setVal('ret1Car', '4号車'); setVal('ret1Seat', '11A');
+          setVal('ret2From', '東京'); setVal('ret2Dep', '20:45'); setVal('ret2Platform', '3番線'); setVal('ret2Train', '上野東京ライン');
+          setVal('ret2To', '大宮'); setVal('ret2Arr', '21:10'); setVal('ret2Car', '4号車'); setVal('ret2Seat', '11A');
+          setVal('hotelName', 'アパホテル 新大阪（テスト）');
+          setVal('hotelAddress', '大阪府大阪市淀川区西中島');
+          setVal('hotelPhone', '06-0000-0000');
+          setVal('hotelReservation', 'TEST-HOTEL-001');
+          setVal('carShop', 'トヨタレンタカー 新大阪駅前店（テスト）');
+          setVal('carAddress', '大阪府大阪市淀川区西中島');
+          setVal('carPhone', '06-1111-1111');
+          setVal('carReservation', 'TEST-CAR-001');
+          setVal('hotelBudget', '20000'); setVal('carBudget', '25000');
+          setVal('pickupTime', '16:00'); setVal('returnTime', '18:00');
           testMode = true;
+          document.getElementById('testNotice').classList.add('show');
           render();
           showTestRows();
+        }
+
+        document.getElementById('testBtn').addEventListener('click', function () {
+          fillTest();
           document.getElementById('boardCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
 
@@ -1030,7 +1049,11 @@
         });
 
         loadState();
-        render();
+        if (/[?&]test=1(&|$)/.test(location.search)) {
+          fillTest();
+        } else {
+          render();
+        }
       })();
     </script>
   </body>
