@@ -744,7 +744,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0427';
+        var PAGE_VERSION = '20261208-0506';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1000,6 +1000,7 @@
             (carQ && hotelQ ? mapBtn('店舗→ホテル', mapDir(carQ, hotelQ)) : '') +
             (hotelQ && carQ ? mapBtn('ホテル→返却店舗', mapDir(hotelQ, carQ)) : '') +
             (carPhone ? '<a class="map-btn" href="tel:' + esc(carPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
+            '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">ホテル' + bookedBadge(v('bookedHotel')) + '</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
             '<div class="ov-when">チェックイン ' + fmtShort(prev) + ' ' + esc(v('hotelCheckin') || '15:00') + '〜</div>' +
