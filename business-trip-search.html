@@ -221,7 +221,7 @@
       .tr-head { font-size: 13px; font-weight: 900; color: var(--petrol); margin: 10px 0 4px; }
       .tr-leg { display: flex; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); }
       .tr-leg:first-of-type { border-top: none; }
-      .tr-times { flex: 0 0 62px; text-align: right; font-variant-numeric: tabular-nums; }
+      .tr-times { flex: 0 0 82px; text-align: right; font-variant-numeric: tabular-nums; }
       .tr-times .dep { font-size: 19px; font-weight: 900; line-height: 1.2; }
       .tr-times .arr { font-size: 14px; font-weight: 700; color: var(--ink2); margin-top: 14px; }
       .tr-main { flex: 1; min-width: 0; }
@@ -278,7 +278,7 @@
       .overview-grid .ov-card:nth-child(3) { border-left-color: #34d399; }
       .overview-grid .ov-card:nth-child(4) { border-left-color: #f472b6; }
       .ov-label { font-size: 14px; }
-      .tr-times .dep { color: #fbbf24; font-size: 22px; }
+      .tr-times .dep { color: #fbbf24; font-size: 22px; white-space: nowrap; }
       .tr-times .dep small { color: #f59e0b; font-size: 13px; margin-left: 1px; }
       .tr-times .arr { color: #34d399; font-size: 16px; font-weight: 900; }
       .tr-station { font-size: 20px; }
@@ -725,7 +725,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0352';
+        var PAGE_VERSION = '20261208-0355';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
