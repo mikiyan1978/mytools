@@ -27,7 +27,7 @@ button{width:100%;padding:14px;border:0;border-radius:12px;background:#ffd166;co
 <div class="dates" id="dates">工事当日を入れてください</div>
 </div>
 <div class="card"><a class="btn" id="linkMap" target="_blank" rel="noopener">Googleマップで現場近くのホテルを見る</a>
-<a class="btn sub" href="https://www.jalan.net/" target="_blank" rel="noopener">じゃらんで検索</a>
+<a class="btn sub" id="linkJalan" href="https://www.jalan.net/" target="_blank" rel="noopener">じゃらんで住所・日付入り検索</a>
 <a class="btn sub" href="https://travel.rakuten.co.jp/" target="_blank" rel="noopener">楽天トラベルで検索</a>
 <a class="btn sub" id="linkGoogle" target="_blank" rel="noopener">Googleで条件検索</a>
 <p class="note">空室・在庫と料金はリンク先で確認してください。実検索と比較は下の依頼文をレムへ送れば進めます。予約は旦那様が選ぶまでしません。</p></div>
@@ -68,6 +68,10 @@ function update(){
  $('dates').innerHTML='宿泊：<b>'+fmt(prev)+' 〜 '+fmt(next)+'</b>（2泊）<br>工事当日：'+fmt(d);
  $('linkMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('ビジネスホテル '+(addr||''));
  $('linkGoogle').href='https://www.google.com/search?q='+encodeURIComponent((addr||'')+' ホテル 喫煙 朝食 駐車場');
+ var kw=(addr.match(/^.*?[市区町村]/)||[addr])[0];
+ $('linkJalan').href='https://www.jalan.net/uw/uwp2011/uww2011init.do?actionId=G&activeSort=1&adultNum=1&keyword='+
+  encodeURIComponent(kw)+'&maxPrice=10000&minPrice=0&roomCount=1&rootCd=7701&screenId=UWW2011&stayCount=2&stayDay='+
+  prev.getDate()+'&stayMonth='+(prev.getMonth()+1)+'&stayYear='+prev.getFullYear();
  $('req').value='出張のホテルを実検索して、候補を候補表形式で比べてください。\n現場住所：'+(addr||'（未入力）')+
   '\n工事当日：'+fmt(d)+'\n宿泊：'+fmt(prev)+'〜'+fmt(next)+'（2泊）、1名1部屋\n条件：喫煙、朝食必要、駐車場必要、予算総額¥20,000\n到着駅・ホテル・現場・レンタカー返却まで含めて負担が一番少ない組み合わせを優先してください。予約はまだしないでください。';
 }
