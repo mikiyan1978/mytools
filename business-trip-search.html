@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1019';
+        var PAGE_VERSION = '20261207-1021';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -754,7 +754,8 @@
         function yahooTransitUrl(from, to, date, time) {
           var t = /^([0-9]{1,2}):([0-9]{2})$/.test(time || '') ? time.split(':') : ['9', '00'];
           var hh = ('0' + t[0]).slice(-2), mm = ('0' + t[1]).slice(-2);
-          return 'https://transit.yahoo.co.jp/search/result?from=' + encodeURIComponent(from) +
+          return 'https://transit.yahoo.co.jp/search/result/' + encodeURIComponent(from) + '-' + encodeURIComponent(to) +
+            '?from=' + encodeURIComponent(from) +
             '&to=' + encodeURIComponent(to) +
             '&y=' + date.getFullYear() + '&m=' + (date.getMonth() + 1) + '&d=' + date.getDate() +
             '&hh=' + hh + '&m1=' + mm.charAt(0) + '&m2=' + mm.charAt(1) +
