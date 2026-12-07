@@ -699,7 +699,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0344';
+        var PAGE_VERSION = '20261208-0347';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -890,10 +890,10 @@
             return '<div class="tr-head">' + label + '</div>' + legs.map(function (l) {
               var chips = '';
               if (l.platform) chips += '<span class="tr-chip">' + esc(l.platform) + '発</span>';
-              if (legSeat(l)) chips += '<span class="tr-chip seat">' + esc(legSeat(l)) + '</span>';
+              if (legSeat(l)) chips += '<span class="tr-chip seat">' + esc(legSeat(l)) + '（指定席）</span>';
               return '<div class="tr-leg">' +
-                '<div class="tr-times"><div class="dep">' + esc(l.dep || '--:--') + '</div>' +
-                '<div class="arr">' + esc(l.arr || '--:--') + '</div></div>' +
+                '<div class="tr-times"><div class="dep">' + esc(l.dep || '--:--') + '<small>発</small></div>' +
+                '<div class="arr">' + esc(l.arr || '--:--') + '着</div></div>' +
                 '<div class="tr-main">' +
                 '<div class="tr-station">' + esc(l.from || '出発駅') + '</div>' +
                 (l.train ? '<div class="tr-train">' + esc(l.train) + '</div>' : '') +
