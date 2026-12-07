@@ -307,7 +307,10 @@
         {id:"in", name:"インチ (in)", factor:0.0254},
         {id:"ft", name:"フィート (ft)", factor:0.3048},
         {id:"yd", name:"ヤード (yd)", factor:0.9144},
-        {id:"mile", name:"マイル (mile)", factor:1609.344}
+        {id:"mile", name:"マイル (mile)", factor:1609.344},
+        {id:"au", name:"天文単位 (AU)", factor:149597870700},
+        {id:"ly", name:"光年 (ly)", factor:9460730472580800},
+        {id:"pc", name:"パーセク (pc)", factor:3.0856775814913673e16}
       ]
     },
     {
@@ -318,7 +321,9 @@
         {id:"kg", name:"キログラム (kg)", factor:1},
         {id:"t", name:"トン (t)", factor:1000},
         {id:"oz", name:"オンス (oz)", factor:0.0283495},
-        {id:"lb", name:"ポンド (lb)", factor:0.45359237}
+        {id:"lb", name:"ポンド (lb)", factor:0.45359237},
+        {id:"mearth", name:"地球質量 (M⊕)", factor:5.9722e24},
+        {id:"msun", name:"太陽質量 (M☉)", factor:1.98847e30}
       ]
     },
     {
@@ -553,6 +558,12 @@
     if(!isFinite(n)) return "—";
     if(n===0) return "0";
     const abs = Math.abs(n);
+    if(abs >= 1e12 || abs < 1e-6){
+      // 天文単位など桁が極端な値は指数表記で読みやすく
+      let e = n.toExponential(6);
+      e = e.replace(/(\.\d*?)0+e/,"$1e").replace(/\.e/,"e");
+      return e;
+    }
     let decimals;
     if(abs >= 1000) decimals = 2;
     else if(abs >= 1) decimals = 4;
