@@ -304,12 +304,8 @@
         <div class="train-form">
           <h3>列車（決まったものを入力）</h3>
           <div class="ocr-box" style="margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:10px;">
-            <div style="font-weight:900;">Y!乗換案内のスクショから読み込む</div>
-            <p class="note" style="margin:6px 0;">スクリーンショットを選ぶと、発着時刻・駅名・番線・列車名を読み取って下の欄へ入れます。読み取り後に内容を確認・修正してください。</p>
-            <label>入れる先 <select id="ocrTarget"><option value="out">往路</option><option value="ret">復路</option></select></label>
-            <input type="file" id="ocrFile" accept="image/*" />
-            <div id="ocrStatus" class="note" style="margin-top:6px;"></div>
-            <textarea id="ocrText" rows="4" style="width:100%;margin-top:6px;display:none;" readonly></textarea>
+            <div style="font-weight:900;">Y!乗換案内のスクショはレムへ</div>
+            <p class="note" style="margin:6px 0;">スクリーンショットを出張セッションでレムに送ってください。発着時刻・駅名・番線・列車名を読み取って、確定版タイムスケジュールへ反映します。</p>
           </div>
           <p class="note" style="margin:0;">こちらで決めた列車をそのまま入れます。入れた内容は下の「前乗り当日ボード」に大きく掲示され、タイムスケジュールにも組み込まれます。乗り換えがある場合は第2区間を使ってください。</p>
 
@@ -673,7 +669,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0320';
+        var PAGE_VERSION = '20261208-0324';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
