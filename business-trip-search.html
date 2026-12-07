@@ -260,10 +260,10 @@
 
       <div id="scheduleOnlyBar">
         <div class="schedule-only-title">出張タイムスケジュール</div>
-        <p class="schedule-only-sub">確定した予定の確認用画面です。入力内容はこの端末のブラウザに保存されています。</p>
+        <p class="schedule-only-sub">確定した予定の確認用画面です。入力内容はこの端末のブラウザに保存されています。<br><span id="pageVersion"></span></p>
         <div class="test-banner" id="testNotice"><b>テスト表示中：</b>全項目を入力済みにしたサンプルです。実際の予定は保存されていません（上書きもされません）。</div>
         <div class="empty-note hidden" id="scheduleEmpty">まだ保存された予定がありません。編集画面で工事日・住所・列車・ホテル・レンタカー店舗を入力してください。</div>
-        <p><a href="business-trip-search.html">← 編集画面に戻る</a></p>
+        <p><a id="editBackLink" href="business-trip-search.html">← 編集画面に戻る</a></p>
       </div>
 
       <!-- 1. 入力 -->
@@ -643,6 +643,36 @@
 
     <script>
       (function () {
+        var PAGE_VERSION = '20261207-0941';
+        function setVersionStatus(msg) {
+          var e = document.getElementById('pageVersion');
+          if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
+        }
+        function checkForUpdate() {
+          if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return;
+          fetch(location.pathname + '?_vcheck=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : ''; })
+            .then(function (text) {
+              var m = text.match(/var PAGE_VERSION = '([^']+)'/);
+              if (!m || !m[1]) return;
+              if (m[1] === PAGE_VERSION) { setVersionStatus('最新です'); return; }
+              try {
+                if (sessionStorage.getItem('btUpdateReloaded') === m[1]) { setVersionStatus('最新確認済み'); return; }
+                sessionStorage.setItem('btUpdateReloaded', m[1]);
+              } catch (e) {}
+              setVersionStatus('新しい版を読み込みます…');
+              var url = new URL(location.href);
+              url.searchParams.set('v', m[1]);
+              url.searchParams.delete('_vcheck');
+              location.replace(url.toString());
+            })
+            .catch(function () {});
+        }
+        setVersionStatus('最新か確認中…');
+        checkForUpdate();
+        var backLink = document.getElementById('editBackLink');
+        if (backLink) backLink.href = 'business-trip-search.html?v=' + PAGE_VERSION;
+
         var workDateEl = document.getElementById('workDate');
         var addrEl = document.getElementById('siteAddress');
         var hotelBudgetEl = document.getElementById('hotelBudget');
@@ -1098,7 +1128,7 @@
         document.getElementById('scheduleViewBtn').addEventListener('click', function () {
           if (testMode) { alert('テスト例は保存されません。実際の予定を入力してください。'); return; }
           saveState();
-          location.href = location.pathname + '?view=schedule';
+          location.href = location.pathname + '?view=schedule&v=' + PAGE_VERSION;
         });
 
         document.getElementById('clearBtn').addEventListener('click', function () {
@@ -1146,6 +1176,12 @@
             return true;
           } catch (e) { return false; }
         }
+
+        window.addEventListener('pageshow', function (e) {
+          if (!e.persisted) return;
+          checkForUpdate();
+          if (!testMode) { loadState(); render(); }
+        });
 
         loadState();
         if (importFromHash()) {
