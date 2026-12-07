@@ -487,6 +487,14 @@
               <input type="text" class="decided-input" id="hotelReservation" placeholder="予約番号" autocomplete="off" />
             </div>
             <div>
+              <label for="hotelCheckin">チェックイン時刻</label>
+              <input type="time" class="decided-input" id="hotelCheckin" value="15:00" />
+            </div>
+            <div>
+              <label for="hotelCheckout">チェックアウト時刻</label>
+              <input type="time" class="decided-input" id="hotelCheckout" value="10:00" />
+            </div>
+            <div>
               <label for="carReservation">レンタカー予約番号（任意）</label>
               <input type="text" class="decided-input" id="carReservation" placeholder="予約番号" autocomplete="off" />
             </div>
@@ -699,7 +707,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0347';
+        var PAGE_VERSION = '20261208-0349';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -818,7 +826,7 @@
           'ret2From','ret2Dep','ret2Platform','ret2Train','ret2To','ret2Arr','ret2Car','ret2Seat',
           'ret3From','ret3Dep','ret3Platform','ret3Train','ret3To','ret3Arr','ret3Car','ret3Seat',
           'ret4From','ret4Dep','ret4Platform','ret4Train','ret4To','ret4Arr','ret4Car','ret4Seat',
-          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','bookedTrain','bookedHotel','bookedCar','hotelBudget','carBudget','pickupTime','returnTime'];
+          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','bookedTrain','bookedHotel','bookedCar','hotelCheckin','hotelCheckout','hotelBudget','carBudget','pickupTime','returnTime'];
         function saveState() {
           try {
             var data = {};
@@ -928,7 +936,8 @@
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">ホテル' + bookedBadge(v('bookedHotel')) + '</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
-            '<div class="ov-when">' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '（2泊）</div>' +
+            '<div class="ov-when">チェックイン ' + fmtShort(prev) + ' ' + esc(v('hotelCheckin') || '15:00') + '〜</div>' +
+            '<div class="ov-when">チェックアウト ' + fmtShort(next) + ' 〜' + esc(v('hotelCheckout') || '10:00') + '（2泊）</div>' +
             '<div class="tr-chips"><span class="tr-chip">喫煙</span><span class="tr-chip">朝食</span><span class="tr-chip">駐車場</span></div>' +
             (hotelAddress ? '<div class="ov-detail">住所：' + esc(hotelAddress) + '</div>' : '') +
             (hotelReservation ? '<div class="ov-detail">予約番号：' + esc(hotelReservation) + '</div>' : '') +
