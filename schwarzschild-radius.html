@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>シュワルツシルト半径 計算 — My Tools</title>
+<meta name="description" content="質量からシュワルツシルト半径を、半径から質量を計算するツール。地球・太陽・いて座A*・M87*の比較付き。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+:root{
+  --bg:#edf1ef;--surface:#f8faf9;--surface2:#eef3f1;
+  --fg:#13201b;--muted:#4c5d55;--faint:#7d9187;
+  --line:#c4d0ca;--line2:#dde5e1;
+  --accent:#0d6b4d;--accent-soft:#dff0e8;--accent-fg:#ffffff;
+  --gold:#8a6408;--gold-soft:#f4e7bd;
+  --input-bg:#fffdf2;--input-line:#c9a93c;
+  --danger:#b3261e;
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d1411;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e6efe9;--muted:#a7bab0;--faint:#6d8478;
+  --line:#2e4036;--line2:#223029;
+  --accent:#4fc79a;--accent-soft:#173629;--accent-fg:#08130e;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  --input-bg:#241f0e;--input-line:#8a7326;
+  --danger:#ff8a80;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.75;margin:0;padding:0 16px 72px}
+.wrap{max-width:860px;margin-inline:auto}
+a{color:var(--accent)}
+.back{display:inline-block;margin-top:20px;font-family:var(--font-mono);font-size:13px;text-decoration:none}
+.back:hover{text-decoration:underline}
+
+/* HERO */
+.hero{padding:28px 0 26px;border-bottom:3px solid var(--fg)}
+.eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.2em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:clamp(30px,7.5vw,52px);font-weight:900;line-height:1.18;margin:0 0 12px;letter-spacing:.01em}
+.lead{color:var(--muted);margin:0;max-width:62ch}
+.formula{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:8px;padding:16px 20px}
+.formula-main{font-family:var(--font-mono);font-size:clamp(26px,6vw,38px);font-weight:600;line-height:1.3}
+.formula-main sub{font-size:.55em}
+.formula-note{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* SECTIONS */
+section{margin-top:36px}
+.sec-head{display:flex;align-items:baseline;gap:12px;padding-bottom:6px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.sec-head h2{font-size:22px;font-weight:900;margin:0}
+.sec-head .en{font-family:var(--font-mono);font-size:11px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+
+/* MODE TABS */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.tab{appearance:none;border:2px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:8px;padding:12px 8px;font-family:var(--font-body);font-size:16px;font-weight:700;cursor:pointer;min-height:52px}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* INPUT */
+label.field-label{display:block;font-weight:700;margin-bottom:8px}
+.input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+input[type="text"]{width:100%;min-height:60px;padding:10px 16px;font-family:var(--font-mono);font-size:24px;font-weight:600;color:var(--fg);background:var(--input-bg);border:2px solid var(--input-line);border-radius:8px}
+select{min-height:60px;padding:10px 12px;font-family:var(--font-body);font-size:16px;font-weight:700;color:var(--fg);background:var(--surface2);border:2px solid var(--line);border-radius:8px;max-width:44vw}
+.hint{color:var(--muted);font-size:13.5px;margin:8px 0 0}
+.error{color:var(--danger);font-weight:700;font-size:14.5px;margin:10px 0 0;display:none}
+.error.show{display:block}
+
+/* PRESETS */
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.preset{appearance:none;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--fg);border-radius:999px;padding:9px 16px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;min-height:44px}
+.preset:hover{border-color:var(--gold)}
+.preset .sub{font-family:var(--font-mono);font-size:12px;color:var(--muted);font-weight:400;margin-left:6px}
+
+/* RESULT */
+.result{margin-top:22px;background:var(--accent-soft);border:2px solid var(--accent);border-radius:10px;padding:20px;text-align:center}
+.result-label{font-family:var(--font-mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.result-main{font-size:clamp(34px,9vw,58px);font-weight:900;line-height:1.25;margin:4px 0 2px;overflow-wrap:anywhere}
+.result-main .unit{font-size:.5em;font-weight:700;color:var(--muted);margin-left:6px}
+.result-sub{color:var(--muted);font-size:15px}
+.result-sub strong{color:var(--fg)}
+
+/* TABLE */
+table{border-collapse:collapse;width:100%;font-size:16px}
+caption{text-align:left;font-weight:700;padding:0 0 10px}
+th,td{padding:11px 14px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:baseline}
+thead th{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:var(--surface2);border-bottom:1px solid var(--line)}
+tbody tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-family:var(--font-mono);font-weight:600;white-space:nowrap}
+td.unit-cell{color:var(--muted);white-space:nowrap;width:1%}
+tr.hl td{background:var(--gold-soft)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.table-wrap table{min-width:340px}
+
+/* SCALE BARS */
+.scale-row{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line2)}
+.scale-row:last-child{border-bottom:0}
+.scale-name{font-weight:700;font-size:14.5px;line-height:1.4}
+.scale-name .sub{display:block;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);font-weight:400}
+.scale-track{height:22px;background:var(--surface2);border:1px solid var(--line2);border-radius:4px;position:relative}
+.scale-bar{height:100%;background:var(--accent);border-radius:3px;min-width:3px;transition:width .35s ease}
+.scale-row.you .scale-bar{background:var(--gold)}
+.scale-row.you .scale-name{color:var(--gold)}
+.scale-note{color:var(--muted);font-size:13.5px;margin:12px 0 0}
+
+/* NOTES */
+.notes{color:var(--muted);font-size:14.5px}
+.notes li{margin-bottom:6px}
+.notes code{font-family:var(--font-mono);font-size:13.5px;background:var(--surface2);padding:1px 6px;border-radius:4px;color:var(--fg)}
+footer{margin-top:48px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12.5px;font-family:var(--font-mono)}
+@media(max-width:560px){
+  .card{padding:16px}
+  .scale-row{grid-template-columns:96px minmax(0,1fr)}
+  input[type="text"]{font-size:21px}
+  th,td{padding:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="back" href="index.html">← My Tools トップへ</a>
+
+<header class="hero">
+  <div class="eyebrow">Black Hole Calculator</div>
+  <h1>シュワルツシルト半径 計算</h1>
+  <p class="lead">質量をその半径以内に圧縮すると、光すら脱出できないブラックホールになります。その境界（事象の地平線）の半径を計算します。</p>
+  <div class="formula">
+    <div class="formula-main">r<sub>s</sub> = 2GM / c²</div>
+    <div class="formula-note">r<sub>s</sub>：シュワルツシルト半径　M：質量　G：万有引力定数　c：光速</div>
+  </div>
+</header>
+
+<section aria-labelledby="calc-h">
+  <div class="sec-head"><h2 id="calc-h">計算する</h2><span class="en">Calculator</span></div>
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="計算の向き">
+      <button class="tab" id="tab-mass" role="tab" aria-selected="true" type="button">質量 → 半径</button>
+      <button class="tab" id="tab-radius" role="tab" aria-selected="false" type="button">半径 → 質量</button>
+    </div>
+
+    <label class="field-label" id="input-label" for="value">質量を入力</label>
+    <div class="input-row">
+      <input type="text" id="value" inputmode="decimal" autocomplete="off" value="1" aria-describedby="hint error">
+      <select id="unit" aria-label="単位"></select>
+    </div>
+    <p class="hint" id="hint">指数表記も使えます（例：5.972e24）。黄色い欄に入力すると、結果は自動で変わります。</p>
+    <p class="error" id="error" role="alert"></p>
+
+    <div class="presets" id="presets" aria-label="天体のプリセット"></div>
+
+    <div class="result" aria-live="polite">
+      <div class="result-label" id="result-label">シュワルツシルト半径</div>
+      <div class="result-main" id="result-main">—</div>
+      <div class="result-sub" id="result-sub"></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="conv-h">
+  <div class="sec-head"><h2 id="conv-h">単位換算</h2><span class="en">Conversions</span></div>
+  <div class="table-wrap">
+    <table>
+      <caption id="conv-caption" style="padding:14px 14px 0">半径をいろいろな単位で</caption>
+      <thead><tr><th scope="col">単位</th><th scope="col" class="num">値</th></tr></thead>
+      <tbody id="conv-body"></tbody>
+    </table>
+  </div>
+  <p class="hint" style="margin-top:12px">ほかの単位も変換したいときは <a href="unit_converter.html">単位変換ツール</a> へ（天文単位・光年・太陽質量にも対応）。</p>
+</section>
+
+<section aria-labelledby="scale-h">
+  <div class="sec-head"><h2 id="scale-h">大きさ比べ</h2><span class="en">Log Scale</span></div>
+  <div class="card">
+    <div id="scale"></div>
+    <p class="scale-note">バーは対数スケールです。地球の約9mmからM87*の約128天文単位まで、桁違いの大きさを一画面で比べられます。金色が今の計算結果です。</p>
+  </div>
+</section>
+
+<section aria-labelledby="note-h">
+  <div class="sec-head"><h2 id="note-h">定数と前提</h2><span class="en">Constants</span></div>
+  <div class="card">
+    <ul class="notes" style="margin:0;padding-left:1.3em">
+      <li>万有引力定数 <code>G = 6.67430 × 10⁻¹¹ m³ kg⁻¹ s⁻²</code></li>
+      <li>光速 <code>c = 299,792,458 m/s</code>（定義値）</li>
+      <li>太陽質量 <code>1 M☉ = 1.98847 × 10³⁰ kg</code>、地球質量 <code>1 M⊕ = 5.9722 × 10²⁴ kg</code></li>
+      <li>1天文単位（AU）= <code>149,597,870.7 km</code>、1光年 ≈ <code>9.4607 × 10¹² km</code></li>
+      <li>回転も電荷もないブラックホール（シュワルツシルト解）の値です。実際に回転するブラックホールでは地平線の形と大きさが少し変わります。</li>
+    </ul>
+  </div>
+</section>
+
+<footer>My Tools · シュワルツシルト半径 計算 · r<sub>s</sub> = 2GM/c²</footer>
+</div>
+
+<script>
+"use strict";
+const G = 6.67430e-11;          // m^3 kg^-1 s^-2
+const C = 299792458;            // m/s
+const M_SUN = 1.98847e30;       // kg
+const M_EARTH = 5.9722e24;      // kg
+const AU_M = 149597870700;      // m
+const LY_M = 9.4607304725808e15; // m
+
+const MASS_UNITS = [
+  { id: "sun",   label: "太陽質量 M☉", kg: M_SUN },
+  { id: "earth", label: "地球質量 M⊕", kg: M_EARTH },
+  { id: "kg",    label: "kg",          kg: 1 }
+];
+const RADIUS_UNITS = [
+  { id: "km", label: "km",       m: 1e3 },
+  { id: "m",  label: "m",        m: 1 },
+  { id: "cm", label: "cm",       m: 1e-2 },
+  { id: "mm", label: "mm",       m: 1e-3 },
+  { id: "au", label: "天文単位 AU", m: AU_M }
+];
+const PRESETS = [
+  { name: "地球",        sub: "1 M⊕",        solar: M_EARTH / M_SUN, unit: "earth", value: "1" },
+  { name: "太陽",        sub: "1 M☉",        solar: 1,                unit: "sun",   value: "1" },
+  { name: "恒星質量BH",  sub: "10 M☉",       solar: 10,               unit: "sun",   value: "10" },
+  { name: "いて座A*",    sub: "約430万 M☉",  solar: 4.297e6,          unit: "sun",   value: "4.297e6" },
+  { name: "M87*",        sub: "約65億 M☉",   solar: 6.5e9,            unit: "sun",   value: "6.5e9" }
+];
+
+let mode = "mass"; // "mass" | "radius"
+const $ = id => document.getElementById(id);
+const valueEl = $("value"), unitEl = $("unit");
+
+function radiusFromMassKg(kg) { return 2 * G * kg / (C * C); }        // m
+function massFromRadiusM(m)  { return m * C * C / (2 * G); }          // kg
+
+// 読みやすい数値表示：4桁区切り＋有効数字、極端な桁は ×10^n 表記
+function fmt(x) {
+  if (!isFinite(x)) return "—";
+  if (x === 0) return "0";
+  const ax = Math.abs(x);
+  if (ax >= 1e7 || ax < 1e-3) {
+    const exp = Math.floor(Math.log10(ax));
+    const mant = x / Math.pow(10, exp);
+    return trimNum(mant, 4) + " × 10" + sup(exp);
+  }
+  return trimNum(x, ax >= 100 ? 0 : ax >= 10 ? 2 : 3);
+}
+function trimNum(x, digits) {
+  let s = x.toLocaleString("ja-JP", { minimumFractionDigits: 0, maximumFractionDigits: digits });
+  return s;
+}
+function sup(n) {
+  const map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+  return String(n).split("").map(ch => map[ch] || ch).join("");
+}
+
+// 半径(m)に一番読みやすい単位を選ぶ
+function bestRadius(m) {
+  const table = [
+    { unit: "光年", v: m / LY_M, min: 0.01 },
+    { unit: "天文単位", v: m / AU_M, min: 0.1 },
+    { unit: "万km", v: m / 1e7, min: 1 },
+    { unit: "km", v: m / 1e3, min: 0.01 },
+    { unit: "m", v: m, min: 0.01 },
+    { unit: "cm", v: m * 100, min: 0.01 },
+    { unit: "mm", v: m * 1000, min: 0 }
+  ];
+  for (const t of table) if (t.v >= t.min) return t;
+  return table[table.length - 1];
+}
+function bestMass(kg) {
+  const sun = kg / M_SUN, earth = kg / M_EARTH;
+  if (sun >= 0.01) return { unit: "太陽質量", v: sun };
+  if (earth >= 0.01) return { unit: "地球質量", v: earth };
+  return { unit: "kg", v: kg };
+}
+
+function fillUnits() {
+  const units = mode === "mass" ? MASS_UNITS : RADIUS_UNITS;
+  unitEl.innerHTML = units.map(u => `<option value="${u.id}">${u.label}</option>`).join("");
+}
+function fillPresets() {
+  $("presets").innerHTML = PRESETS.map((p, i) =>
+    `<button class="preset" type="button" data-i="${i}">${p.name}<span class="sub">${p.sub}</span></button>`).join("");
+  $("presets").querySelectorAll(".preset").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = PRESETS[Number(btn.dataset.i)];
+      setMode("mass");
+      unitEl.value = p.unit;
+      valueEl.value = p.value;
+      update();
+    });
+  });
+}
+function setMode(next) {
+  mode = next;
+  $("tab-mass").setAttribute("aria-selected", String(mode === "mass"));
+  $("tab-radius").setAttribute("aria-selected", String(mode === "radius"));
+  $("input-label").textContent = mode === "mass" ? "質量を入力" : "半径を入力";
+  fillUnits();
+}
+
+function parseInput() {
+  const raw = valueEl.value.replace(/[,、\s]/g, "");
+  if (raw === "") return NaN;
+  return Number(raw);
+}
+
+function update() {
+  const err = $("error");
+  const v = parseInput();
+  if (!isFinite(v) || v <= 0) {
+    err.textContent = "0より大きい数値を入れてください（例：1、10、4.3e6）。";
+    err.classList.add("show");
+    $("result-main").textContent = "—";
+    $("result-sub").textContent = "";
+    $("conv-body").innerHTML = "";
+    drawScale(NaN);
+    return;
+  }
+  err.classList.remove("show");
+
+  let radiusM, massKg;
+  if (mode === "mass") {
+    const u = MASS_UNITS.find(x => x.id === unitEl.value) || MASS_UNITS[0];
+    massKg = v * u.kg;
+    radiusM = radiusFromMassKg(massKg);
+    const best = bestRadius(radiusM);
+    $("result-label").textContent = "シュワルツシルト半径";
+    $("result-main").innerHTML = `${fmt(best.v)}<span class="unit">${best.unit}</span>`;
+    $("result-sub").innerHTML =
+      `直径（地平線の幅）は <strong>${fmt(bestRadius(radiusM * 2).v)} ${bestRadius(radiusM * 2).unit}</strong>` +
+      ` ／ 質量は太陽の <strong>${fmt(massKg / M_SUN)} 倍</strong>`;
+    $("conv-caption").textContent = "半径をいろいろな単位で";
+    $("conv-body").innerHTML = [
+      ["mm", radiusM * 1000], ["cm", radiusM * 100], ["m", radiusM],
+      ["km", radiusM / 1e3], ["万km", radiusM / 1e7],
+      ["天文単位 AU", radiusM / AU_M], ["光年", radiusM / LY_M]
+    ].map(([u2, val]) => `<tr><td>${u2}</td><td class="num">${fmt(val)}</td></tr>`).join("");
+  } else {
+    const u = RADIUS_UNITS.find(x => x.id === unitEl.value) || RADIUS_UNITS[0];
+    radiusM = v * u.m;
+    massKg = massFromRadiusM(radiusM);
+    const best = bestMass(massKg);
+    $("result-label").textContent = "必要な質量";
+    $("result-main").innerHTML = `${fmt(best.v)}<span class="unit">${best.unit}</span>`;
+    $("result-sub").innerHTML =
+      `半径 <strong>${fmt(bestRadius(radiusM).v)} ${bestRadius(radiusM).unit}</strong> のブラックホールになる質量です`;
+    $("conv-caption").textContent = "質量をいろいろな単位で";
+    $("conv-body").innerHTML = [
+      ["太陽質量 M☉", massKg / M_SUN], ["地球質量 M⊕", massKg / M_EARTH], ["kg", massKg]
+    ].map(([u2, val]) => `<tr><td>${u2}</td><td class="num">${fmt(val)}</td></tr>`).join("");
+  }
+  drawScale(radiusM);
+}
+
+function drawScale(youM) {
+  const rows = PRESETS.map(p => ({
+    name: p.name, sub: p.sub, m: radiusFromMassKg(p.solar * M_SUN), you: false
+  }));
+  if (isFinite(youM) && youM > 0) rows.push({ name: "今の計算", sub: "", m: youM, you: true });
+  const logs = rows.map(r => Math.log10(r.m));
+  const min = Math.min(...logs, -2.05), max = Math.max(...logs, 13.3);
+  $("scale").innerHTML = rows.map(r => {
+    const pct = Math.max(1.5, (Math.log10(r.m) - min) / (max - min) * 100);
+    const best = bestRadius(r.m);
+    return `<div class="scale-row${r.you ? " you" : ""}">
+      <div class="scale-name">${r.name}<span class="sub">${r.sub}</span></div>
+      <div>
+        <div class="scale-track"><div class="scale-bar" style="width:${pct.toFixed(1)}%"></div></div>
+        <div style="font-family:var(--font-mono);font-size:13px;color:var(--muted);margin-top:3px">半径 ${fmt(best.v)} ${best.unit}</div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+$("tab-mass").addEventListener("click", () => { setMode("mass"); valueEl.value = "1"; update(); });
+$("tab-radius").addEventListener("click", () => { setMode("radius"); valueEl.value = "3"; unitEl.value = "km"; update(); });
+valueEl.addEventListener("input", update);
+unitEl.addEventListener("change", update);
+
+setMode("mass");
+fillPresets();
+update();
+</script>
+</body>
+</html>
