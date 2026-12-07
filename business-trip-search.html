@@ -197,6 +197,14 @@
       .note { font-size: 13px; color: var(--ink2); }
       footer { color: var(--ink2); font-size: 13px; text-align: center; margin-top: 8px; }
       .hidden { display: none !important; }
+      #scheduleOnlyBar { display: none; }
+      body.schedule-only #scheduleOnlyBar { display: block; }
+      body.schedule-only h1, body.schedule-only .lead, body.schedule-only #inputCard,
+      body.schedule-only #linksCard, body.schedule-only #tableCard, body.schedule-only #requestCard,
+      body.schedule-only #condDetails, body.schedule-only footer { display: none !important; }
+      .schedule-only-title { font-size: 26px; font-weight: 900; margin: 4px 0 2px; }
+      .schedule-only-sub { color: var(--ink2); font-size: 14px; margin: 0 0 16px; }
+      .save-note { color: var(--ink2); font-size: 13.5px; margin: 10px 0 0; }
       /* 列車入力 */
       .train-form { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
       .train-form h3 { font-size: 15.5px; margin: 0 0 2px; }
@@ -241,8 +249,15 @@
       <h1>出張ホテル・レンタカー自動検索</h1>
       <p class="lead">入力は<strong>工事当日</strong>と<strong>現場住所</strong>の2つだけ。前日を前乗り、翌日を帰社として自動計算し、ホテル（喫煙・朝食・駐車場／総額2万円以内）とトヨタレンタカー（コンパクト・補償込み総額2万5千円以内）の検索リンク・候補比較表・レムへの依頼文に加えて、<strong>3日分の出張タイムスケジュール</strong>まで自動で作ります。決まった<strong>列車（時刻・番線・号車・座席）</strong>を入れておくと、<strong>前乗り当日は専用の一画面だけ見ればいい</strong>形で大きく掲示されます。</p>
 
+      <div id="scheduleOnlyBar">
+        <div class="schedule-only-title">出張タイムスケジュール</div>
+        <p class="schedule-only-sub">確定した予定の確認用画面です。入力内容はこの端末のブラウザに保存されています。</p>
+        <div class="empty-note hidden" id="scheduleEmpty">まだ保存された予定がありません。編集画面で工事日・住所・列車・ホテル・レンタカー店舗を入力してください。</div>
+        <p><a href="business-trip-search.html">← 編集画面に戻る</a></p>
+      </div>
+
       <!-- 1. 入力 -->
-      <section class="card" aria-label="入力">
+      <section class="card" id="inputCard" aria-label="入力">
         <h2><span class="num">1</span>工事日と現場住所を入れる</h2>
         <p class="sub">入力した時点で下のスケジュールと依頼文が自動で組み上がります。</p>
         <div class="form-grid">
@@ -333,8 +348,11 @@
 
         <div class="btn-row">
           <button type="button" class="btn-primary" id="searchBtn">スケジュールと検索リンクを作る</button>
+          <button type="button" class="btn-primary" id="scheduleViewBtn">確定版タイムスケジュールを開く</button>
           <button type="button" class="btn-ghost" id="testBtn">テスト例を入れる</button>
+          <button type="button" class="btn-ghost" id="clearBtn">保存を消す</button>
         </div>
+        <p class="save-note">入力内容はこの端末のブラウザに自動保存されます。全て決まったら「確定版タイムスケジュールを開く」を押し、Chromeのメニュー（⋮）→「ホーム画面に追加」で、ホーム画面のアイコンから直接確認できます。</p>
       </section>
 
       <!-- 前乗り当日ボード -->
@@ -583,6 +601,40 @@
         var testMode = false;
         var scheduleText = '';
 
+        var STORAGE_KEY = 'businessTripSearch.v1';
+        var FIELD_IDS = ['workDate','siteAddress',
+          'out1From','out1Dep','out1Platform','out1Train','out1To','out1Arr','out1Car','out1Seat',
+          'out2From','out2Dep','out2Platform','out2Train','out2To','out2Arr','out2Car','out2Seat',
+          'ret1From','ret1Dep','ret1Platform','ret1Train','ret1To','ret1Arr','ret1Car','ret1Seat',
+          'ret2From','ret2Dep','ret2Platform','ret2Train','ret2To','ret2Arr','ret2Car','ret2Seat',
+          'hotelName','carShop','hotelBudget','carBudget','pickupTime','returnTime'];
+        function saveState() {
+          try {
+            var data = {};
+            FIELD_IDS.forEach(function (id) {
+              var e = document.getElementById(id);
+              if (e) data[id] = e.value;
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (e) {}
+        }
+        function loadState() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return;
+            var data = JSON.parse(raw);
+            FIELD_IDS.forEach(function (id) {
+              var e = document.getElementById(id);
+              if (e && typeof data[id] === 'string') e.value = data[id];
+            });
+          } catch (e) {}
+        }
+        var scheduleOnly = /[?&]view=schedule(&|$)/.test(location.search) || location.hash === '#schedule';
+        if (scheduleOnly) {
+          document.body.classList.add('schedule-only');
+          document.title = '出張タイムスケジュール';
+        }
+
         function render() {
           var work = parseDate(workDateEl.value);
           var addr = addrEl.value.trim();
@@ -592,6 +644,8 @@
           document.getElementById('linksCard').classList.toggle('hidden', !has);
           document.getElementById('tableCard').classList.toggle('hidden', !has);
           document.getElementById('requestCard').classList.toggle('hidden', !has);
+          document.getElementById('scheduleEmpty').classList.toggle('hidden', has);
+          if (!testMode) saveState();
           if (!has) return;
 
           var prev = addDays(work, -1), next = addDays(work, 1);
@@ -842,6 +896,31 @@
           setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
         });
 
+        document.getElementById('scheduleViewBtn').addEventListener('click', function () {
+          if (testMode) { alert('テスト例は保存されません。実際の予定を入力してください。'); return; }
+          saveState();
+          location.href = location.pathname + '?view=schedule';
+        });
+
+        document.getElementById('clearBtn').addEventListener('click', function () {
+          if (!confirm('保存した入力内容を消しますか？')) return;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          FIELD_IDS.forEach(function (id) {
+            var e = document.getElementById(id);
+            if (!e) return;
+            if (id === 'hotelBudget') e.value = '20000';
+            else if (id === 'carBudget') e.value = '25000';
+            else if (id === 'pickupTime') e.value = '16:00';
+            else if (id === 'returnTime') e.value = '18:00';
+            else e.value = '';
+          });
+          testMode = true;
+          render();
+          testMode = false;
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        });
+
+        loadState();
         render();
       })();
     </script>
