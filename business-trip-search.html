@@ -673,7 +673,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0314';
+        var PAGE_VERSION = '20261208-0320';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1326,14 +1326,14 @@
         // --- Y!乗換案内スクショOCR ---
         function parseTransitText(text) {
           var t = text.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
-                      .replace(/：/g, ':').replace(/\s+/g, ' ');
-          var legs = [], re = /(\d{1,2}:\d{2})\s*(発|着)\s*([^\s、。]+)/g, m, cur = null;
+                      .replace(/：/g, ':').replace(/\s+/g, '');
+          var legs = [], re = /(\d{1,2}:\d{2})(発|着)([^\d、。]{1,12}?)(?=\d{1,2}:\d{2}|$)/g, m, cur = null;
           while ((m = re.exec(t))) {
             var station = m[3].replace(/(駅|発|着)$/, '');
             if (m[2] === '発') { cur = { from: station, dep: m[1], to: '', arr: '' }; legs.push(cur); }
             else if (cur && !cur.arr) { cur.to = station; cur.arr = m[1]; }
           }
-          var platforms = [], pm, pre = /(\d{1,2})\s*番線/g;
+          var platforms = [], pm, pre = /\[発\](\d{1,2})番線/g;
           while ((pm = pre.exec(t))) platforms.push(pm[1] + '番線');
           var trains = [], lines = text.split(/\n/);
           lines.forEach(function (ln) {
@@ -1351,6 +1351,35 @@
             set(b + 'Platform', l.platform); set(b + 'Train', l.train);
           });
         }
+
+        function preprocessImage(file) {
+          return new Promise(function (resolve) {
+            var url = URL.createObjectURL(file), img = new Image();
+            img.onload = function () {
+              try {
+                var scale = Math.min(2, 1600 / img.width) || 1;
+                var c = document.createElement('canvas');
+                c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+                var ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, c.width, c.height);
+                var d = ctx.getImageData(0, 0, c.width, c.height), px = d.data;
+                // 平均輝度が暗ければ反転（ダークモード対策）し、白黒化
+                var sum = 0; for (var i = 0; i < px.length; i += 16) sum += px[i];
+                var dark = (sum / (px.length / 16)) < 110;
+                for (var j = 0; j < px.length; j += 4) {
+                  var g = 0.299 * px[j] + 0.587 * px[j + 1] + 0.114 * px[j + 2];
+                  if (dark) g = 255 - g;
+                  g = g > 170 ? 255 : (g < 90 ? 0 : g);
+                  px[j] = px[j + 1] = px[j + 2] = g;
+                }
+                ctx.putImageData(d, 0, 0);
+                c.toBlob(function (b) { resolve(b || file); }, 'image/png');
+              } catch (e) { resolve(file); }
+            };
+            img.onerror = function () { resolve(file); };
+            img.src = url;
+          });
+        }
         var ocrFile = document.getElementById('ocrFile');
         if (ocrFile) ocrFile.addEventListener('change', function () {
           var file = ocrFile.files && ocrFile.files[0];
@@ -1358,7 +1387,8 @@
           var status = document.getElementById('ocrStatus');
           status.textContent = '読み取り中です…（初回は少し時間がかかります）';
           var run = function () {
-            Tesseract.recognize(file, 'jpn').then(function (r) {
+            preprocessImage(file).then(function (img) {
+            return Tesseract.recognize(img, 'jpn'); }).then(function (r) {
               var text = (r && r.data && r.data.text) || '';
               var box = document.getElementById('ocrText');
               box.style.display = 'block'; box.value = text;
