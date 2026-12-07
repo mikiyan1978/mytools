@@ -205,6 +205,14 @@
       .schedule-only-title { font-size: 26px; font-weight: 900; margin: 4px 0 2px; }
       .schedule-only-sub { color: var(--ink2); font-size: 14px; margin: 0 0 16px; }
       .save-note { color: var(--ink2); font-size: 13.5px; margin: 10px 0 0; }
+      .overview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 12px 0 16px; }
+      .ov-card { background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+      .ov-label { font-size: 12px; font-weight: 900; letter-spacing: .08em; color: var(--petrol); margin-bottom: 4px; }
+      .ov-main { font-size: 17px; font-weight: 900; line-height: 1.45; overflow-wrap: anywhere; }
+      .ov-sub { font-size: 13.5px; color: var(--ink2); margin-top: 3px; overflow-wrap: anywhere; }
+      .ov-line { font-size: 14.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
+      .map-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+      .map-btn { display: inline-block; font-size: 13px; font-weight: 800; color: var(--petrol); background: var(--petrol-soft); border: 1px solid var(--petrol); border-radius: 999px; padding: 5px 11px; text-decoration: none; }
       /* 列車入力 */
       .train-form { margin-top: 18px; border-top: 1px dashed var(--line); padding-top: 14px; }
       .train-form h3 { font-size: 15.5px; margin: 0 0 2px; }
@@ -337,11 +345,35 @@
           <div class="decided-grid">
             <div>
               <label for="hotelName">ホテル（決定したら入力）</label>
-              <input type="text" id="hotelName" placeholder="例：○○ホテル" autocomplete="off" />
+              <input type="text" class="decided-input" id="hotelName" placeholder="例：○○ホテル" autocomplete="off" />
             </div>
             <div>
               <label for="carShop">レンタカー店舗（決定したら入力）</label>
-              <input type="text" id="carShop" placeholder="例：トヨタレンタカー ○○駅前店" autocomplete="off" />
+              <input type="text" class="decided-input" id="carShop" placeholder="例：トヨタレンタカー ○○駅前店" autocomplete="off" />
+            </div>
+            <div>
+              <label for="hotelAddress">ホテル住所（任意・地図用）</label>
+              <input type="text" class="decided-input" id="hotelAddress" placeholder="住所を入れると地図が正確になります" autocomplete="off" />
+            </div>
+            <div>
+              <label for="carAddress">レンタカー住所（任意・地図用）</label>
+              <input type="text" class="decided-input" id="carAddress" placeholder="住所を入れると地図が正確になります" autocomplete="off" />
+            </div>
+            <div>
+              <label for="hotelPhone">ホテル電話（任意）</label>
+              <input type="tel" class="decided-input" id="hotelPhone" placeholder="電話番号" autocomplete="off" />
+            </div>
+            <div>
+              <label for="carPhone">レンタカー電話（任意）</label>
+              <input type="tel" class="decided-input" id="carPhone" placeholder="電話番号" autocomplete="off" />
+            </div>
+            <div>
+              <label for="hotelReservation">ホテル予約番号（任意）</label>
+              <input type="text" class="decided-input" id="hotelReservation" placeholder="予約番号" autocomplete="off" />
+            </div>
+            <div>
+              <label for="carReservation">レンタカー予約番号（任意）</label>
+              <input type="text" class="decided-input" id="carReservation" placeholder="予約番号" autocomplete="off" />
             </div>
           </div>
         </div>
@@ -360,6 +392,7 @@
         <h2><span class="num">★</span>前乗り当日はこれだけ</h2>
         <p class="sub" style="margin-left:38px;">当日の行動はこの画面だけ見れば大丈夫です。上から順に進めてください。</p>
         <div class="board-date" id="boardDate"></div>
+        <div class="overview-grid" id="overviewGrid" aria-label="出張の概要"></div>
         <ul class="bd-list" id="boardList"></ul>
         <div class="board-return">
           <h3>帰社日（<span id="boardReturnDate">—</span>）・復路</h3>
@@ -598,6 +631,16 @@
             '<div class="bd-sub">' + esc(l.to || '到着駅') + ' ' + esc(l.arr || '--:--') + '着</div></div></li>';
         }
 
+        function mapSearch(q) { return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q); }
+        function mapDir(origin, dest, mode) {
+          return 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) +
+            '&destination=' + encodeURIComponent(dest) + '&travelmode=' + (mode || 'driving');
+        }
+        function mapBtn(label, href) {
+          return '<a class="map-btn" href="' + href + '" target="_blank" rel="noopener">' + esc(label) + ' ↗</a>';
+        }
+        function stationQ(name) { return name ? (name.slice(-1) === '駅' ? name : name + '駅') : ''; }
+
         var testMode = false;
         var scheduleText = '';
 
@@ -607,7 +650,7 @@
           'out2From','out2Dep','out2Platform','out2Train','out2To','out2Arr','out2Car','out2Seat',
           'ret1From','ret1Dep','ret1Platform','ret1Train','ret1To','ret1Arr','ret1Car','ret1Seat',
           'ret2From','ret2Dep','ret2Platform','ret2Train','ret2To','ret2Arr','ret2Car','ret2Seat',
-          'hotelName','carShop','hotelBudget','carBudget','pickupTime','returnTime'];
+          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','hotelBudget','carBudget','pickupTime','returnTime'];
         function saveState() {
           try {
             var data = {};
@@ -662,10 +705,63 @@
           var retLegs = [getLeg('ret1'), getLeg('ret2')].filter(legHas);
           var hotelName = v('hotelName');
           var carShop = v('carShop');
+          var hotelAddress = v('hotelAddress'), carAddress = v('carAddress');
+          var hotelPhone = v('hotelPhone'), carPhone = v('carPhone');
+          var hotelReservation = v('hotelReservation'), carReservation = v('carReservation');
+          var hotelQ = [hotelName, hotelAddress].filter(Boolean).join(' ');
+          var carQ = [carShop, carAddress].filter(Boolean).join(' ');
+          var arrivalStation = outLegs.length ? stationQ(outLegs[outLegs.length - 1].to) : '';
+          var departureStation = retLegs.length ? stationQ(retLegs[0].from) : '';
+
+          /* 一目瞭然の概要 */
+          function trainLines(legs, label) {
+            if (!legs.length) return '<div class="ov-line">' + label + '：未入力</div>';
+            return legs.map(function (l) {
+              var bits = [l.platform, l.train, legSeat(l)].filter(Boolean).join('／');
+              return '<div class="ov-line">' + label + ' ' + esc(l.dep || '--:--') + ' ' + esc(l.from || '出発駅') +
+                ' → ' + esc(l.arr || '--:--') + ' ' + esc(l.to || '到着駅') +
+                (bits ? '<div class="ov-sub">' + esc(bits) + '</div>' : '') + '</div>';
+            }).join('');
+          }
+          var ov = '';
+          ov += '<div class="ov-card"><div class="ov-label">工事・現場</div>' +
+            '<div class="ov-main">' + fmt(work) + '</div>' +
+            '<div class="ov-sub">' + esc(addr || '現場住所（未入力）') + '</div>' +
+            '<div class="map-btns">' +
+            (addr ? mapBtn('現場を地図で開く', mapSearch(addr)) : '') +
+            (hotelQ && addr ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, addr)) : '') +
+            '</div></div>';
+          ov += '<div class="ov-card"><div class="ov-label">列車</div>' +
+            trainLines(outLegs, '往路') + trainLines(retLegs, '復路') + '</div>';
+          ov += '<div class="ov-card"><div class="ov-label">ホテル</div>' +
+            '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
+            '<div class="ov-sub">' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '・2泊／喫煙・朝食・駐車場' +
+            (hotelAddress ? '<br>' + esc(hotelAddress) : '') +
+            (hotelReservation ? '<br>予約番号：' + esc(hotelReservation) : '') + '</div>' +
+            '<div class="map-btns">' +
+            (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
+            (carQ && hotelQ ? mapBtn('レンタカー→ホテル', mapDir(carQ, hotelQ)) : '') +
+            (hotelQ && addr ? mapBtn('ホテル→現場', mapDir(hotelQ, addr)) : '') +
+            (hotelPhone ? '<a class="map-btn" href="tel:' + esc(hotelPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
+            '</div></div>';
+          ov += '<div class="ov-card"><div class="ov-label">レンタカー</div>' +
+            '<div class="ov-main">' + esc(carShop || '店舗未入力') + '</div>' +
+            '<div class="ov-sub">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '／コンパクト' +
+            (carAddress ? '<br>' + esc(carAddress) : '') +
+            (carReservation ? '<br>予約番号：' + esc(carReservation) : '') + '</div>' +
+            '<div class="map-btns">' +
+            (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
+            (arrivalStation && carQ ? mapBtn('到着駅→店舗', mapDir(arrivalStation, carQ, 'walking')) : '') +
+            (carQ && hotelQ ? mapBtn('店舗→ホテル', mapDir(carQ, hotelQ)) : '') +
+            (hotelQ && carQ ? mapBtn('ホテル→返却店舗', mapDir(hotelQ, carQ)) : '') +
+            (carPhone ? '<a class="map-btn" href="tel:' + esc(carPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
+            '</div></div>';
+          document.getElementById('overviewGrid').innerHTML = ov;
 
           /* 前乗り当日ボード */
           document.getElementById('boardDate').innerHTML =
-            '前乗り当日 <b>' + fmt(prev) + '</b>　現場：' + esc(addr || '（未入力）');
+            '前乗り当日 <b>' + fmt(prev) + '</b>　現場：' + esc(addr || '（未入力）') +
+            (addr ? '　<a class="bd-map" href="' + mapSearch(addr) + '" target="_blank" rel="noopener">現場を地図で開く ↗</a>' : '');
           var items = '';
           if (outLegs.length) {
             outLegs.forEach(function (l) { items += boardLeg(l); });
@@ -677,19 +773,32 @@
           items += '<li class="bd-item hero"><div class="bd-time">' + esc(pickup) + '</div><div>' +
             '<div class="bd-route">レンタカー受取</div>' +
             '<div class="bd-name">' + esc(carShop || 'トヨタレンタカー（店舗未入力）') + '</div>' +
-            '<div class="bd-sub">コンパクトクラス／貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div></div></li>';
+            '<div class="bd-sub">コンパクトクラス／貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
+            '<div class="map-btns">' +
+            (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
+            (arrivalStation && carQ ? mapBtn('到着駅→店舗ルート', mapDir(arrivalStation, carQ, 'walking')) : '') +
+            (carQ && hotelQ ? mapBtn('店舗→ホテルルート', mapDir(carQ, hotelQ)) : '') +
+            '</div></div></li>';
           items += '<li class="bd-item hero"><div class="bd-time"><small>宿泊</small></div><div>' +
             '<div class="bd-route">ホテル チェックイン</div>' +
             '<div class="bd-name">' + esc(hotelName || 'ホテル未入力') + '</div>' +
             '<div class="bd-sub">喫煙・朝食つき・駐車場あり／2泊（' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '）</div>' +
-            (hotelName ? '<a class="bd-map" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(hotelName) + '" target="_blank" rel="noopener">ホテルを地図で開く ↗</a>' : '') +
+            '<div class="map-btns">' +
+            (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
+            (hotelQ && addr ? mapBtn('ホテル→現場ルート', mapDir(hotelQ, addr)) : '') +
+            '</div>' +
             '</div></li>';
           document.getElementById('boardList').innerHTML = items;
           document.getElementById('boardReturnDate').textContent = fmt(next);
           if (retLegs.length) {
             document.getElementById('boardReturnBody').innerHTML =
               '<ul class="bd-list">' + retLegs.map(boardLeg).join('') + '</ul>' +
-              '<p class="note" style="margin:8px 0 0;">レンタカー返却は ' + esc(ret) + ' まで（' + esc(carShop || 'トヨタレンタカー') + '）。</p>';
+              '<p class="note" style="margin:8px 0 0;">レンタカー返却は ' + esc(ret) + ' まで（' + esc(carShop || 'トヨタレンタカー') + '）。</p>' +
+              '<div class="map-btns">' +
+              (hotelQ && carQ ? mapBtn('ホテル→返却店舗ルート', mapDir(hotelQ, carQ)) : '') +
+              (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
+              (carQ && departureStation ? mapBtn('店舗→出発駅ルート', mapDir(carQ, departureStation, 'walking')) : '') +
+              '</div>';
           } else {
             document.getElementById('boardReturnBody').innerHTML =
               '<p class="note" style="margin:0;">復路の列車は未入力です。決まったら上の「列車（復路）」欄に入力すると、ここに同じ形式で大きく表示されます。レンタカー返却は ' + esc(ret) + ' です。</p>';
@@ -841,7 +950,7 @@
           el.addEventListener('input', render);
           el.addEventListener('change', render);
         });
-        Array.prototype.forEach.call(document.querySelectorAll('.train-input, #hotelName, #carShop'), function (el) {
+        Array.prototype.forEach.call(document.querySelectorAll('.train-input, .decided-input'), function (el) {
           el.addEventListener('input', render);
           el.addEventListener('change', render);
         });
