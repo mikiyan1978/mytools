@@ -213,6 +213,20 @@
       .ov-label { font-size: 12px; font-weight: 900; letter-spacing: .08em; color: var(--petrol); margin-bottom: 4px; }
       .ov-main { font-size: 17px; font-weight: 900; line-height: 1.45; overflow-wrap: anywhere; }
       .ov-sub { font-size: 13.5px; color: var(--ink2); margin-top: 3px; overflow-wrap: anywhere; }
+
+      .tr-head { font-size: 13px; font-weight: 900; color: var(--petrol); margin: 10px 0 4px; }
+      .tr-leg { display: flex; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); }
+      .tr-leg:first-of-type { border-top: none; }
+      .tr-times { flex: 0 0 62px; text-align: right; font-variant-numeric: tabular-nums; }
+      .tr-times .dep { font-size: 19px; font-weight: 900; line-height: 1.2; }
+      .tr-times .arr { font-size: 14px; font-weight: 700; color: var(--ink2); margin-top: 14px; }
+      .tr-main { flex: 1; min-width: 0; }
+      .tr-station { font-size: 18px; font-weight: 900; line-height: 1.25; }
+      .tr-station.to { margin-top: 12px; }
+      .tr-train { font-size: 13.5px; font-weight: 700; color: var(--ink2); margin-top: 3px; }
+      .tr-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .tr-chip { font-size: 13px; font-weight: 900; border: 1px solid var(--petrol); color: var(--petrol); border-radius: 999px; padding: 2px 10px; }
+      .tr-chip.seat { background: var(--petrol); color: #fff; }
       .ov-line { font-size: 14.5px; font-weight: 700; line-height: 1.55; overflow-wrap: anywhere; }
       .map-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
       .map-btn { display: inline-block; font-size: 13px; font-weight: 800; color: var(--petrol); background: var(--petrol-soft); border: 1px solid var(--petrol); border-radius: 999px; padding: 5px 11px; text-decoration: none; }
@@ -669,7 +683,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0331';
+        var PAGE_VERSION = '20261208-0333';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -856,12 +870,20 @@
 
           /* 一目瞭然の概要 */
           function trainLines(legs, label) {
-            if (!legs.length) return '<div class="ov-line">' + label + '：未入力</div>';
-            return legs.map(function (l) {
-              var bits = [l.platform, l.train, legSeat(l)].filter(Boolean).join('／');
-              return '<div class="ov-line">' + label + ' ' + esc(l.dep || '--:--') + '発 ' + esc(l.from || '出発駅') +
-                ' → ' + esc(l.arr || '--:--') + '着 ' + esc(l.to || '到着駅') +
-                (bits ? '<div class="ov-sub">' + esc(bits) + '</div>' : '') + '</div>';
+            if (!legs.length) return '<div class="tr-head">' + label + '：未入力</div>';
+            return '<div class="tr-head">' + label + '</div>' + legs.map(function (l) {
+              var chips = '';
+              if (l.platform) chips += '<span class="tr-chip">' + esc(l.platform) + '発</span>';
+              if (legSeat(l)) chips += '<span class="tr-chip seat">' + esc(legSeat(l)) + '</span>';
+              return '<div class="tr-leg">' +
+                '<div class="tr-times"><div class="dep">' + esc(l.dep || '--:--') + '</div>' +
+                '<div class="arr">' + esc(l.arr || '--:--') + '</div></div>' +
+                '<div class="tr-main">' +
+                '<div class="tr-station">' + esc(l.from || '出発駅') + '</div>' +
+                (l.train ? '<div class="tr-train">' + esc(l.train) + '</div>' : '') +
+                (chips ? '<div class="tr-chips">' + chips + '</div>' : '') +
+                '<div class="tr-station to">' + esc(l.to || '到着駅') + '</div>' +
+                '</div></div>';
             }).join('');
           }
           var ov = '';
