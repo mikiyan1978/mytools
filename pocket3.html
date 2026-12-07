@@ -1073,14 +1073,51 @@ section[id],.part-head[id]{scroll-margin-top:64px}
         <p>D-Log M 使用時は必ずホワイトバランスをマニュアルで固定してください。Auto WB は光源の変化に応じてリアルタイムで色調を変えます。通常モードでは自然ですが、D-Log M で Auto WB を使うと、シーンが変わるたびにグレーディング設定が狂います。</p>
         <p>推奨値：晴天屋外 <strong>5500〜5600K</strong>、曇り <strong>6200〜6500K</strong>、日陰 <strong>7000K</strong>。撮影環境に合わせて一度設定したら変えない。</p>
 
+        <h3 id="lut">LUT とは何か — まずここだけ分かればOK</h3>
+        <p>LUT（ラット）は <strong>Look-Up Table＝色の変換表</strong> のことです。たとえば「この灰色っぽい色は、本当はこの青」「このくすんだ肌色は、この色」という対応表をファイルにしたもので、映像に当てると一括で色が置き換わります。</p>
+        <p>D-Log M で撮った映像が白っぽく眠く見えるのは故障ではなく、明るい所と暗い所の情報を残すためにわざと薄く記録しているからです。そのまま投稿すると色あせて見えるので、編集時に LUT で普通の色（Rec.709）に戻します。つまり LUT は<strong>「薄く記録した色を、普通の色に戻す翻訳表」</strong>です。</p>
+        <div class="cmp">
+          <div class="cmp-cell">
+            <h5 style="color:var(--pcb)">変換 LUT（まず使うのはこれ）</h5>
+            <ul>
+              <li>D-Log M → Rec.709 に戻すためのもの</li>
+              <li>DJI 公式「DJI OSMO Pocket 3 D-Log M to Rec.709」</li>
+              <li>当てると普通の色になる。それ以上でも以下でもない</li>
+            </ul>
+          </div>
+          <div class="cmp-cell">
+            <h5 style="color:var(--gold)">味付け LUT（慣れてからでOK）</h5>
+            <ul>
+              <li>映画風・レトロ風など雰囲気を作るもの</li>
+              <li>変換 LUT の<strong>後</strong>に重ねて使う</li>
+              <li>Normal で撮った映像にも使える</li>
+            </ul>
+          </div>
+        </div>
+        <p>大事なのは2点だけです。<strong>①D-Log M で撮ったら変換 LUT が必須。②Normal で撮った映像に変換 LUT を当ててはいけない</strong>（色が濃くなりすぎます）。編集しない日は Normal 撮影が楽、というのはこの手間があるからです。</p>
+
         <h4>LUT 適用の手順（DaVinci Resolve）</h4>
+        <p>用意するのは DJI 公式の変換 LUT ファイル1つだけです。ファイル名は「DJI OSMO Pocket 3 D-Log M to Rec.709」で、拡張子は <strong>.cube</strong>。公式の <a href="https://www.dji.com/lut" target="_blank" rel="noopener" style="color:var(--pcb)">DJI LUT ダウンロードページ</a> から無料で入手できます。似た名前の「Rec.709 to Color Grading LUTs」は Normal 映像用の味付け LUT なので、間違えないでください。</p>
       </div>
       <div class="step-list">
-        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>DJI 公式 LUT をダウンロード</b>DJI サポートページ → 「D-Log M Color Transformation」LUT ファイル（.cube）を入手。</div></div>
-        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>Resolve に LUT を登録</b>Color ページ → LUTs タブ → Open LUT Folder に .cube ファイルをコピー → Refresh。</div></div>
-        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>LUT ノードを追加</b>Color ページのノードエディタで最後段に LUT ノードを追加（Shift+Space → LUT）。</div></div>
-        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>「D-Log M to Rec.709」を適用</b>LUT ノードを右クリック → Lookup Tables → D-Log M to Rec.709 を選択。</div></div>
-        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>前段のノードでグレーディング</b>LUT ノードの前に調整ノードを配置し、Lift/Gamma/Gain で細かく色調整。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>DJI 公式 LUT をダウンロード</b>上の公式ページから「DJI OSMO Pocket 3 D-Log M to Rec.709」を入手。zip 形式なら解凍して、中の .cube ファイルを取り出しておく（zip のままでは Resolve が読めません）。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>Resolve に LUT を登録（最初の1回だけ）</b>DaVinci Resolve 右下の歯車アイコン（Project Settings）→ Color Management → Lookup Tables →「Open LUT Folder」を押すと LUT 用フォルダが開きます。そこに「DJI」というフォルダを作って .cube ファイルをコピーし、Resolve に戻って「Update Lists」→「Save」。これで次回からいつでも選べます。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>Color ページでノードを2つ作る</b>下部の Color ページを開き、D-Log M のクリップを選択。ノード（色調整の箱）を2つ並べます。追加はノード上を右クリック → Add Node → Add Serial（Mac は Option+S）。1つ目が「明るさ・色温度の調整用」、2つ目が「LUT 用」です。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>2つ目のノードに LUT を当てる</b>2つ目のノードを選択した状態で、左上の「LUTs」タブから DJI フォルダを開き、「D-Log M to Rec.709」をノードへドラッグ＆ドロップ。白っぽかった映像が一気に普通の色になれば成功です。</div></div>
+        <div class="step-row"><div class="step-num"></div><div class="step-text"><b>微調整は LUT より前のノードで</b>明るさや色温度の直しは1つ目のノード（Lift/Gamma/Gain）で行います。LUT の後で明るくすると空が白飛びしやすいためです。彩度を少し足したい・映画風にしたい場合は、LUT の後にもう1つノードを足して調整します。</div></div>
+      </div>
+      <div class="prose">
+        <p>ノードの並びはこの順番が基本です。</p>
+        <p style="font-family:var(--font-mono);font-size:13px;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:10px 14px">01 明るさ・WB調整 → 02 DJI 変換LUT → 03 味付け（任意）</p>
+        <h4>よくある失敗</h4>
+        <ul>
+          <li><strong>Normal 映像に変換 LUT を当てた</strong> → 色が濃く・暗くなりすぎる。変換 LUT は D-Log M 専用です</li>
+          <li><strong>zip のまま LUT フォルダに入れた</strong> → 一覧に出てこない。解凍して .cube を入れてください</li>
+          <li><strong>コピー後に Update Lists を押していない</strong> → LUT が表示されません</li>
+          <li><strong>他機種・D-Log 用の LUT を使った</strong> → 色が変になります。Pocket 3 の D-Log M 用を選んでください</li>
+          <li><strong>LUT 後に露出を大きく上げた</strong> → 白飛びします。明るさは LUT 前のノードで</li>
+        </ul>
+        <p>まとめると、D-Log M は「撮影時に色を薄くして情報を残し、編集時に LUT で戻す」方式です。手間はかかりますが、その分あとから色を自由に作れます。面倒な日は Normal、こだわりたい日は D-Log M＋LUT、と使い分けるのがおすすめです。</p>
       </div>
 
       <div class="note" style="margin-top:4px">
