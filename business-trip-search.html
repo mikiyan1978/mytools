@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1026';
+        var PAGE_VERSION = '20261207-1035';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -748,14 +748,17 @@
             '&destination=' + encodeURIComponent(dest) + '&travelmode=' + (mode || 'driving');
         }
         function mapBtn(label, href) {
-          var target = href.indexOf('https://transit.yahoo.co.jp/') === 0 ? '' : ' target="_blank" rel="noopener"';
+          var target = ' target="_blank" rel="noopener"';
           return '<a class="map-btn" href="' + href + '"' + target + '>' + esc(label) + ' ↗</a>';
         }
         function yahooTransitUrl(from, to, date, time) {
           var t = /^([0-9]{1,2}):([0-9]{2})$/.test(time || '') ? time.split(':') : ['9', '00'];
           var hh = ('0' + t[0]).slice(-2), mm = ('0' + t[1]).slice(-2);
-          return 'https://transit.yahoo.co.jp/transit_app/androidToBrowser.php?from=' + encodeURIComponent(from) +
-            '&to=' + encodeURIComponent(to);
+          return 'https://transit.yahoo.co.jp/search/result?from=' + encodeURIComponent(from) +
+            '&to=' + encodeURIComponent(to) +
+            '&y=' + date.getFullYear() + '&m=' + (date.getMonth() + 1) + '&d=' + date.getDate() +
+            '&hh=' + hh + '&m1=' + mm.charAt(0) + '&m2=' + mm.charAt(1) +
+            '&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1';
         }
         function yahooTransitAppUrl(webUrl) {
           return webUrl;
@@ -871,8 +874,8 @@
           ov += '<div class="ov-card"><div class="ov-label">列車</div>' +
             trainLines(outLegs, '往路') + trainLines(retLegs, '復路') +
             '<div class="map-btns">' +
-            (outFrom && outTo ? mapBtn('往路をY!乗換案内アプリで開く', yahooTransitAppUrl(yahooTransitUrl(outFrom, outTo, prev, outLegs[0].dep || '09:00'))) : '') +
-            (retFrom && retTo ? mapBtn('復路をY!乗換案内アプリで開く', yahooTransitAppUrl(yahooTransitUrl(retFrom, retTo, next, (retLegs.length && retLegs[0].dep) || ret))) : '') +
+            (outFrom && outTo ? mapBtn('往路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(outFrom, outTo, prev, outLegs[0].dep || '09:00'))) : '') +
+            (retFrom && retTo ? mapBtn('復路をY!乗換案内で開く', yahooTransitAppUrl(yahooTransitUrl(retFrom, retTo, next, (retLegs.length && retLegs[0].dep) || ret))) : '') +
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">ホテル</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
