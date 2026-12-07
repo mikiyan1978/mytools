@@ -200,6 +200,8 @@
       .hidden { display: none !important; }
       #scheduleOnlyBar { display: none; }
       body.schedule-only #scheduleOnlyBar { display: block; }
+      body.schedule-only #privateDataCard { display: none; }
+      body.schedule-only #privateDataCard.show-setup { display: block; }
       body.schedule-only h1, body.schedule-only .lead, body.schedule-only #inputCard,
       body.schedule-only #linksCard, body.schedule-only #tableCard, body.schedule-only #requestCard,
       body.schedule-only #condDetails, body.schedule-only footer { display: none !important; }
@@ -265,6 +267,25 @@
         <div class="empty-note hidden" id="scheduleEmpty">まだ保存された予定がありません。編集画面で工事日・住所・列車・ホテル・レンタカー店舗を入力してください。</div>
         <p><a id="editBackLink" href="business-trip-search.html">← 編集画面に戻る</a></p>
       </div>
+
+      <section class="card" id="privateDataCard" aria-label="非公開データ">
+        <h2>非公開データの読み込み</h2>
+        <p class="sub" id="privateDataStatus">出張データは非公開の場所に置いています。最初に一度だけ、読み取り専用のキーをこの端末に保存してください。</p>
+        <div class="form-grid">
+          <div>
+            <label class="flabel" for="privateToken">読み取り専用キー（この端末にだけ保存）</label>
+            <input type="password" id="privateToken" autocomplete="off" placeholder="github_pat_..." />
+          </div>
+          <div>
+            <label class="flabel">&nbsp;</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn" id="saveTokenBtn">保存して読み込む</button>
+              <button type="button" class="btn secondary" id="deleteTokenBtn">キーを消す</button>
+            </div>
+          </div>
+        </div>
+        <p class="save-note">キーはチャットに送らないでください。この画面に直接貼り付けます。</p>
+      </section>
 
       <!-- 1. 入力 -->
       <section class="card" id="inputCard" aria-label="入力">
@@ -643,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-0949';
+        var PAGE_VERSION = '20261207-0957';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1185,33 +1206,85 @@
           } catch (e) { return false; }
         }
 
+        var TOKEN_KEY = 'businessTripToken.v1';
+        function getToken() {
+          try { return localStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; }
+        }
+        function updatePrivateCard(message) {
+          var card = document.getElementById('privateDataCard');
+          var status = document.getElementById('privateDataStatus');
+          if (!card || !status) return;
+          if (message) status.textContent = message;
+          card.classList.toggle('show-setup', !getToken() || !!message);
+        }
+        function applyRemoteData(data, sourceLabel) {
+          if (!data || testMode) return false;
+          var fields = data.fields || data;
+          if (!fields.workDate) return false;
+          var updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
+          var localWork = document.getElementById('workDate').value;
+          if (localWork && localSavedAt && updatedAt && updatedAt <= localSavedAt) return false;
+          FIELD_IDS.forEach(function (id) {
+            var e = document.getElementById(id);
+            if (!e) return;
+            if (typeof fields[id] === 'string') e.value = fields[id];
+            else if (['hotelBudget','carBudget','pickupTime','returnTime'].indexOf(id) === -1) e.value = '';
+          });
+          var notice = document.getElementById('testNotice');
+          notice.innerHTML = '<b>最新データを表示中：</b>' + esc(sourceLabel) + 'に書き込まれた予定です' +
+            (updatedAt ? '（更新：' + esc(updatedAt.replace('T', ' ').slice(0, 16)) + '）' : '') + '。';
+          notice.classList.add('show');
+          suppressSave = true;
+          render();
+          suppressSave = false;
+          return true;
+        }
+        function loadPublicData() {
+          fetch('business-trip-data.json?_=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) { applyRemoteData(data, 'マイツール'); })
+            .catch(function () {});
+        }
         function loadRemoteData() {
           if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return;
           if (testMode || location.hash.indexOf('#import=') === 0) return;
-          fetch('business-trip-data.json?_=' + Date.now(), { cache: 'no-store' })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (data) {
-              if (!data || testMode) return;
-              var fields = data.fields || data;
-              if (!fields.workDate) return;
-              var updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
-              var localWork = document.getElementById('workDate').value;
-              if (localWork && localSavedAt && updatedAt && updatedAt <= localSavedAt) return;
-              FIELD_IDS.forEach(function (id) {
-                var e = document.getElementById(id);
-                if (e) e.value = typeof fields[id] === 'string' ? fields[id] : (e.value || '');
-                if (e && typeof fields[id] !== 'string' && ['hotelBudget','carBudget','pickupTime','returnTime'].indexOf(id) === -1) e.value = '';
-              });
-              var notice = document.getElementById('testNotice');
-              notice.innerHTML = '<b>最新データを表示中：</b>マイツールに書き込まれた予定です' +
-                (updatedAt ? '（更新：' + esc(updatedAt.replace('T', ' ').slice(0, 16)) + '）' : '') + '。';
-              notice.classList.add('show');
-              suppressSave = true;
-              render();
-              suppressSave = false;
-            })
-            .catch(function () {});
+          var token = getToken();
+          updatePrivateCard('');
+          if (!token) { loadPublicData(); return; }
+          fetch('https://api.github.com/repos/mikiyan1978/business-trip-data/contents/business-trip-data.json?ref=main&_=' + Date.now(), {
+            cache: 'no-store',
+            headers: {
+              'Accept': 'application/vnd.github.raw+json',
+              'Authorization': 'Bearer ' + token,
+              'X-GitHub-Api-Version': '2022-11-28'
+            }
+          }).then(function (r) {
+            if (r.status === 401 || r.status === 403 || r.status === 404) {
+              updatePrivateCard('キーが使えませんでした（期限切れ、または権限不足）。新しい読み取り専用キーを貼り直してください。');
+              return null;
+            }
+            return r.ok ? r.json() : null;
+          }).then(function (data) {
+            if (data && applyRemoteData(data, '非公開データ')) {
+              updatePrivateCard('非公開データを読み込み済みです。次回からも自動で最新を表示します。');
+              document.getElementById('privateDataCard').classList.remove('show-setup');
+            }
+          }).catch(function () {
+            updatePrivateCard('非公開データを取得できませんでした。通信状態を確認して開き直してください。');
+          });
         }
+        document.getElementById('saveTokenBtn').addEventListener('click', function () {
+          var input = document.getElementById('privateToken');
+          var token = input.value.trim();
+          if (!token) { updatePrivateCard('キーを貼り付けてから保存してください。'); return; }
+          try { localStorage.setItem(TOKEN_KEY, token); } catch (e) {}
+          input.value = '';
+          loadRemoteData();
+        });
+        document.getElementById('deleteTokenBtn').addEventListener('click', function () {
+          try { localStorage.removeItem(TOKEN_KEY); } catch (e) {}
+          updatePrivateCard('キーを消しました。非公開データは読み込まれません。');
+        });
 
         window.addEventListener('pageshow', function (e) {
           if (!e.persisted) return;
