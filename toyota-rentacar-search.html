@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<title>トヨタレンタカー検索</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'Hiragino Sans','Noto Sans JP',sans-serif;background:#0f1115;color:#f2f4f8}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+a{color:#7cc4ff}.back{font-size:14px;text-decoration:none}
+h1{font-size:28px;margin:14px 0 6px}.lead{color:#b8c0cf;line-height:1.7;margin:0 0 18px}
+.card{background:#1a1e27;border:1px solid #2b3242;border-radius:16px;padding:16px;margin:14px 0}
+label{display:block;font-size:13px;color:#b8c0cf;margin:12px 0 6px}
+input{width:100%;padding:13px;border-radius:10px;border:1px solid #3a4358;background:#11151d;color:#fff;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#26314a;border-radius:999px;padding:6px 12px;font-size:13px}
+.dates{font-size:17px;line-height:1.8}.dates b{color:#ffd166}
+.btn{display:block;text-align:center;background:#2f6fed;color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:15px;margin:10px 0;font-size:16px}
+.btn.sub{background:#26314a}
+textarea{width:100%;min-height:130px;border-radius:10px;border:1px solid #3a4358;background:#11151d;color:#fff;padding:12px;font-size:14px;line-height:1.6}
+button{width:100%;padding:14px;border:0;border-radius:12px;background:#ffd166;color:#111;font-weight:700;font-size:16px;margin-top:10px}
+.note{color:#98a2b5;font-size:13px;line-height:1.7}
+</style></head><body><div class="wrap">
+<a class="back" href="index.html">← マイツール</a>
+<h1>トヨタレンタカー検索</h1><p class="lead">工事当日と現場住所を入れるだけ。前乗り日16:00貸出、帰社日18:00返却、ヤリスオンリーで検索へ進めます。</p>
+<div class="card">
+<label>工事当日</label><input type="date" id="workDate">
+<label>現場住所</label><input type="text" id="siteAddress" placeholder="例：○○県○○市○○1-2-3">
+<div class="chips"><span class="chip">トヨタレンタカーのみ</span><span class="chip">ヤリスオンリー</span><span class="chip">補償込み総額¥25,000以内</span><span class="chip">確保最優先</span><span class="chip">負担最小の店舗</span></div>
+<div class="dates" id="dates">工事当日を入れてください</div>
+</div>
+<div class="card"><a class="btn" id="linkMap" target="_blank" rel="noopener">Googleマップで現場近くの店舗を見る</a>
+<a class="btn sub" href="https://rent.toyota.co.jp/" target="_blank" rel="noopener">トヨタレンタカー公式で検索</a>
+<a class="btn sub" id="linkGoogle" target="_blank" rel="noopener">Googleでヤリスを条件検索</a>
+<p class="note">空室・在庫と料金はリンク先で確認してください。実検索と比較は下の依頼文をレムへ送れば進めます。予約は旦那様が選ぶまでしません。</p></div>
+<div class="card"><label>レムへの依頼文</label><textarea id="req" readonly></textarea>
+<button id="copyBtn" onclick="copyReq()">依頼文をコピー</button></div>
+<p class="note"><a href="business-trip-search.html">出張まとめ（ホテル＋レンタカー＋タイムスケジュール）</a>／<a href="business-trip-search.html?view=schedule">確定版タイムスケジュール</a></p>
+</div><script>
+var $=function(id){return document.getElementById(id)};
+function parseDate(v){var p=(v||'').split('-');if(p.length!==3)return null;var d=new Date(+p[0],+p[1]-1,+p[2]);return isNaN(d)?null:d}
+function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x}
+function fmt(d){return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'（'+'日月火水木金土'[d.getDay()]+'）'}
+function load(){try{var d=JSON.parse(localStorage.getItem('businessTripSearch.v1')||'{}');
+ if(d.workDate)$('workDate').value=d.workDate; if(d.siteAddress)$('siteAddress').value=d.siteAddress;}catch(e){}}
+function save(){try{var d=JSON.parse(localStorage.getItem('businessTripSearch.v1')||'{}');
+ d.workDate=$('workDate').value; d.siteAddress=$('siteAddress').value; d._savedAt=new Date().toISOString();
+ localStorage.setItem('businessTripSearch.v1',JSON.stringify(d));}catch(e){}}
+function copyReq(){var t=$('req');t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value);
+ $('copyBtn').textContent='コピーしました';setTimeout(function(){$('copyBtn').textContent='依頼文をコピー'},1600)}
+
+
+function update(){
+ var d=parseDate($('workDate').value), addr=$('siteAddress').value.trim();
+ if(!d){$('dates').innerHTML='工事当日を入れてください';return}
+ var prev=addDays(d,-1), next=addDays(d,1);
+ $('dates').innerHTML='貸出：<b>'+fmt(prev)+' 16:00</b><br>返却：<b>'+fmt(next)+' 18:00</b><br>車種：<b>ヤリスオンリー</b>';
+ $('linkMap').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('トヨタレンタカー '+(addr||''));
+ $('linkGoogle').href='https://www.google.com/search?q='+encodeURIComponent('トヨタレンタカー ヤリス '+(addr||''));
+ $('req').value='出張のレンタカーを実検索して、候補を候補表形式で比べてください。\n現場住所：'+(addr||'（未入力）')+
+  '\n工事当日：'+fmt(d)+'\nレンタカー（トヨタレンタカーのみ）：'+fmt(prev)+' 16:00〜'+fmt(next)+' 18:00\n車種：ヤリスオンリー、補償込み予算総額¥25,000、運転者48歳・日本免許\nレンタカー確保を最優先し、到着駅・ホテル・現場・返却後の帰路まで含めて負担が一番少ない店舗を選んでください。予約はまだしないでください。';
+}
+
+load();update();
+$('workDate').addEventListener('input',function(){save();update()});
+$('siteAddress').addEventListener('input',function(){save();update()});
+</script></body></html>
