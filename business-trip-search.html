@@ -743,7 +743,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0404';
+        var PAGE_VERSION = '20261208-0408';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -1018,8 +1018,8 @@
 
           /* 前乗り当日ボード */
           document.getElementById('boardDate').innerHTML =
-            '前乗り当日 <b>' + fmt(prev) + '</b>　現場：' + esc(addr || '（未入力）') +
-            (siteQ ? '　<a class="bd-map" href="' + mapSearch(siteQ) + '" target="_blank" rel="noopener">現場を地図で開く ↗</a>' : '');
+            '前乗り当日<br><b>' + fmt(prev) + '</b><br>現場：' + esc(addr || '（未入力）') +
+            (siteQ ? '<br><a class="bd-map" href="' + mapSearch(siteQ) + '" target="_blank" rel="noopener">現場を地図で開く ↗</a>' : '');
           var items = '';
           if (outLegs.length) {
             outLegs.forEach(function (l) { items += boardLeg(l); });
