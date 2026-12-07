@@ -84,6 +84,18 @@ textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line
 .saved{font-family:var(--font-mono);font-size:11px;color:var(--faint);margin-top:8px}
 footer{margin-top:52px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
 footer a{color:var(--pcb)}
+
+.group-nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.group-nav a{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;text-decoration:none;font-size:13px;color:var(--muted)}
+.group-nav a:hover{border-color:var(--pcb);color:var(--pcb)}
+.link-group{margin-top:26px}
+.link-group>h3{font-family:var(--font-display);font-size:24px;line-height:1.1;margin:0 0 10px}
+.link-group>h3 span{font-family:var(--font-mono);font-size:11px;color:var(--faint);font-weight:400}
+.link-subgroup{margin-top:14px}
+.link-subgroup h4{font-size:13px;color:var(--muted);margin:0 0 7px}
+.all-links{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px}
+.all-link{display:flex;align-items:center;min-height:46px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:9px 12px;text-decoration:none;font-size:14px;line-height:1.45}
+.all-link:hover{border-color:var(--pcb);background:var(--surface2)}
 @media(max-width:640px){
   .grid{grid-template-columns:repeat(2,1fr)}
   .link-card{min-height:108px;padding:14px}
@@ -109,7 +121,7 @@ footer a{color:var(--pcb)}
 
   <header class="hero">
     <h1>バイオ<br><span>ハザード4</span></h1>
-    <p>神ゲー攻略の主要ページを、プレイ中にすぐ開ける形でまとめました。青コインの進捗と攻略メモは、このブラウザ内に保存されます。</p>
+    <p>神ゲー攻略の索引にある全99項目を、プレイ中にすぐ開ける形でまとめました。青コインの進捗と攻略メモは、このブラウザ内に保存されます。</p>
     <div class="route" aria-label="進行エリア">
       <div><small>CHAPTER 1-2</small>村</div><b>›</b>
       <div><small>CHAPTER 3-4</small>古城</div><b>›</b>
@@ -122,7 +134,7 @@ footer a{color:var(--pcb)}
       <h2 id="links-title">攻略リンク</h2>
       <span>神ゲー攻略</span>
     </div>
-    <input class="search" id="link-search" type="search" placeholder="項目を絞り込む（例：武器、謎解き、青コイン）" aria-label="攻略リンクを絞り込む">
+    <input class="search" id="link-search" type="search" placeholder="全項目を絞り込む（例：クラウザー、レッド9、チャプター3-4）" aria-label="攻略リンクを絞り込む">
     <div class="grid" id="link-grid">
       <a class="link-card" data-search="攻略top ストーリー チャプター ボス extra" href="https://kamigame.jp/biohazard4/index.html" target="_blank" rel="noopener">
         <strong>攻略TOP</strong><span>ストーリー、ボス、EXTRA攻略の入口。</span><em>神ゲー攻略で開く</em>
@@ -155,6 +167,253 @@ footer a{color:var(--pcb)}
     <p class="empty" id="link-empty">一致する項目がありません。</p>
   </section>
 
+  <section aria-labelledby="all-links-title" id="all-links">
+    <div class="sec-head">
+      <h2 id="all-links-title">全項目リンク</h2>
+      <span>99 LINKS</span>
+    </div>
+    <nav class="group-nav" aria-label="全項目リンクの分類">
+      <a href="#group-story">ストーリー攻略</a>
+      <a href="#group-boss">ボス攻略</a>
+      <a href="#group-extra">EXTRA攻略</a>
+      <a href="#group-guide">攻略ガイド</a>
+      <a href="#group-weapons">武器</a>
+      <a href="#group-items">アイテム</a>
+      <a href="#group-other">その他</a>
+    </nav>
+    <div class="link-group" id="group-story">
+      <h3>ストーリー攻略 <span>19</span></h3>
+      <div class="link-subgroup">
+        <h4>チャプター1</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 チャプター1 チャプター1-1" href="https://kamigame.jp/biohazard4/page/187588936250478003.html" target="_blank" rel="noopener">チャプター1-1</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター1 チャプター1-2" href="https://kamigame.jp/biohazard4/page/187615396419862724.html" target="_blank" rel="noopener">チャプター1-2</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター1 チャプター1-3" href="https://kamigame.jp/biohazard4/page/189632100343743034.html" target="_blank" rel="noopener">チャプター1-3</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>チャプター2</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 チャプター2 チャプター2-1" href="https://kamigame.jp/biohazard4/page/189781113244235421.html" target="_blank" rel="noopener">チャプター2-1</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター2 チャプター2-2" href="https://kamigame.jp/biohazard4/page/189926206953548665.html" target="_blank" rel="noopener">チャプター2-2</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター2 チャプター2-3" href="https://kamigame.jp/biohazard4/page/190068544770182308.html" target="_blank" rel="noopener">チャプター2-3</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>チャプター3</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 チャプター3 チャプター3-1" href="https://kamigame.jp/biohazard4/page/191668967914349326.html" target="_blank" rel="noopener">チャプター3-1</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター3 チャプター3-2" href="https://kamigame.jp/biohazard4/page/191808986935228031.html" target="_blank" rel="noopener">チャプター3-2</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター3 チャプター3-3" href="https://kamigame.jp/biohazard4/page/191954411591827915.html" target="_blank" rel="noopener">チャプター3-3</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター3 チャプター3-4" href="https://kamigame.jp/biohazard4/page/192096179771724426.html" target="_blank" rel="noopener">チャプター3-4</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>チャプター4</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 チャプター4 チャプター4-1" href="https://kamigame.jp/biohazard4/page/192674767382285868.html" target="_blank" rel="noopener">チャプター4-1</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター4 チャプター4-2" href="https://kamigame.jp/biohazard4/page/192807884273263387.html" target="_blank" rel="noopener">チャプター4-2</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター4 チャプター4-3" href="https://kamigame.jp/biohazard4/page/192827661792337810.html" target="_blank" rel="noopener">チャプター4-3</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター4 チャプター4-4" href="https://kamigame.jp/biohazard4/page/192966663375736345.html" target="_blank" rel="noopener">チャプター4-4</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>チャプター5</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 チャプター5 チャプター5-1" href="https://kamigame.jp/biohazard4/page/192965614380253994.html" target="_blank" rel="noopener">チャプター5-1</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター5 チャプター5-2" href="https://kamigame.jp/biohazard4/page/192937059625745149.html" target="_blank" rel="noopener">チャプター5-2</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター5 チャプター5-3" href="https://kamigame.jp/biohazard4/page/192826707655294086.html" target="_blank" rel="noopener">チャプター5-3</a>
+          <a class="all-link" data-search="ストーリー攻略 チャプター5 チャプター5-4" href="https://kamigame.jp/biohazard4/page/192799044005827120.html" target="_blank" rel="noopener">チャプター5-4</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>最終章</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="ストーリー攻略 最終章 ファイナルチャプター" href="https://kamigame.jp/biohazard4/page/192683494185405241.html" target="_blank" rel="noopener">ファイナルチャプター</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-boss">
+      <h3>ボス攻略 <span>9</span></h3>
+      <div class="link-subgroup">
+        <div class="all-links">
+          <a class="all-link" data-search="ボス攻略  デルラゴ" href="https://kamigame.jp/biohazard4/page/189921565167631549.html" target="_blank" rel="noopener">デルラゴ</a>
+          <a class="all-link" data-search="ボス攻略  エルヒガンテ" href="https://kamigame.jp/biohazard4/page/189933753445973878.html" target="_blank" rel="noopener">エルヒガンテ</a>
+          <a class="all-link" data-search="ボス攻略  村長（ビトレス・メンデス）" href="https://kamigame.jp/biohazard4/page/190649750364668710.html" target="_blank" rel="noopener">村長（ビトレス・メンデス）</a>
+          <a class="all-link" data-search="ボス攻略  ヴェルデューゴ" href="https://kamigame.jp/biohazard4/page/192940526671005908.html" target="_blank" rel="noopener">ヴェルデューゴ</a>
+          <a class="all-link" data-search="ボス攻略  サラザール" href="https://kamigame.jp/biohazard4/page/192965477377510472.html" target="_blank" rel="noopener">サラザール</a>
+          <a class="all-link" data-search="ボス攻略  U-3" href="https://kamigame.jp/biohazard4/page/193518169892106423.html" target="_blank" rel="noopener">U-3</a>
+          <a class="all-link" data-search="ボス攻略  クラウザー" href="https://kamigame.jp/biohazard4/page/193683750712797768.html" target="_blank" rel="noopener">クラウザー</a>
+          <a class="all-link" data-search="ボス攻略  サドラー" href="https://kamigame.jp/biohazard4/page/193124725604505845.html" target="_blank" rel="noopener">サドラー</a>
+          <a class="all-link" data-search="ボス攻略  敵一覧" href="https://kamigame.jp/biohazard4/page/188889248873634053.html" target="_blank" rel="noopener">敵一覧</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-extra">
+      <h3>EXTRA攻略 <span>17</span></h3>
+      <div class="link-subgroup">
+        <h4>マーセナリーズ</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ マーセナリーズ攻略" href="https://kamigame.jp/biohazard4/page/189933570909826558.html" target="_blank" rel="noopener">マーセナリーズ攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ステージ1（村）攻略" href="https://kamigame.jp/biohazard4/page/189933576899320231.html" target="_blank" rel="noopener">ステージ1（村）攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ステージ2（古城）攻略" href="https://kamigame.jp/biohazard4/page/190048669356056235.html" target="_blank" rel="noopener">ステージ2（古城）攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ステージ3（孤島）攻略" href="https://kamigame.jp/biohazard4/page/190071524974164894.html" target="_blank" rel="noopener">ステージ3（孤島）攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ステージ4（港）攻略" href="https://kamigame.jp/biohazard4/page/190078652237541312.html" target="_blank" rel="noopener">ステージ4（港）攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ レオン星5" href="https://kamigame.jp/biohazard4/page/190483166736162959.html" target="_blank" rel="noopener">レオン星5</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ エイダ星5" href="https://kamigame.jp/biohazard4/page/190508832504477277.html" target="_blank" rel="noopener">エイダ星5</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ クラウザー星5" href="https://kamigame.jp/biohazard4/page/190628315155947568.html" target="_blank" rel="noopener">クラウザー星5</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ハンク星5" href="https://kamigame.jp/biohazard4/page/190660478052074128.html" target="_blank" rel="noopener">ハンク星5</a>
+          <a class="all-link" data-search="EXTRA攻略 マーセナリーズ ウェスカー星5" href="https://kamigame.jp/biohazard4/page/191814134034128715.html" target="_blank" rel="noopener">ウェスカー星5</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>アナザーオーダー</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー攻略" href="https://kamigame.jp/biohazard4/page/191928310622593071.html" target="_blank" rel="noopener">アナザーオーダー攻略</a>
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー チャプター1" href="https://kamigame.jp/biohazard4/page/191928455561007967.html" target="_blank" rel="noopener">アナザーオーダー チャプター1</a>
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー チャプター2" href="https://kamigame.jp/biohazard4/page/191954422748717412.html" target="_blank" rel="noopener">アナザーオーダー チャプター2</a>
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー チャプター3" href="https://kamigame.jp/biohazard4/page/192062103517953064.html" target="_blank" rel="noopener">アナザーオーダー チャプター3</a>
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー チャプター4" href="https://kamigame.jp/biohazard4/page/192079766151538017.html" target="_blank" rel="noopener">アナザーオーダー チャプター4</a>
+          <a class="all-link" data-search="EXTRA攻略 アナザーオーダー アナザーオーダー チャプター5" href="https://kamigame.jp/biohazard4/page/192105997278424185.html" target="_blank" rel="noopener">アナザーオーダー チャプター5</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>エイダ・ザ・スパイ</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="EXTRA攻略 エイダ・ザ・スパイ エイダ・ザ・スパイ攻略" href="https://kamigame.jp/biohazard4/page/192656415221921137.html" target="_blank" rel="noopener">エイダ・ザ・スパイ攻略</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-guide">
+      <h3>攻略ガイド <span>23</span></h3>
+      <div class="link-subgroup">
+        <h4>初心者記事</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="攻略ガイド 初心者記事 セーブのやり方" href="https://kamigame.jp/biohazard4/page/187758231060279958.html" target="_blank" rel="noopener">セーブのやり方</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 武器の強化方法" href="https://kamigame.jp/biohazard4/page/188017394352935627.html" target="_blank" rel="noopener">武器の強化方法</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 武器商人でできること" href="https://kamigame.jp/biohazard4/page/187585543712830839.html" target="_blank" rel="noopener">武器商人でできること</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 射的の場所と入手アイテム" href="https://kamigame.jp/biohazard4/page/188456632169057303.html" target="_blank" rel="noopener">射的の場所と入手アイテム</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 コスチュームの入手方法" href="https://kamigame.jp/biohazard4/page/188485504080029849.html" target="_blank" rel="noopener">コスチュームの入手方法</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 難易度の違いと変更方法" href="https://kamigame.jp/biohazard4/page/188913381724413758.html" target="_blank" rel="noopener">難易度の違いと変更方法</a>
+          <a class="all-link" data-search="攻略ガイド 初心者記事 操作方法とおすすめの設定" href="https://kamigame.jp/biohazard4/page/187873017265684369.html" target="_blank" rel="noopener">操作方法とおすすめの設定</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>武器記事</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="攻略ガイド 武器記事 武器の性能早見表" href="https://kamigame.jp/biohazard4/page/188580647588130597.html" target="_blank" rel="noopener">武器の性能早見表</a>
+          <a class="all-link" data-search="攻略ガイド 武器記事 おすすめ武器一覧" href="https://kamigame.jp/biohazard4/page/187886226857023404.html" target="_blank" rel="noopener">おすすめ武器一覧</a>
+          <a class="all-link" data-search="攻略ガイド 武器記事 無限武器（無限弾）の入手方法" href="https://kamigame.jp/biohazard4/page/188456513235376409.html" target="_blank" rel="noopener">無限武器（無限弾）の入手方法</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>お役立ち情報</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 お金の効率的な稼ぎ方" href="https://kamigame.jp/biohazard4/page/187460750636269923.html" target="_blank" rel="noopener">お金の効率的な稼ぎ方</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 青コインの場所一覧" href="https://kamigame.jp/biohazard4/page/187440054547821605.html" target="_blank" rel="noopener">青コインの場所一覧</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 イエローハーブの使い道" href="https://kamigame.jp/biohazard4/page/187748634442351850.html" target="_blank" rel="noopener">イエローハーブの使い道</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 寄生体の発生を防ぐ方法" href="https://kamigame.jp/biohazard4/page/187860264887048321.html" target="_blank" rel="noopener">寄生体の発生を防ぐ方法</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 謎解きの攻略まとめ" href="https://kamigame.jp/biohazard4/page/188617058257265537.html" target="_blank" rel="noopener">謎解きの攻略まとめ</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 クリア特典まとめ" href="https://kamigame.jp/biohazard4/page/188738405461421534.html" target="_blank" rel="noopener">クリア特典まとめ</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 取り返しのつかない要素" href="https://kamigame.jp/biohazard4/page/188888921952800764.html" target="_blank" rel="noopener">取り返しのつかない要素</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 テクニックまとめ" href="https://kamigame.jp/biohazard4/page/189033423325636130.html" target="_blank" rel="noopener">テクニックまとめ</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 小ネタまとめ" href="https://kamigame.jp/biohazard4/page/189644044731683632.html" target="_blank" rel="noopener">小ネタまとめ</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 バグ技まとめ" href="https://kamigame.jp/biohazard4/page/189775467207737658.html" target="_blank" rel="noopener">バグ技まとめ</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 ハードによる違い" href="https://kamigame.jp/biohazard4/page/189903424198855457.html" target="_blank" rel="noopener">ハードによる違い</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 トロフィー一覧" href="https://kamigame.jp/biohazard4/page/189461245169030293.html" target="_blank" rel="noopener">トロフィー一覧</a>
+          <a class="all-link" data-search="攻略ガイド お役立ち情報 空耳まとめ" href="https://kamigame.jp/biohazard4/page/193088769782451582.html" target="_blank" rel="noopener">空耳まとめ</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-weapons">
+      <h3>武器 <span>22</span></h3>
+      <div class="link-subgroup">
+        <h4>ハンドガン</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 ハンドガン ハンドガン" href="https://kamigame.jp/biohazard4/page/187722207139471447.html" target="_blank" rel="noopener">ハンドガン</a>
+          <a class="all-link" data-search="武器 ハンドガン レッド9" href="https://kamigame.jp/biohazard4/page/187722206636170933.html" target="_blank" rel="noopener">レッド9</a>
+          <a class="all-link" data-search="武器 ハンドガン パニッシャー" href="https://kamigame.jp/biohazard4/page/187722206669725365.html" target="_blank" rel="noopener">パニッシャー</a>
+          <a class="all-link" data-search="武器 ハンドガン ブラックテイル" href="https://kamigame.jp/biohazard4/page/187722206569062069.html" target="_blank" rel="noopener">ブラックテイル</a>
+          <a class="all-link" data-search="武器 ハンドガン マチルダ" href="https://kamigame.jp/biohazard4/page/187722206938153435.html" target="_blank" rel="noopener">マチルダ</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>ショットガン</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 ショットガン ショットガン" href="https://kamigame.jp/biohazard4/page/187722207005262299.html" target="_blank" rel="noopener">ショットガン</a>
+          <a class="all-link" data-search="武器 ショットガン ライオットガン" href="https://kamigame.jp/biohazard4/page/187722207055593947.html" target="_blank" rel="noopener">ライオットガン</a>
+          <a class="all-link" data-search="武器 ショットガン ショットガン（セミオート）" href="https://kamigame.jp/biohazard4/page/187722206686502581.html" target="_blank" rel="noopener">ショットガン（セミオート）</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>ライフル</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 ライフル ライフル" href="https://kamigame.jp/biohazard4/page/187722207038816731.html" target="_blank" rel="noopener">ライフル</a>
+          <a class="all-link" data-search="武器 ライフル ライフル（セミオート）" href="https://kamigame.jp/biohazard4/page/187722206887821787.html" target="_blank" rel="noopener">ライフル（セミオート）</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>マシンガン</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 マシンガン マシンピストル" href="https://kamigame.jp/biohazard4/page/187722206954930651.html" target="_blank" rel="noopener">マシンピストル</a>
+          <a class="all-link" data-search="武器 マシンガン シカゴタイプライター" href="https://kamigame.jp/biohazard4/page/187722206753611445.html" target="_blank" rel="noopener">シカゴタイプライター</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>マグナム</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 マグナム マグナム" href="https://kamigame.jp/biohazard4/page/187722206552284853.html" target="_blank" rel="noopener">マグナム</a>
+          <a class="all-link" data-search="武器 マグナム キラー7" href="https://kamigame.jp/biohazard4/page/187722206602616501.html" target="_blank" rel="noopener">キラー7</a>
+          <a class="all-link" data-search="武器 マグナム ハンドキャノン" href="https://kamigame.jp/biohazard4/page/187722206854267355.html" target="_blank" rel="noopener">ハンドキャノン</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>特殊</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 特殊 マインスロアー" href="https://kamigame.jp/biohazard4/page/187722206518730421.html" target="_blank" rel="noopener">マインスロアー</a>
+          <a class="all-link" data-search="武器 特殊 ロケットランチャー" href="https://kamigame.jp/biohazard4/page/187722206904599003.html" target="_blank" rel="noopener">ロケットランチャー</a>
+          <a class="all-link" data-search="武器 特殊 ロケットランチャー（特殊弾）" href="https://kamigame.jp/biohazard4/page/187722206988485083.html" target="_blank" rel="noopener">ロケットランチャー（特殊弾）</a>
+          <a class="all-link" data-search="武器 特殊 ロケットランチャー（無限）" href="https://kamigame.jp/biohazard4/page/187722206736834229.html" target="_blank" rel="noopener">ロケットランチャー（無限）</a>
+          <a class="all-link" data-search="武器 特殊 P.R.L.412" href="https://kamigame.jp/biohazard4/page/187722206837490139.html" target="_blank" rel="noopener">P.R.L.412</a>
+          <a class="all-link" data-search="武器 特殊 ボウガン" href="https://kamigame.jp/biohazard4/page/187722206703279797.html" target="_blank" rel="noopener">ボウガン</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>一覧</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="武器 一覧 武器一覧" href="https://kamigame.jp/biohazard4/page/187724742529130203.html" target="_blank" rel="noopener">武器一覧</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-items">
+      <h3>アイテム <span>4</span></h3>
+      <div class="link-subgroup">
+        <div class="all-links">
+          <a class="all-link" data-search="アイテム  マップ一覧" href="https://kamigame.jp/biohazard4/page/188897227949795222.html" target="_blank" rel="noopener">マップ一覧</a>
+          <a class="all-link" data-search="アイテム  宝一覧" href="https://kamigame.jp/biohazard4/page/188029075573489354.html" target="_blank" rel="noopener">宝一覧</a>
+          <a class="all-link" data-search="アイテム  アイテム一覧" href="https://kamigame.jp/biohazard4/page/188031622472275846.html" target="_blank" rel="noopener">アイテム一覧</a>
+          <a class="all-link" data-search="アイテム  キーアイテム一覧" href="https://kamigame.jp/biohazard4/page/188032884488043082.html" target="_blank" rel="noopener">キーアイテム一覧</a>
+        </div>
+      </div>
+    </div>
+    <div class="link-group" id="group-other">
+      <h3>その他 <span>5</span></h3>
+      <div class="link-subgroup">
+        <div class="all-links">
+          <a class="all-link" data-search="その他  登場キャラクター一覧" href="https://kamigame.jp/biohazard4/page/188910104328857494.html" target="_blank" rel="noopener">登場キャラクター一覧</a>
+          <a class="all-link" data-search="その他  雑談掲示板" href="https://kamigame.jp/biohazard4/%E6%8E%B2%E7%A4%BA%E6%9D%BF.html" target="_blank" rel="noopener">雑談掲示板</a>
+          <a class="all-link" data-search="その他  バイオハザード4公式サイト" href="https://www.capcom.co.jp/biohazard/4/" target="_blank" rel="noopener">バイオハザード4公式サイト</a>
+          <a class="all-link" data-search="その他  バイオハザード公式Twitter" href="https://twitter.com/BIO_OFFICIAL" target="_blank" rel="noopener">バイオハザード公式Twitter</a>
+        </div>
+      </div>
+      <div class="link-subgroup">
+        <h4>関連</h4>
+        <div class="all-links">
+          <a class="all-link" data-search="その他 関連 バイオハザードRE4攻略TOP" href="https://kamigame.jp/biohazard-re4/index.html" target="_blank" rel="noopener">バイオハザードRE4攻略TOP</a>
+        </div>
+      </div>
+    </div>
+  </section>
   <section aria-labelledby="recommend-title">
     <div class="sec-head">
       <h2 id="recommend-title">おすすめ記事</h2>
@@ -223,14 +482,25 @@ footer a{color:var(--pcb)}
 (function(){
   const search = document.getElementById('link-search');
   const cards = Array.from(document.querySelectorAll('.link-card'));
+  const allLinks = Array.from(document.querySelectorAll('.all-link'));
+  const subgroups = Array.from(document.querySelectorAll('.link-subgroup'));
+  const groups = Array.from(document.querySelectorAll('.link-group'));
   const empty = document.getElementById('link-empty');
   search.addEventListener('input', function(){
     const q = search.value.trim().toLowerCase();
     let visible = 0;
-    cards.forEach(function(card){
-      const hit = !q || (card.textContent + ' ' + card.dataset.search).toLowerCase().includes(q);
-      card.style.display = hit ? '' : 'none';
+    cards.concat(allLinks).forEach(function(link){
+      const hit = !q || (link.textContent + ' ' + (link.dataset.search || '')).toLowerCase().includes(q);
+      link.style.display = hit ? '' : 'none';
       if(hit) visible++;
+    });
+    subgroups.forEach(function(group){
+      const hit = Array.from(group.querySelectorAll('.all-link')).some(function(link){ return link.style.display !== 'none'; });
+      group.style.display = hit ? '' : 'none';
+    });
+    groups.forEach(function(group){
+      const hit = Array.from(group.querySelectorAll('.all-link')).some(function(link){ return link.style.display !== 'none'; });
+      group.style.display = hit ? '' : 'none';
     });
     empty.style.display = visible ? 'none' : 'block';
   });
