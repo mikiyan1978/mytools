@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>バイオハザード4 攻略ハブ — My Wiki</title>
+<meta name="description" content="バイオハザード4の攻略リンク、青コインチェック、攻略メモをまとめた個人用ハブ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;600&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  --bg:#edf1ef;--surface:#f8faf9;--surface2:#f0f4f2;
+  --fg:#13201b;--muted:#52625b;--faint:#8a9c94;
+  --line:#c9d3ce;--line2:#dde5e1;
+  --pcb:#0d6b4d;--pcb-soft:#dff0e8;
+  --gold:#9a6f0c;--gold-soft:#f1e3b8;
+  --blue:#1d5f9e;--blue-soft:#dcebf7;
+  --font-display:"Barlow Condensed","Noto Sans JP",sans-serif;
+  --font-body:"Noto Sans JP",system-ui,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1613;--surface:#16211c;--surface2:#1c2a23;
+  --fg:#e4ede8;--muted:#9bada5;--faint:#5d726a;
+  --line:#2b3a33;--line2:#223029;
+  --pcb:#4fc79a;--pcb-soft:#173629;
+  --gold:#e0b64a;--gold-soft:#3a2f10;
+  --blue:#7db8e8;--blue-soft:#17324a;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.75;margin:0;padding-inline:16px;padding-block:0 72px}
+.wrap{max-width:900px;margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--pcb);outline-offset:3px}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px;border-bottom:1px solid var(--line);font-family:var(--font-mono);font-size:12px}
+.topbar a{text-decoration:none;color:var(--pcb);font-weight:600}
+.topbar span{color:var(--faint)}
+.hero{padding-block:44px 34px;border-bottom:3px solid var(--fg)}
+.hero h1{font-family:var(--font-display);font-weight:800;font-size:clamp(52px,12vw,112px);line-height:.88;margin:0 0 14px;letter-spacing:-.01em}
+.hero h1 span{color:var(--pcb)}
+.hero p{max-width:62ch;color:var(--muted);margin:0}
+.route{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:10px;margin-top:28px}
+.route div{border:1px solid var(--line);background:var(--surface);border-radius:5px;padding:10px 14px;text-align:center;font-weight:700}
+.route small{display:block;font-family:var(--font-mono);font-weight:400;color:var(--faint);font-size:10px;letter-spacing:.08em}
+.route b{color:var(--faint);font-weight:400}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-block:40px 16px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.sec-head h2{font-family:var(--font-display);font-weight:700;font-size:26px;line-height:1.1;margin:0}
+.sec-head span{font-family:var(--font-mono);font-size:11px;color:var(--faint);letter-spacing:.06em;white-space:nowrap}
+.search{width:100%;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--fg);font:inherit;padding:12px 14px;margin-bottom:12px}
+.search::placeholder{color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.link-card{display:block;min-height:118px;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:16px;text-decoration:none;transition:border-color .15s,background .15s}
+.link-card:hover{border-color:var(--pcb);background:var(--surface2)}
+.link-card strong{display:block;font-family:var(--font-display);font-size:24px;line-height:1.1;margin-bottom:6px}
+.link-card span{display:block;color:var(--muted);font-size:12.5px;line-height:1.55}
+.link-card em{display:block;margin-top:10px;font-family:var(--font-mono);font-style:normal;font-size:10px;color:var(--pcb);letter-spacing:.06em}
+.empty{display:none;border:1px dashed var(--line);border-radius:5px;padding:18px;color:var(--muted);background:var(--surface)}
+.recommend{display:grid;gap:2px}
+.recommend a{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:15px 18px;text-decoration:none}
+.recommend a:hover{border-color:var(--pcb)}
+.recommend strong{font-size:17px}
+.recommend span{display:block;color:var(--muted);font-size:12.5px}
+.recommend b{font-family:var(--font-mono);font-size:11px;color:var(--pcb);white-space:nowrap}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:18px}
+.coin-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.coin-head strong{font-size:18px}
+.coin-count{font-family:var(--font-mono);color:var(--blue);font-weight:600}
+.progress{height:8px;background:var(--surface2);border:1px solid var(--line2);border-radius:999px;overflow:hidden;margin-bottom:18px}
+.progress i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.coin-group{margin-top:16px}
+.coin-group h3{font-size:14px;margin:0 0 8px;color:var(--muted)}
+.coins{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.coins.eight{grid-template-columns:repeat(8,1fr)}
+.coin{appearance:none;border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:999px;aspect-ratio:1;font-family:var(--font-mono);font-weight:600;cursor:pointer}
+.coin[aria-pressed="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.note{color:var(--muted);font-size:13px;margin:16px 0 0}
+.note a{color:var(--pcb);font-weight:600}
+.actions{display:flex;justify-content:flex-end;margin-top:14px}
+button.reset{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:5px;padding:7px 12px;font:inherit;font-size:13px;cursor:pointer}
+button.reset:hover{border-color:var(--pcb);color:var(--pcb)}
+textarea{width:100%;min-height:180px;resize:vertical;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--fg);font:inherit;line-height:1.7;padding:14px}
+.saved{font-family:var(--font-mono);font-size:11px;color:var(--faint);margin-top:8px}
+footer{margin-top:52px;padding-top:14px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
+footer a{color:var(--pcb)}
+@media(max-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .link-card{min-height:108px;padding:14px}
+  .link-card strong{font-size:21px}
+  .route{gap:6px}
+  .route div{padding:8px 4px;font-size:13px}
+  .coins,.coins.eight{grid-template-columns:repeat(5,1fr)}
+  .recommend a{grid-template-columns:1fr}
+  .recommend b{white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topbar" aria-label="ページ内案内">
+    <a href="index.html">My Wikiへ戻る</a>
+    <span>BIOHAZARD 4</span>
+  </nav>
+
+  <header class="hero">
+    <h1>バイオ<br><span>ハザード4</span></h1>
+    <p>神ゲー攻略の主要ページを、プレイ中にすぐ開ける形でまとめました。青コインの進捗と攻略メモは、このブラウザ内に保存されます。</p>
+    <div class="route" aria-label="進行エリア">
+      <div><small>CHAPTER 1-2</small>村</div><b>›</b>
+      <div><small>CHAPTER 3-4</small>古城</div><b>›</b>
+      <div><small>CHAPTER 5</small>孤島</div>
+    </div>
+  </header>
+
+  <section aria-labelledby="links-title">
+    <div class="sec-head">
+      <h2 id="links-title">攻略リンク</h2>
+      <span>神ゲー攻略</span>
+    </div>
+    <input class="search" id="link-search" type="search" placeholder="項目を絞り込む（例：武器、謎解き、青コイン）" aria-label="攻略リンクを絞り込む">
+    <div class="grid" id="link-grid">
+      <a class="link-card" data-search="攻略top ストーリー チャプター ボス extra" href="https://kamigame.jp/biohazard4/index.html" target="_blank" rel="noopener">
+        <strong>攻略TOP</strong><span>ストーリー、ボス、EXTRA攻略の入口。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="青コイン 場所 農場 墓地 パニッシャー" href="https://Kamigame.jp/biohazard4/page/187440054547821605.html" target="_blank" rel="noopener">
+        <strong>青コイン</strong><span>農場と墓地にある全15枚の場所。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="クリア後 クリア特典 隠し武器 コスチューム プロフェッショナル" href="https://kamigame.jp/biohazard4/page/188738405461421534.html" target="_blank" rel="noopener">
+        <strong>クリア後</strong><span>クリア特典、隠し武器、解放条件。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="空耳 セリフ ガナード 村人 邪教徒" href="https://kamigame.jp/biohazard4/page/193088769782451582.html" target="_blank" rel="noopener">
+        <strong>空耳</strong><span>敵やイベント中のセリフの空耳まとめ。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="小ネタ イベント コスチューム" href="https://kamigame.jp/biohazard4/page/189644044731683632.html" target="_blank" rel="noopener">
+        <strong>小ネタ</strong><span>探索、イベント、コスチューム関連の小ネタ。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="バグ技 セミショバグ 壁抜け" href="https://kamigame.jp/biohazard4/page/189775467207737658.html" target="_blank" rel="noopener">
+        <strong>バグ技</strong><span>セミショバグや壁抜けなどのまとめ。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="武器性能表 武器 性能早見表 威力 連射 装弾数" href="https://kamigame.jp/biohazard4/page/188580647588130597.html" target="_blank" rel="noopener">
+        <strong>武器性能表</strong><span>最大強化時の性能を武器種ごとに比較。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="マップ 地図 チャプター アイテム" href="https://kamigame.jp/biohazard4/page/188897227949795222.html" target="_blank" rel="noopener">
+        <strong>マップ</strong><span>チャプターごとのマップ一覧。</span><em>神ゲー攻略で開く</em>
+      </a>
+      <a class="link-card" data-search="雑談 掲示板 質問 情報交換" href="https://kamigame.jp/biohazard4/%E6%8E%B2%E7%A4%BA%E6%9D%BF.html" target="_blank" rel="noopener">
+        <strong>雑談</strong><span>攻略の質問や情報交換用の掲示板。</span><em>神ゲー攻略で開く</em>
+      </a>
+    </div>
+    <p class="empty" id="link-empty">一致する項目がありません。</p>
+  </section>
+
+  <section aria-labelledby="recommend-title">
+    <div class="sec-head">
+      <h2 id="recommend-title">おすすめ記事</h2>
+      <span>4 ARTICLES</span>
+    </div>
+    <div class="recommend">
+      <a href="https://kamigame.jp/biohazard4/page/188580647588130597.html" target="_blank" rel="noopener">
+        <span><strong>武器の性能早見表</strong><span>強化や買い替えを決める前に性能を比較。</span></span><b>武器</b>
+      </a>
+      <a href="https://kamigame.jp/biohazard4/page/189033423325636130.html" target="_blank" rel="noopener">
+        <span><strong>テクニックまとめ</strong><span>戦闘と基本操作のテクニック。</span></span><b>戦闘</b>
+      </a>
+      <a href="https://kamigame.jp/biohazard4/page/188617058257265537.html" target="_blank" rel="noopener">
+        <span><strong>謎解きの攻略まとめ</strong><span>チャプターごとの謎解きをまとめて確認。</span></span><b>謎解き</b>
+      </a>
+      <a href="https://kamigame.jp/biohazard4/page/193088769782451582.html" target="_blank" rel="noopener">
+        <span><strong>空耳まとめ</strong><span>聞き覚えのあるセリフの場所を確認。</span></span><b>小ネタ</b>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="coin-title">
+    <div class="sec-head">
+      <h2 id="coin-title">青コインチェック</h2>
+      <span>全15枚</span>
+    </div>
+    <div class="panel">
+      <div class="coin-head">
+        <strong>破壊済み</strong>
+        <span class="coin-count" id="coin-count">0 / 15</span>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="coin-progress"></i></div>
+
+      <div class="coin-group">
+        <h3>農場（1〜7）</h3>
+        <div class="coins" data-coin-group="farm"></div>
+      </div>
+      <div class="coin-group">
+        <h3>墓地（8〜15）</h3>
+        <div class="coins eight" data-coin-group="cemetery"></div>
+      </div>
+
+      <p class="note">10枚でパニッシャー、15枚すべて壊してから交換すると威力が1段階強化された状態になります。場所は<a href="https://Kamigame.jp/biohazard4/page/187440054547821605.html" target="_blank" rel="noopener">青コインの場所一覧</a>で確認してください。</p>
+      <div class="actions">
+        <button class="reset" id="coin-reset" type="button">チェックをリセット</button>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="memo-title">
+    <div class="sec-head">
+      <h2 id="memo-title">攻略メモ</h2>
+      <span>自動保存</span>
+    </div>
+    <textarea id="memo" placeholder="現在のチャプター、残した宝、次に買う武器などをメモ"></textarea>
+    <div class="saved" id="memo-saved">このブラウザ内に保存されます。</div>
+  </section>
+
+  <footer>
+    攻略リンク先：<a href="https://kamigame.jp/biohazard4/index.html" target="_blank" rel="noopener">神ゲー攻略「バイオ4（バイオハザード4）攻略Wiki」</a><br>
+    このページは個人用のリンク集と進捗メモです。
+  </footer>
+</div>
+
+<script>
+(function(){
+  const search = document.getElementById('link-search');
+  const cards = Array.from(document.querySelectorAll('.link-card'));
+  const empty = document.getElementById('link-empty');
+  search.addEventListener('input', function(){
+    const q = search.value.trim().toLowerCase();
+    let visible = 0;
+    cards.forEach(function(card){
+      const hit = !q || (card.textContent + ' ' + card.dataset.search).toLowerCase().includes(q);
+      card.style.display = hit ? '' : 'none';
+      if(hit) visible++;
+    });
+    empty.style.display = visible ? 'none' : 'block';
+  });
+
+  const coinKey = 'biohazard4-blue-coins';
+  let checked = [];
+  try { checked = JSON.parse(localStorage.getItem(coinKey) || '[]'); } catch(e) { checked = []; }
+  if(!Array.isArray(checked)) checked = [];
+  const checkedSet = new Set(checked.filter(function(n){ return Number.isInteger(n) && n >= 1 && n <= 15; }));
+  const count = document.getElementById('coin-count');
+  const progress = document.getElementById('coin-progress');
+
+  function saveCoins(){
+    localStorage.setItem(coinKey, JSON.stringify(Array.from(checkedSet).sort(function(a,b){ return a-b; })));
+    count.textContent = checkedSet.size + ' / 15';
+    progress.style.width = (checkedSet.size / 15 * 100) + '%';
+    document.querySelectorAll('.coin').forEach(function(button){
+      button.setAttribute('aria-pressed', checkedSet.has(Number(button.dataset.coin)) ? 'true' : 'false');
+    });
+  }
+
+  function addCoins(selector, start, end){
+    const box = document.querySelector(selector);
+    for(let n = start; n <= end; n++){
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'coin';
+      button.dataset.coin = String(n);
+      button.textContent = String(n);
+      button.setAttribute('aria-label', '青コイン' + n + 'を破壊済みにする');
+      button.setAttribute('aria-pressed', 'false');
+      button.addEventListener('click', function(){
+        if(checkedSet.has(n)) checkedSet.delete(n); else checkedSet.add(n);
+        saveCoins();
+      });
+      box.appendChild(button);
+    }
+  }
+  addCoins('[data-coin-group="farm"]', 1, 7);
+  addCoins('[data-coin-group="cemetery"]', 8, 15);
+  document.getElementById('coin-reset').addEventListener('click', function(){
+    checkedSet.clear();
+    saveCoins();
+  });
+  saveCoins();
+
+  const memoKey = 'biohazard4-memo';
+  const memo = document.getElementById('memo');
+  const saved = document.getElementById('memo-saved');
+  memo.value = localStorage.getItem(memoKey) || '';
+  memo.addEventListener('input', function(){
+    localStorage.setItem(memoKey, memo.value);
+    saved.textContent = '保存しました。このブラウザ内に保存されます。';
+  });
+})();
+</script>
+</body>
+</html>
