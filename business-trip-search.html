@@ -643,7 +643,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-0943';
+        var PAGE_VERSION = '20261207-0949';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -735,6 +735,8 @@
         function stationQ(name) { return name ? (name.slice(-1) === '駅' ? name : name + '駅') : ''; }
 
         var testMode = false;
+        var suppressSave = false;
+        var localSavedAt = '';
         var scheduleText = '';
 
         var STORAGE_KEY = 'businessTripSearch.v1';
@@ -755,6 +757,8 @@
               var e = document.getElementById(id);
               if (e) data[id] = e.value;
             });
+            data._savedAt = new Date().toISOString();
+            localSavedAt = data._savedAt;
             localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
           } catch (e) {}
         }
@@ -763,6 +767,7 @@
             var raw = localStorage.getItem(STORAGE_KEY);
             if (!raw) return;
             var data = JSON.parse(raw);
+            localSavedAt = typeof data._savedAt === 'string' ? data._savedAt : '';
             FIELD_IDS.forEach(function (id) {
               var e = document.getElementById(id);
               if (e && typeof data[id] === 'string') e.value = data[id];
@@ -785,7 +790,6 @@
           document.getElementById('tableCard').classList.toggle('hidden', !has);
           document.getElementById('requestCard').classList.toggle('hidden', !has);
           document.getElementById('scheduleEmpty').classList.toggle('hidden', has);
-          if (!testMode) saveState();
           if (!has) return;
 
           var prev = addDays(work, -1), next = addDays(work, 1);
@@ -1067,16 +1071,16 @@
         });
 
         [workDateEl, addrEl].forEach(function (el) {
-          el.addEventListener('input', function () { testMode = false; render(); });
-          el.addEventListener('change', function () { testMode = false; render(); });
+          el.addEventListener('input', function () { testMode = false; render(); saveState(); });
+          el.addEventListener('change', function () { testMode = false; render(); saveState(); });
         });
         [hotelBudgetEl, carBudgetEl, pickupTimeEl, returnTimeEl].forEach(function (el) {
-          el.addEventListener('input', render);
-          el.addEventListener('change', render);
+          el.addEventListener('input', function () { render(); if (!testMode) saveState(); });
+          el.addEventListener('change', function () { render(); if (!testMode) saveState(); });
         });
         Array.prototype.forEach.call(document.querySelectorAll('.train-input, .decided-input'), function (el) {
-          el.addEventListener('input', render);
-          el.addEventListener('change', render);
+          el.addEventListener('input', function () { render(); if (!testMode) saveState(); });
+          el.addEventListener('change', function () { render(); if (!testMode) saveState(); });
         });
 
         document.getElementById('copyScheduleBtn').addEventListener('click', function () {
@@ -1181,10 +1185,38 @@
           } catch (e) { return false; }
         }
 
+        function loadRemoteData() {
+          if (typeof fetch !== 'function' || !/^https?:$/.test(location.protocol)) return;
+          if (testMode || location.hash.indexOf('#import=') === 0) return;
+          fetch('business-trip-data.json?_=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (data) {
+              if (!data || testMode) return;
+              var fields = data.fields || data;
+              if (!fields.workDate) return;
+              var updatedAt = typeof data.updatedAt === 'string' ? data.updatedAt : '';
+              var localWork = document.getElementById('workDate').value;
+              if (localWork && localSavedAt && updatedAt && updatedAt <= localSavedAt) return;
+              FIELD_IDS.forEach(function (id) {
+                var e = document.getElementById(id);
+                if (e) e.value = typeof fields[id] === 'string' ? fields[id] : (e.value || '');
+                if (e && typeof fields[id] !== 'string' && ['hotelBudget','carBudget','pickupTime','returnTime'].indexOf(id) === -1) e.value = '';
+              });
+              var notice = document.getElementById('testNotice');
+              notice.innerHTML = '<b>最新データを表示中：</b>マイツールに書き込まれた予定です' +
+                (updatedAt ? '（更新：' + esc(updatedAt.replace('T', ' ').slice(0, 16)) + '）' : '') + '。';
+              notice.classList.add('show');
+              suppressSave = true;
+              render();
+              suppressSave = false;
+            })
+            .catch(function () {});
+        }
+
         window.addEventListener('pageshow', function (e) {
           if (!e.persisted) return;
           checkForUpdate();
-          if (!testMode) { loadState(); render(); }
+          if (!testMode) { loadState(); render(); loadRemoteData(); }
         });
 
         loadState();
@@ -1194,6 +1226,7 @@
           fillTest();
         } else {
           render();
+          loadRemoteData();
         }
       })();
     </script>
