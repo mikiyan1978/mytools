@@ -61,6 +61,20 @@ function copyReq(){var t=$('req');t.select();if(navigator.clipboard)navigator.cl
  $('copyBtn').textContent='コピーしました';setTimeout(function(){$('copyBtn').textContent='依頼文をコピー'},1600)}
 
 
+
+var _sjisMap=null;
+function sjisEncode(str){
+ if(!_sjisMap){_sjisMap={};var dec=new TextDecoder('shift_jis');
+  for(var b1=0x81;b1<=0xFC;b1++){if(b1>0x9F&&b1<0xE0)continue;
+   for(var b2=0x40;b2<=0xFC;b2++){if(b2===0x7F)continue;
+    var ch=dec.decode(new Uint8Array([b1,b2]));
+    if(ch.length===1&&ch!=='�'&&!(ch in _sjisMap))_sjisMap[ch]=[b1,b2];}}}
+ var out='';
+ for(var i=0;i<str.length;i++){var c=str[i],code=str.charCodeAt(i);
+  if(code<128){out+=encodeURIComponent(c);}
+  else if(_sjisMap[c]){out+='%'+_sjisMap[c][0].toString(16).toUpperCase()+'%'+_sjisMap[c][1].toString(16).toUpperCase();}
+  else{out+=encodeURIComponent(c);}}
+ return out;}
 function update(){
  var d=parseDate($('workDate').value), addr=$('siteAddress').value.trim();
  if(!d){$('dates').innerHTML='工事当日を入れてください';return}
@@ -70,7 +84,7 @@ function update(){
  $('linkGoogle').href='https://www.google.com/search?q='+encodeURIComponent((addr||'')+' ホテル 喫煙 朝食 駐車場');
  var kw=(addr.match(/^.*?[市区町村]/)||[addr])[0];
  $('linkJalan').href='https://www.jalan.net/uw/uwp2011/uww2011init.do?actionId=G&activeSort=1&adultNum=1&keyword='+
-  encodeURIComponent(kw)+'&maxPrice=10000&minPrice=0&roomCount=1&rootCd=7701&screenId=UWW2011&stayCount=2&stayDay='+
+  sjisEncode(kw)+'&maxPrice=10000&minPrice=0&roomCount=1&rootCd=7701&screenId=UWW2011&stayCount=2&stayDay='+
   prev.getDate()+'&stayMonth='+(prev.getMonth()+1)+'&stayYear='+prev.getFullYear();
  $('req').value='出張のホテルを実検索して、候補を候補表形式で比べてください。\n現場住所：'+(addr||'（未入力）')+
   '\n工事当日：'+fmt(d)+'\n宿泊：'+fmt(prev)+'〜'+fmt(next)+'（2泊）、1名1部屋\n条件：喫煙、朝食必要、駐車場必要、予算総額¥20,000\n到着駅・ホテル・現場・レンタカー返却まで含めて負担が一番少ない組み合わせを優先してください。予約はまだしないでください。';
