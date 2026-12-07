@@ -214,6 +214,9 @@
       .ov-main { font-size: 17px; font-weight: 900; line-height: 1.45; overflow-wrap: anywhere; }
       .ov-sub { font-size: 13.5px; color: var(--ink2); margin-top: 3px; overflow-wrap: anywhere; }
 
+
+      .ov-when { font-size: 17px; font-weight: 900; margin-top: 6px; font-variant-numeric: tabular-nums; }
+      .ov-detail { font-size: 13.5px; font-weight: 700; color: var(--ink2); margin-top: 8px; line-height: 1.6; overflow-wrap: anywhere; }
       .tr-head { font-size: 13px; font-weight: 900; color: var(--petrol); margin: 10px 0 4px; }
       .tr-leg { display: flex; gap: 10px; padding: 10px 0; border-top: 1px dashed var(--line); }
       .tr-leg:first-of-type { border-top: none; }
@@ -683,7 +686,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0333';
+        var PAGE_VERSION = '20261208-0337';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -906,9 +909,10 @@
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">ホテル</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
-            '<div class="ov-sub">' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '・2泊／喫煙・朝食・駐車場' +
-            (hotelAddress ? '<br>' + esc(hotelAddress) : '') +
-            (hotelReservation ? '<br>予約番号：' + esc(hotelReservation) : '') + '</div>' +
+            '<div class="ov-when">' + fmtShort(prev) + ' 〜 ' + fmtShort(next) + '（2泊）</div>' +
+            '<div class="tr-chips"><span class="tr-chip">喫煙</span><span class="tr-chip">朝食</span><span class="tr-chip">駐車場</span></div>' +
+            (hotelAddress ? '<div class="ov-detail">住所：' + esc(hotelAddress) + '</div>' : '') +
+            (hotelReservation ? '<div class="ov-detail">予約番号：' + esc(hotelReservation) + '</div>' : '') +
             '<div class="map-btns">' +
             (hotelQ ? mapBtn('ホテルを地図で開く', mapSearch(hotelQ)) : '') +
             (carQ && hotelQ ? mapBtn('レンタカー→ホテル', mapDir(carQ, hotelQ)) : '') +
@@ -917,9 +921,11 @@
             '</div></div>';
           ov += '<div class="ov-card"><div class="ov-label">レンタカー</div>' +
             '<div class="ov-main">' + esc(carShop || '店舗未入力') + '</div>' +
-            '<div class="ov-sub">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + ' 〜 返却 ' + fmtShort(next) + ' ' + esc(ret) + '／ヤリス' +
-            (carAddress ? '<br>' + esc(carAddress) : '') +
-            (carReservation ? '<br>予約番号：' + esc(carReservation) : '') + '</div>' +
+            '<div class="ov-when">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + '</div>' +
+            '<div class="ov-when">返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
+            '<div class="tr-chips"><span class="tr-chip seat">ヤリス</span></div>' +
+            (carAddress ? '<div class="ov-detail">住所：' + esc(carAddress) + '</div>' : '') +
+            (carReservation ? '<div class="ov-detail">予約番号：' + esc(carReservation) + '</div>' : '') +
             '<div class="map-btns">' +
             (carQ ? mapBtn('店舗を地図で開く', mapSearch(carQ)) : '') +
             (arrivalStation && carQ ? mapBtn('到着駅→店舗', mapDir(arrivalStation, carQ, 'walking')) : '') +
