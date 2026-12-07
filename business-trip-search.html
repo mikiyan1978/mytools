@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1023';
+        var PAGE_VERSION = '20261207-1026';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -755,10 +755,7 @@
           var t = /^([0-9]{1,2}):([0-9]{2})$/.test(time || '') ? time.split(':') : ['9', '00'];
           var hh = ('0' + t[0]).slice(-2), mm = ('0' + t[1]).slice(-2);
           return 'https://transit.yahoo.co.jp/transit_app/androidToBrowser.php?from=' + encodeURIComponent(from) +
-            '&to=' + encodeURIComponent(to) +
-            '&y=' + date.getFullYear() + '&m=' + (date.getMonth() + 1) + '&d=' + date.getDate() +
-            '&hh=' + hh + '&m1=' + mm.charAt(0) + '&m2=' + mm.charAt(1) +
-            '&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1';
+            '&to=' + encodeURIComponent(to);
         }
         function yahooTransitAppUrl(webUrl) {
           return webUrl;
