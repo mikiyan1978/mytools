@@ -664,7 +664,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261207-1013';
+        var PAGE_VERSION = '20261207-1019';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -748,7 +748,7 @@
             '&destination=' + encodeURIComponent(dest) + '&travelmode=' + (mode || 'driving');
         }
         function mapBtn(label, href) {
-          var target = href.indexOf('intent:') === 0 ? '' : ' target="_blank" rel="noopener"';
+          var target = href.indexOf('https://transit.yahoo.co.jp/') === 0 ? '' : ' target="_blank" rel="noopener"';
           return '<a class="map-btn" href="' + href + '"' + target + '>' + esc(label) + ' ↗</a>';
         }
         function yahooTransitUrl(from, to, date, time) {
@@ -761,10 +761,7 @@
             '&type=1&ticket=ic&expkind=1&userpass=1&ws=3&s=0&al=1&shin=1&ex=1&hb=1&lb=1&sr=1';
         }
         function yahooTransitAppUrl(webUrl) {
-          if (!/Android/i.test(navigator.userAgent || '')) return webUrl;
-          return 'intent://' + webUrl.replace(/^https:\/\//, '') +
-            '#Intent;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;scheme=https;package=jp.co.yahoo.android.apps.transit' +
-            ';S.browser_fallback_url=' + encodeURIComponent(webUrl) + ';end';
+          return webUrl;
         }
         function cleanPlace(name) {
           return String(name || '').replace(/（[^）]*）/g, '').replace(/\([^)]*\)/g, '').replace(/\s+/g, ' ').trim();
