@@ -117,13 +117,16 @@ function load(){
 var cur=document.querySelectorAll('details.day');
 if(cur.length){openDays=[];cur.forEach(function(d){if(d.open)openDays.push(d.dataset.day);});}
 var btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='更新中…';
-fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
+fetch('https://api.github.com/repos/mikiyan1978/mytools/contents/playback-data.json?ref=main&_='+Date.now(),
+{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
 .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+.catch(function(){return fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
+.then(function(res){if(!res.ok)throw new Error(res.status);return res.json();});})
 .then(function(data){render(data);})
 .catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';})
 .finally(function(){btn.disabled=false;btn.textContent='↻ 更新';});}
 document.getElementById('q').addEventListener('input',function(){apply(true);});
 document.getElementById('refresh').onclick=load;
 load();
-setInterval(load,30000);
+setInterval(load,10000);
 </script></body></html>
