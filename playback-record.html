@@ -57,8 +57,8 @@ background:linear-gradient(90deg,#facc15,#fb923c);color:#431407;font-weight:800;
 <main><details class="rank" id="rankBox" hidden><summary>🏆 よく再生した曲 TOP10</summary><ol id="rank"></ol></details>
 <div id="list"></div><p class="none" id="none" hidden>該当なし</p></main>
 <script>
-var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff6b35','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#facc15'};
-var records=[],svc='';
+var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff6b35','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#facc15','Netflix':'#e50914','Prime Video':'#00a8e1','Disney+':'#2f6bff','Hulu':'#1ce783','U-NEXT':'#f5f5f5','ABEMA':'#00c853','TVer':'#7c4dff','ニコニコ動画':'#9e9e9e','Twitch':'#a970ff','SoundCloud':'#ff5500','Deezer':'#a238ff','TIDAL':'#e0e0e0','Qobuz':'#3b82f6','AWA':'#ff2e88','レコチョク':'#ff6f00','mora':'#00bfa5','OTOTOY':'#ff4081','KKBOX':'#00e5ff','Rakuten Music':'#bf0000','dヒッツ':'#ff1744','dアニメストア':'#ff9100','Crunchyroll':'#f47521','bilibili':'#fb7299','TikTok':'#69c9d0','Instagram':'#e1306c','Audible':'#f8991c','radiko':'#00a0e9','DAZN':'#f7f7f7','WOWOW':'#ffd600','Lemino':'#ff5a00','FOD':'#e60012','Podcast':'#b388ff'};
+var records=[],svc='',openDays=null;
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function apply(){var q=document.getElementById('q').value.toLowerCase(),n=0;
 document.querySelectorAll('.card').forEach(function(c){var ok=(!svc||c.dataset.s===svc)&&(!q||c.dataset.q.indexOf(q)>=0);
@@ -103,11 +103,14 @@ var days={},order=[];
 records.forEach(function(r){var day=(r.dt||'').slice(0,10)||'日付不明';
 if(!days[day]){days[day]=[];order.push(day);}days[day].push(r);});
 document.getElementById('list').innerHTML=order.map(function(day,i){
-return '<details class="day"'+(i===0?' open':'')+'><summary>'+esc(dayLabel(day))
+var isOpen=openDays?openDays.indexOf(day)>=0:i===0;
+return '<details class="day" data-day="'+day+'"'+(isOpen?' open':'')+'><summary>'+esc(dayLabel(day))
 +'<span class="badge">'+days[day].length+'件</span></summary><div class="day-body">'
 +days[day].map(cardHtml).join('')+'</div></details>';}).join('');
 apply();}
 function load(){
+var cur=document.querySelectorAll('details.day');
+if(cur.length){openDays=[];cur.forEach(function(d){if(d.open)openDays.push(d.dataset.day);});}
 var btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='更新中…';
 fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
 .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
