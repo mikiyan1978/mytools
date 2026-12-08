@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>音楽・動画再生記録</title>
+<style>
+body{margin:0;background:#0f1115;color:#e8eaed;font-family:system-ui,sans-serif}
+header{position:sticky;top:0;background:#0f1115ee;padding:14px 16px 10px;backdrop-filter:blur(6px);z-index:2}
+h1{font-size:20px;margin:0 0 4px}.sub{color:#9aa0a6;font-size:12px;margin-bottom:10px}
+input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#1a1d23;color:#e8eaed;font-size:15px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{border:1px solid #333;background:#1a1d23;color:#e8eaed;border-radius:999px;padding:6px 12px;font-size:13px}
+.chip.on{background:#e8eaed;color:#0f1115;font-weight:700}
+main{padding:6px 16px 40px;max-width:760px;margin:auto}
+.card{background:#1a1d23;border-radius:14px;padding:12px 14px;margin:10px 0}
+.meta{display:flex;gap:10px;align-items:center;font-size:12px;color:#9aa0a6;flex-wrap:wrap}
+.svc{color:#0f1115;font-weight:700;border-radius:6px;padding:2px 8px}
+.meta a{color:#8ab4f8;text-decoration:none;margin-left:auto}
+h2{font-size:16px;margin:8px 0 2px;overflow-wrap:anywhere}
+.artist{margin:0;color:#bdc1c6;overflow-wrap:anywhere}.album{color:#80868b}
+details{background:#1a1d23;border-radius:14px;padding:12px 14px;margin:10px 0}
+summary{font-weight:700}ol{margin:10px 0 0;padding-left:22px}
+li{margin:6px 0}li small{color:#9aa0a6;margin-left:8px}li b{float:right}
+.none{color:#9aa0a6;text-align:center;padding:30px}
+#tokenBox{background:#1a1d23;border-radius:14px;padding:14px;margin:14px 16px}
+#tokenBox button{margin-top:10px;padding:10px 16px;border-radius:10px;border:0;background:#e8eaed;color:#0f1115;font-weight:700}
+</style></head><body>
+<header><h1>音楽・動画再生記録</h1>
+<div class="sub" id="sub">読み込み中…</div>
+<input id="q" type="search" placeholder="タイトル・アーティストで検索">
+<div class="chips" id="chips"></div></header>
+<div id="tokenBox" hidden>
+<p>非公開データの読み込みキーが必要です。出張ページと同じキーで大丈夫です。</p>
+<input id="token" type="password" placeholder="キーを貼り付け">
+<button id="saveToken">保存して読み込む</button>
+</div>
+<main><details id="rankBox" hidden><summary>よく再生した曲 TOP10</summary><ol id="rank"></ol></details>
+<div id="list"></div><p class="none" id="none" hidden>該当なし</p></main>
+<script>
+var TOKEN_KEY='businessTripToken.v1';
+var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff4e45','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#9aa0a6'};
+var records=[],svc='';
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function apply(){var q=document.getElementById('q').value.toLowerCase(),n=0;
+document.querySelectorAll('.card').forEach(function(c){var ok=(!svc||c.dataset.s===svc)&&(!q||c.dataset.q.indexOf(q)>=0);
+c.style.display=ok?'':'none';if(ok)n++;});
+document.getElementById('none').hidden=n>0||records.length===0;}
+function render(data){
+records=data.records||[];
+document.getElementById('sub').textContent='全'+records.length+'件・新しい順・更新 '+(data.updated||'');
+var counts={};records.forEach(function(r){counts[r.service]=(counts[r.service]||0)+1;});
+var chips='<button class="chip on" data-s="">すべて '+records.length+'</button>';
+Object.keys(counts).forEach(function(s){chips+='<button class="chip" data-s="'+esc(s)+'">'+esc(s)+' '+counts[s]+'</button>';});
+document.getElementById('chips').innerHTML=chips;
+document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){svc=b.dataset.s;
+document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});apply();};});
+var top={};records.forEach(function(r){var k=r.title+'\n'+r.artist;top[k]=(top[k]||0)+1;});
+var rank=Object.keys(top).sort(function(a,b){return top[b]-top[a];}).slice(0,10);
+document.getElementById('rank').innerHTML=rank.map(function(k){var p=k.split('\n');
+return '<li><span>'+esc(p[0])+'</span><small>'+esc(p[1])+'</small><b>'+top[k]+'回</b></li>';}).join('');
+document.getElementById('rankBox').hidden=rank.length===0;
+document.getElementById('list').innerHTML=records.map(function(r){
+var d=r.duration||0;
+return '<article class="card" data-s="'+esc(r.service)+'" data-q="'+esc((r.title+' '+r.artist+' '+r.album).toLowerCase())+'">'
++'<div class="meta"><span class="svc" style="background:'+(COLORS[r.service]||'#9aa0a6')+'">'+esc(r.service)+'</span>'
++'<time>'+esc(r.dt)+'</time><span>'+Math.floor(d/60)+':'+String(d%60).padStart(2,'0')+'</span>'
++(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">開く ↗</a>':'')+'</div>'
++'<h2>'+esc(r.title)+'</h2><p class="artist">'+esc(r.artist)
++(r.album?' <span class="album">'+esc(r.album)+'</span>':'')+'</p></article>';}).join('');
+apply();}
+function load(){
+var token='';try{token=localStorage.getItem(TOKEN_KEY)||'';}catch(e){}
+if(!token){document.getElementById('tokenBox').hidden=false;
+document.getElementById('sub').textContent='キー未設定';return;}
+fetch('https://api.github.com/repos/mikiyan1978/business-trip-data/contents/playback-data.json?ref=main&_='+Date.now(),
+{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
+.then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
+.then(function(data){document.getElementById('tokenBox').hidden=true;render(data);})
+.catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';
+document.getElementById('tokenBox').hidden=false;});}
+document.getElementById('q').addEventListener('input',apply);
+document.getElementById('saveToken').onclick=function(){
+try{localStorage.setItem(TOKEN_KEY,document.getElementById('token').value.trim());}catch(e){}
+load();};
+load();
+</script></body></html>
