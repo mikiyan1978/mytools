@@ -21,22 +21,17 @@ details{background:#1a1d23;border-radius:14px;padding:12px 14px;margin:10px 0}
 summary{font-weight:700}ol{margin:10px 0 0;padding-left:22px}
 li{margin:6px 0}li small{color:#9aa0a6;margin-left:8px}li b{float:right}
 .none{color:#9aa0a6;text-align:center;padding:30px}
-#tokenBox{background:#1a1d23;border-radius:14px;padding:14px;margin:14px 16px}
-#tokenBox button{margin-top:10px;padding:10px 16px;border-radius:10px;border:0;background:#e8eaed;color:#0f1115;font-weight:700}
+#refresh{position:absolute;top:14px;right:16px;padding:8px 14px;border-radius:999px;border:0;background:#e8eaed;color:#0f1115;font-weight:700;font-size:14px}
+#refresh:disabled{opacity:.5}
 </style></head><body>
 <header><h1>音楽・動画再生記録</h1>
 <div class="sub" id="sub">読み込み中…</div>
+<button id="refresh">↻ 更新</button>
 <input id="q" type="search" placeholder="タイトル・アーティストで検索">
 <div class="chips" id="chips"></div></header>
-<div id="tokenBox" hidden>
-<p>非公開データの読み込みキーが必要です。出張ページと同じキーで大丈夫です。</p>
-<input id="token" type="password" placeholder="キーを貼り付け">
-<button id="saveToken">保存して読み込む</button>
-</div>
 <main><details id="rankBox" hidden><summary>よく再生した曲 TOP10</summary><ol id="rank"></ol></details>
 <div id="list"></div><p class="none" id="none" hidden>該当なし</p></main>
 <script>
-var TOKEN_KEY='businessTripToken.v1';
 var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff4e45','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#9aa0a6'};
 var records=[],svc='';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -68,18 +63,13 @@ return '<article class="card" data-s="'+esc(r.service)+'" data-q="'+esc((r.title
 +(r.album?' <span class="album">'+esc(r.album)+'</span>':'')+'</p></article>';}).join('');
 apply();}
 function load(){
-var token='';try{token=localStorage.getItem(TOKEN_KEY)||'';}catch(e){}
-if(!token){document.getElementById('tokenBox').hidden=false;
-document.getElementById('sub').textContent='キー未設定';return;}
-fetch('https://api.github.com/repos/mikiyan1978/business-trip-data/contents/playback-data.json?ref=main&_='+Date.now(),
-{headers:{'Authorization':'Bearer '+token,'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
+var btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='更新中…';
+fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
 .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
-.then(function(data){document.getElementById('tokenBox').hidden=true;render(data);})
-.catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';
-document.getElementById('tokenBox').hidden=false;});}
+.then(function(data){render(data);})
+.catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';})
+.finally(function(){btn.disabled=false;btn.textContent='↻ 更新';});}
 document.getElementById('q').addEventListener('input',apply);
-document.getElementById('saveToken').onclick=function(){
-try{localStorage.setItem(TOKEN_KEY,document.getElementById('token').value.trim());}catch(e){}
-load();};
+document.getElementById('refresh').onclick=load;
 load();
 </script></body></html>
