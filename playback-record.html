@@ -125,4 +125,5 @@ fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
 document.getElementById('q').addEventListener('input',function(){apply(true);});
 document.getElementById('refresh').onclick=load;
 load();
+setInterval(load,30000);
 </script></body></html>
