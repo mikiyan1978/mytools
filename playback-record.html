@@ -122,7 +122,18 @@ fetch('https://api.github.com/repos/mikiyan1978/mytools/contents/playback-data.j
 .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();})
 .catch(function(){return fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
 .then(function(res){if(!res.ok)throw new Error(res.status);return res.json();});})
-.then(function(data){render(data);})
+.then(function(data){
+return fetch('https://api.github.com/repos/mikiyan1978/mytools/contents/playback-live.json?ref=main&_='+Date.now(),
+{headers:{'Accept':'application/vnd.github.raw+json'},cache:'no-store'})
+.then(function(r){return r.ok?r.json():null;}).catch(function(){return null;})
+.then(function(live){
+if(live&&live.records){var seen={};
+data.records.forEach(function(r){seen[r.dt+'|'+r.title+'|'+r.artist]=1;});
+live.records.forEach(function(r){var k=r.dt+'|'+r.title+'|'+r.artist;
+if(!seen[k]){data.records.push(r);seen[k]=1;}});
+data.records.sort(function(a,b){return a.dt<b.dt?1:-1;});
+if(live.updated>data.updated)data.updated=live.updated;}
+render(data);});})
 .catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';})
 .finally(function(){btn.disabled=false;btn.textContent='↻ 更新';});}
 document.getElementById('q').addEventListener('input',function(){apply(true);});
