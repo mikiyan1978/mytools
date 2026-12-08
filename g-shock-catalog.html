@@ -36,7 +36,13 @@
       .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
 
       /* ---------- hero ---------- */
-      .hero{padding:28px 0 8px}
+      .hero{padding:20px 0 4px}
+      @media (max-width:640px){
+        .hero{padding:14px 0 2px}
+        .hero p.lead{font-size:13.5px;line-height:1.55}
+        .hero .meta{margin-top:6px;font-size:12px}
+        .owned{margin:12px 0 2px}
+      }
       .hero h1{font-size:clamp(26px,6vw,40px);line-height:1.25;margin:0 0 6px;font-weight:900}
       .hero h1 .en{display:block;font-family:"Oswald",sans-serif;font-weight:700;
         font-size:clamp(13px,3vw,16px);letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
@@ -60,11 +66,10 @@
       .owned dl div{display:flex;gap:6px}
       .owned dt{color:var(--muted)}
       .owned dd{margin:0;font-weight:700}
-      @media (max-width:560px){ .owned .body{padding:12px 14px} }
+      @media (max-width:560px){ .owned{grid-template-columns:96px 1fr} .owned .body{padding:10px 12px} .owned p{font-size:12.5px;line-height:1.55} .owned dl{font-size:12px;margin-top:6px} .owned h2{font-size:17px} }
 
       /* ---------- controls ---------- */
-      .controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
-        backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:14px;border-bottom:1px solid var(--line)}
+      .controls{position:static;padding:10px 0 8px;margin-top:10px;border-bottom:1px solid var(--line)}
       .searchrow{display:flex;gap:8px}
       .searchrow input[type="search"]{flex:1;min-width:0;padding:10px 14px;border-radius:12px;
         border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px}
@@ -72,6 +77,25 @@
       .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
         padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:2.75rem}
       .btn:active{transform:translateY(1px)}
+      .filter-toggle{display:inline-flex;align-items:center;gap:7px;white-space:nowrap;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+      .filter-toggle .chev{font-size:12px;line-height:1;transition:transform .18s ease}
+      .filter-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+      .filter-badge{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+        padding:0 5px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:800;line-height:1}
+      .filter-badge[hidden]{display:none !important}
+      .countrow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+      .countrow .count{margin:0}
+      .btn-text{min-height:2.25rem;padding:6px 10px;border-radius:999px;font-size:12.5px;background:transparent}
+      .btn-text[hidden]{display:none !important}
+      .active-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+      .active-summary[hidden]{display:none !important}
+      .active-summary .as-lbl{font-size:11.5px;color:var(--muted);font-weight:700}
+      .as-pill{font-size:11.5px;font-weight:700;border-radius:999px;padding:3px 9px;background:var(--accent-soft);color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+      .filter-panel{margin-top:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 12px 12px}
+      .filter-panel[hidden]{display:none !important}
+      .panel-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+      .panel-actions .btn{flex:1 1 140px}
+      .btn-primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
       .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
       .chips .lbl{font-size:12px;color:var(--muted);font-weight:700;align-self:center;margin-right:2px}
       .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
@@ -86,7 +110,7 @@
       .count b{color:var(--ink);font-size:15px}
 
       /* ---------- grid & cards ---------- */
-      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:14px 0 8px}
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:10px 0 8px}
       @media (max-width:380px){ .grid{grid-template-columns:1fr} }
       .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
         box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px}
@@ -168,44 +192,54 @@
       <div class="controls" role="search">
         <div class="searchrow">
           <input type="search" id="q" placeholder="型番・キーワードで検索（例：5600、電波、チタン）" aria-label="型番・キーワードで検索" />
-          <button class="btn" id="reset" type="button">リセット</button>
+          <button class="btn filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filterPanel"><span>絞り込み</span><span class="filter-badge" id="filterBadge" hidden>0</span><span class="chev" aria-hidden="true">▾</span></button>
         </div>
-        <div class="chips" id="seriesChips" aria-label="シリーズで絞り込み"></div>
-        <div class="chips" id="featChips" aria-label="機能で絞り込み"></div>
-        <div class="chips">
-          <span class="lbl">その他</span>
-          <button class="chip red" id="ownChip" type="button" aria-pressed="false">★ 所有モデルのみ</button>
-          <button class="chip red" id="smallChip" type="button" aria-pressed="false">小さめ目安のみ（横幅45mm以下）</button>
+        <div class="countrow">
+          <p class="count" id="count" aria-live="polite"></p>
+          <button class="btn btn-text" id="reset" type="button" hidden>リセット</button>
         </div>
-        <div class="selrow">
-          <label>サイズ（横幅）
-            <select id="sizeSel">
-              <option value="">すべて</option>
-              <option value="s">小さめ：45mm以下</option>
-              <option value="m">中くらい：45mm超〜50mm以下</option>
-              <option value="l">大きめ：50mm超</option>
-            </select>
-          </label>
-          <label>価格帯
-            <select id="priceSel">
-              <option value="">すべて</option>
-              <option value="p1">〜 ¥20,000</option>
-              <option value="p2">¥20,001 〜 ¥50,000</option>
-              <option value="p3">¥50,001 〜 ¥100,000</option>
-              <option value="p4">¥100,001 〜</option>
-            </select>
-          </label>
-          <label>並び替え
-            <select id="sortSel">
-              <option value="rec">おすすめ順</option>
-              <option value="plo">価格が安い順</option>
-              <option value="phi">価格が高い順</option>
-              <option value="w">横幅が小さい順</option>
-              <option value="g">軽い順</option>
-            </select>
-          </label>
+        <div class="active-summary" id="activeSummary" hidden></div>
+        <div class="filter-panel" id="filterPanel" hidden>
+          <div class="chips" id="seriesChips" aria-label="シリーズで絞り込み"></div>
+          <div class="chips" id="featChips" aria-label="機能で絞り込み"></div>
+          <div class="chips">
+            <span class="lbl">その他</span>
+            <button class="chip red" id="ownChip" type="button" aria-pressed="false">★ 所有モデルのみ</button>
+            <button class="chip red" id="smallChip" type="button" aria-pressed="false">小さめ目安のみ（横幅45mm以下）</button>
+          </div>
+          <div class="selrow">
+            <label>サイズ（横幅）
+              <select id="sizeSel">
+                <option value="">すべて</option>
+                <option value="s">小さめ：45mm以下</option>
+                <option value="m">中くらい：45mm超〜50mm以下</option>
+                <option value="l">大きめ：50mm超</option>
+              </select>
+            </label>
+            <label>価格帯
+              <select id="priceSel">
+                <option value="">すべて</option>
+                <option value="p1">〜 ¥20,000</option>
+                <option value="p2">¥20,001 〜 ¥50,000</option>
+                <option value="p3">¥50,001 〜 ¥100,000</option>
+                <option value="p4">¥100,001 〜</option>
+              </select>
+            </label>
+            <label>並び替え
+              <select id="sortSel">
+                <option value="rec">おすすめ順</option>
+                <option value="plo">価格が安い順</option>
+                <option value="phi">価格が高い順</option>
+                <option value="w">横幅が小さい順</option>
+                <option value="g">軽い順</option>
+              </select>
+            </label>
+          </div>
+          <div class="panel-actions">
+            <button class="btn" id="reset2" type="button">条件をすべてクリア</button>
+            <button class="btn btn-primary" id="closePanel" type="button">閉じて結果を見る</button>
+          </div>
         </div>
-        <p class="count" id="count" aria-live="polite"></p>
       </div>
 
       <main>
@@ -483,6 +517,58 @@
         "</article>";
       }
 
+      var filterToggle = document.getElementById("filterToggle");
+      var filterPanel = document.getElementById("filterPanel");
+      var filterBadge = document.getElementById("filterBadge");
+      var activeSummary = document.getElementById("activeSummary");
+      var resetBtn = document.getElementById("reset");
+
+      function selectLabel(id){
+        var sel = document.getElementById(id);
+        if (!sel || sel.selectedIndex < 0) return "";
+        return sel.options[sel.selectedIndex].textContent;
+      }
+
+      function activeInfo(){
+        var pills = [];
+        var panelCount = 0;
+        if (state.q) pills.push("検索：「" + state.q + "」");
+        if (state.group){
+          for (var i = 0; i < GROUPS.length; i++){ if (GROUPS[i].key === state.group) pills.push(GROUPS[i].label); }
+          panelCount++;
+        }
+        FEATURES.forEach(function(f){
+          if (state.feats[f.key]){ pills.push(f.label); panelCount++; }
+        });
+        if (state.ownOnly){ pills.push("★ 所有モデルのみ"); panelCount++; }
+        if (state.smallOnly){ pills.push("小さめ目安のみ"); panelCount++; }
+        if (state.size){ pills.push("サイズ：" + selectLabel("sizeSel")); panelCount++; }
+        if (state.price){ pills.push("価格帯：" + selectLabel("priceSel")); panelCount++; }
+        if (state.sort && state.sort !== "rec"){ pills.push("並び替え：" + selectLabel("sortSel")); panelCount++; }
+        return { pills: pills, panelCount: panelCount };
+      }
+
+      function updateFilterUI(){
+        var info = activeInfo();
+        if (info.panelCount > 0){
+          filterBadge.hidden = false;
+          filterBadge.textContent = String(info.panelCount);
+        } else {
+          filterBadge.hidden = true;
+        }
+        var hasAny = info.pills.length > 0;
+        resetBtn.hidden = !hasAny;
+        if (hasAny){
+          activeSummary.hidden = false;
+          var html = '<span class="as-lbl">適用中：</span>';
+          info.pills.forEach(function(p){ html += '<span class="as-pill">' + esc(p) + "</span>"; });
+          activeSummary.innerHTML = html;
+        } else {
+          activeSummary.hidden = true;
+          activeSummary.innerHTML = "";
+        }
+      }
+
       function render(){
         var list = MODELS.filter(matches);
         if (state.sort === "plo") list.sort(function(a,b){ return a.price - b.price; });
@@ -492,7 +578,21 @@
         grid.innerHTML = list.map(cardHTML).join("");
         emptyEl.hidden = list.length > 0;
         countEl.innerHTML = "<b>" + list.length + "</b> 件表示中（全 " + MODELS.length + " モデル）";
+        updateFilterUI();
       }
+
+      function setPanel(open){
+        filterPanel.hidden = !open;
+        filterToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      }
+      filterToggle.addEventListener("click", function(){
+        setPanel(filterPanel.hidden);
+      });
+      document.getElementById("closePanel").addEventListener("click", function(){
+        setPanel(false);
+        var c = document.getElementById("count");
+        if (c && c.scrollIntoView) c.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      });
 
       document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); render(); });
       document.getElementById("sizeSel").addEventListener("change", function(e){ state.size = e.target.value; render(); });
@@ -510,7 +610,7 @@
         smallChip.setAttribute("aria-pressed", state.smallOnly ? "true" : "false");
         render();
       });
-      document.getElementById("reset").addEventListener("click", function(){
+      function doReset(){
         state = { q:"", group:"", feats:{}, ownOnly:false, smallOnly:false, size:"", price:"", sort:"rec" };
         document.getElementById("q").value = "";
         document.getElementById("sizeSel").value = "";
@@ -523,7 +623,9 @@
         var first = document.querySelector("#seriesChips .chip");
         if (first) first.setAttribute("aria-pressed", "true");
         render();
-      });
+      }
+      resetBtn.addEventListener("click", doReset);
+      document.getElementById("reset2").addEventListener("click", doReset);
 
       buildChips();
       render();
