@@ -60,14 +60,14 @@ background:linear-gradient(90deg,#facc15,#fb923c);color:#431407;font-weight:800;
 var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff6b35','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#facc15','Netflix':'#e50914','Prime Video':'#00a8e1','Disney+':'#2f6bff','Hulu':'#1ce783','U-NEXT':'#f5f5f5','ABEMA':'#00c853','TVer':'#7c4dff','ニコニコ動画':'#9e9e9e','Twitch':'#a970ff','SoundCloud':'#ff5500','Deezer':'#a238ff','TIDAL':'#e0e0e0','Qobuz':'#3b82f6','AWA':'#ff2e88','レコチョク':'#ff6f00','mora':'#00bfa5','OTOTOY':'#ff4081','KKBOX':'#00e5ff','Rakuten Music':'#bf0000','dヒッツ':'#ff1744','dアニメストア':'#ff9100','Crunchyroll':'#f47521','bilibili':'#fb7299','TikTok':'#69c9d0','Instagram':'#e1306c','Audible':'#f8991c','radiko':'#00a0e9','DAZN':'#f7f7f7','WOWOW':'#ffd600','Lemino':'#ff5a00','FOD':'#e60012','Podcast':'#b388ff'};
 var records=[],svc='',openDays=null;
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function apply(){var q=document.getElementById('q').value.toLowerCase(),n=0;
+function apply(forceOpen){var q=document.getElementById('q').value.toLowerCase(),n=0;
 document.querySelectorAll('.card').forEach(function(c){var ok=(!svc||c.dataset.s===svc)&&(!q||c.dataset.q.indexOf(q)>=0);
 c.style.display=ok?'':'none';if(ok)n++;});
 document.querySelectorAll('details.day').forEach(function(d){
 var visible=0;d.querySelectorAll('.card').forEach(function(c){if(c.style.display!=='none')visible++;});
 d.style.display=visible?'':'none';
 var b=d.querySelector('.badge');if(b)b.textContent=visible+'件';
-if(q||svc)d.open=visible>0;});
+if(forceOpen&&(q||svc))d.open=visible>0;});
 document.getElementById('none').hidden=n>0||records.length===0;}
 function dayLabel(dateStr){
 var today=new Date(),fmt=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
@@ -93,7 +93,7 @@ var chips='<button class="chip on" data-s="">すべて '+records.length+'</butto
 Object.keys(counts).forEach(function(s){chips+='<button class="chip" data-s="'+esc(s)+'" style="border-color:'+(COLORS[s]||'#fff')+'">'+esc(s)+' '+counts[s]+'</button>';});
 document.getElementById('chips').innerHTML=chips;
 document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){svc=b.dataset.s;
-document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});apply();};});
+document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});apply(true);};});
 var top={};records.forEach(function(r){var k=r.title+'\n'+r.artist;top[k]=(top[k]||0)+1;});
 var rank=Object.keys(top).sort(function(a,b){return top[b]-top[a];}).slice(0,10);
 document.getElementById('rank').innerHTML=rank.map(function(k){var p=k.split('\n');
@@ -117,7 +117,7 @@ fetch('playback-data.json?_='+Date.now(),{cache:'no-store'})
 .then(function(data){render(data);})
 .catch(function(e){document.getElementById('sub').textContent='読み込み失敗（'+e.message+'）';})
 .finally(function(){btn.disabled=false;btn.textContent='↻ 更新';});}
-document.getElementById('q').addEventListener('input',apply);
+document.getElementById('q').addEventListener('input',function(){apply(true);});
 document.getElementById('refresh').onclick=load;
 load();
 </script></body></html>
