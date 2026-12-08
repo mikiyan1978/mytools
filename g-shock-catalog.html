@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>G-SHOCK現行モデルカタログ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+    </style>
+    <style>
+      :root{
+        --bg:#f3f3f1; --surface:#ffffff; --surface2:#ececea; --ink:#16171a; --muted:#5d6066;
+        --line:#dcdcd8; --accent:#d8000f; --accent-soft:#fdecec; --gold:#9a6b12; --gold-soft:#faf0d7;
+        --face:#232428; --face2:#3a3b40; --shadow:0 1px 2px rgba(20,20,25,.06),0 8px 24px rgba(20,20,25,.07);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0f1013; --surface:#191a1e; --surface2:#222329; --ink:#f2f2ef; --muted:#a3a6ad;
+          --line:#2e2f36; --accent:#ff3524; --accent-soft:#3a1512; --gold:#e3b34c; --gold-soft:#33290f;
+          --face:#26272c; --face2:#3d3e45; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Noto Sans JP",-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+        font-size:15px;line-height:1.65}
+      .oswald{font-family:"Oswald","Noto Sans JP",sans-serif;letter-spacing:.02em}
+      a{color:var(--accent)}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+
+      /* ---------- hero ---------- */
+      .hero{padding:28px 0 8px}
+      .hero h1{font-size:clamp(26px,6vw,40px);line-height:1.25;margin:0 0 6px;font-weight:900}
+      .hero h1 .en{display:block;font-family:"Oswald",sans-serif;font-weight:700;
+        font-size:clamp(13px,3vw,16px);letter-spacing:.28em;color:var(--accent);margin-bottom:8px}
+      .hero p.lead{margin:0;color:var(--muted);max-width:44em}
+      .hero .meta{margin-top:10px;font-size:12.5px;color:var(--muted)}
+      .hero .meta b{color:var(--ink)}
+
+      /* ---------- owned spotlight ---------- */
+      .owned{margin:20px 0 4px;background:var(--surface);border:1px solid var(--line);
+        border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
+        display:block}
+      .owned figure{margin:0;min-height:100%}
+      .owned img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;display:block;aspect-ratio:3/4}
+      .owned .body{padding:16px 18px}
+      .owned .flag{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;
+        font-weight:700;font-size:12px;border-radius:999px;padding:3px 10px}
+      .owned h2{margin:8px 0 2px;font-size:20px}
+      .owned h2 .code{font-family:"Oswald",sans-serif;font-weight:600}
+      .owned p{margin:6px 0;color:var(--muted);font-size:13.5px}
+      .owned dl{display:flex;flex-wrap:wrap;gap:6px 18px;margin:10px 0 0;font-size:13px}
+      .owned dl div{display:flex;gap:6px}
+      .owned dt{color:var(--muted)}
+      .owned dd{margin:0;font-weight:700}
+      @media (max-width:560px){ .owned .body{padding:12px 14px} }
+
+      /* ---------- controls ---------- */
+      .controls{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
+        backdrop-filter:blur(8px);padding:14px 0 10px;margin-top:14px;border-bottom:1px solid var(--line)}
+      .searchrow{display:flex;gap:8px}
+      .searchrow input[type="search"]{flex:1;min-width:0;padding:10px 14px;border-radius:12px;
+        border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px}
+      .searchrow input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:1px}
+      .btn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;
+        padding:8px 14px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:2.75rem}
+      .btn:active{transform:translateY(1px)}
+      .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .chips .lbl{font-size:12px;color:var(--muted);font-weight:700;align-self:center;margin-right:2px}
+      .chip{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;
+        padding:7px 13px;font-size:13px;font-weight:500;cursor:pointer;min-height:2.5rem}
+      .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
+      .chip.red[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+      .selrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+      .selrow label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--muted);font-weight:700;flex:1 1 150px}
+      .selrow select{padding:9px 10px;border-radius:10px;border:1px solid var(--line);
+        background:var(--surface);color:var(--ink);font-size:14px;min-height:2.75rem}
+      .count{margin:12px 2px 0;font-size:13px;color:var(--muted)}
+      .count b{color:var(--ink);font-size:15px}
+
+      /* ---------- grid & cards ---------- */
+      .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;padding:14px 0 8px}
+      @media (max-width:380px){ .grid{grid-template-columns:1fr} }
+      .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px}
+      .card.is-owned{border:2px solid var(--accent)}
+      .card .top{display:flex;gap:14px;align-items:flex-start}
+      .face{flex:0 0 74px;width:74px;height:88px;position:relative;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+      .face::before,.face::after{content:"";position:absolute;left:50%;transform:translateX(-50%);
+        width:44px;height:12px;background:var(--face2);border-radius:3px}
+      .face::before{top:0}.face::after{bottom:0}
+      .face .case{width:66px;height:62px;background:linear-gradient(145deg,var(--face2),var(--face));
+        display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5f5f2;
+        box-shadow:inset 0 0 0 2px rgba(255,255,255,.08)}
+      .face.sq .case{border-radius:10px}
+      .face.oct .case{clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
+      .face.round .case{border-radius:50%}
+      .face .fam{font-family:"Oswald",sans-serif;font-weight:700;font-size:17px;line-height:1}
+      .face .tm{font-family:"Oswald",sans-serif;font-size:10.5px;color:#ffb3ab;letter-spacing:.14em}
+      .card .head{min-width:0;flex:1}
+      .card .series{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.06em}
+      .card h3{margin:2px 0 0;font-family:"Oswald",sans-serif;font-weight:600;
+        font-size:21px;line-height:1.2;word-break:break-all}
+      .badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+      .badge{font-size:11px;font-weight:700;border-radius:999px;padding:2.5px 9px;line-height:1.5}
+      .badge.own{background:var(--accent);color:#fff}
+      .badge.small{background:var(--gold-soft);color:var(--gold);border:1px solid color-mix(in srgb,var(--gold) 45%,transparent)}
+      .badge.new{background:var(--accent-soft);color:var(--accent)}
+      .price{font-family:"Oswald",sans-serif;font-weight:700;font-size:24px;line-height:1.1}
+      .price small{font-family:"Noto Sans JP",sans-serif;font-size:11.5px;color:var(--muted);font-weight:500;margin-left:4px}
+      .specs{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;background:var(--surface2);
+        border-radius:12px;padding:10px 12px;font-size:12.5px}
+      .specs div span{display:block;color:var(--muted);font-size:11px;font-weight:700}
+      .specs div b{font-weight:700}
+      .specs .wide{grid-column:1/-1}
+      .tags{display:flex;flex-wrap:wrap;gap:6px}
+      .tag{font-size:11.5px;background:var(--surface2);border:1px solid var(--line);
+        border-radius:999px;padding:2.5px 9px;color:var(--ink)}
+      .desc{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+      .official{margin-top:2px;display:inline-flex;align-items:center;gap:6px;font-weight:700;
+        font-size:13.5px;text-decoration:none;padding:8px 2px;min-height:2.5rem}
+      .official:hover{text-decoration:underline}
+      .empty{padding:36px 10px;text-align:center;color:var(--muted)}
+
+      /* ---------- guide & footer ---------- */
+      .guide{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+      .guide h2{margin:0 0 8px;font-size:17px}
+      .guide p,.guide li{font-size:13.5px;color:var(--muted)}
+      .guide ul{margin:6px 0;padding-left:1.2em}
+      footer{padding:8px 0 34px;color:var(--muted);font-size:12.5px}
+      footer h2{font-size:14px;color:var(--ink);margin:14px 0 6px}
+      footer ul{margin:4px 0;padding-left:1.2em}
+      footer a{word-break:break-all}
+      .note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <h1><span class="en">G-SHOCK CURRENT LINEUP</span>G-SHOCK 現行モデルカタログ</h1>
+        <p class="lead">日本で販売中のG-SHOCKから、主要シリーズの代表モデルを集めたカタログです。全カラーバリエーション・限定・海外モデルまでの完全網羅ではなく、今買える主力どころを幅広く載せています。価格はカシオ公式オンラインストア価格（税込）です。</p>
+        <p class="meta">収録 <b>25モデル</b> ／ 情報確認日：<b>2026年12月8日</b> ／ 価格・ラインナップは変わることがあります。購入前に公式ページで最新情報をご確認ください。</p>
+      </header>
+
+      <section class="owned" aria-label="所有モデル">
+        
+        <div class="body">
+          <span class="flag">★ 所有モデル</span>
+          <h2><span class="code">GA-B010-1A1JF</span></h2>
+          <p>ソーラー発電だけで歩数計とBluetoothを動かすビッグケース。黒の反転液晶モデル。タフソーラー＋歩数計の組み合わせはこのシリーズならではです。</p>
+          <dl>
+            <div><dt>価格</dt><dd>¥27,500（税込）</dd></div>
+            <div><dt>ケース</dt><dd>52.3 × 49.3 × 15.2 mm</dd></div>
+            <div><dt>質量</dt><dd>57 g</dd></div>
+            <div><dt>手首の目安</dt><dd>装着可能 145〜215 mm</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <div class="controls" role="search">
+        <div class="searchrow">
+          <input type="search" id="q" placeholder="型番・キーワードで検索（例：5600、電波、チタン）" aria-label="型番・キーワードで検索" />
+          <button class="btn" id="reset" type="button">リセット</button>
+        </div>
+        <div class="chips" id="seriesChips" aria-label="シリーズで絞り込み"></div>
+        <div class="chips" id="featChips" aria-label="機能で絞り込み"></div>
+        <div class="chips">
+          <span class="lbl">その他</span>
+          <button class="chip red" id="ownChip" type="button" aria-pressed="false">★ 所有モデルのみ</button>
+          <button class="chip red" id="smallChip" type="button" aria-pressed="false">小さめ目安のみ（横幅45mm以下）</button>
+        </div>
+        <div class="selrow">
+          <label>サイズ（横幅）
+            <select id="sizeSel">
+              <option value="">すべて</option>
+              <option value="s">小さめ：45mm以下</option>
+              <option value="m">中くらい：45mm超〜50mm以下</option>
+              <option value="l">大きめ：50mm超</option>
+            </select>
+          </label>
+          <label>価格帯
+            <select id="priceSel">
+              <option value="">すべて</option>
+              <option value="p1">〜 ¥20,000</option>
+              <option value="p2">¥20,001 〜 ¥50,000</option>
+              <option value="p3">¥50,001 〜 ¥100,000</option>
+              <option value="p4">¥100,001 〜</option>
+            </select>
+          </label>
+          <label>並び替え
+            <select id="sortSel">
+              <option value="rec">おすすめ順</option>
+              <option value="plo">価格が安い順</option>
+              <option value="phi">価格が高い順</option>
+              <option value="w">横幅が小さい順</option>
+              <option value="g">軽い順</option>
+            </select>
+          </label>
+        </div>
+        <p class="count" id="count" aria-live="polite"></p>
+      </div>
+
+      <main>
+        <div class="grid" id="grid"></div>
+        <p class="empty" id="empty" hidden>条件に合うモデルがありません。絞り込みをゆるめてみてください。</p>
+      </main>
+
+      <section class="guide">
+        <h2>サイズの見方（手首 約16cm の目安）</h2>
+        <p>このカタログでは、ケースの<strong>横幅45mm以下</strong>のモデルに「小さめ目安」バッジを付けています。手首まわり約16cmの人が着けたとき、はみ出し感が少なく収まりやすい範囲です。</p>
+        <ul>
+          <li>横幅だけでなく<strong>厚さ</strong>も装着感を左右します。袖口に引っかけたくないなら厚さ13mm以下が目安です。</li>
+          <li>質量は樹脂モデルで40〜60g台、フルメタルで160〜170g台が中心。重さの感じ方はバンド素材でも変わります。</li>
+          <li>所有モデルのGA-B010-1A1JFは横幅49.3mmと大きめですが、57gと軽いため着け心地は見た目より軽やかです。</li>
+        </ul>
+      </section>
+
+      <footer>
+        <div class="note">
+          <strong>このカタログについて</strong><br />
+          日本国内で現行販売中の主要シリーズから代表的な25モデルを収録しています。全カラーバリエーション、限定モデル、海外専売モデルは含みません。価格は2026年12月8日にカシオ公式サイト（casio.com）で確認したオンラインストア価格（税込）で、価格改定や生産完了により変わることがあります。ケースサイズ・質量は公式仕様に基づきます。最終確認は各モデルの公式ページでお願いします。
+        </div>
+        <h2>出典</h2>
+        <ul>
+          <li>カシオ公式サイト G-SHOCK 各製品ページ（価格・仕様の確認元）— 各カードの「公式ページ」リンク先</li>
+          <li><a href="https://www.casio.com/jp/watches/gshock/products/type/2100/" target="_blank" rel="noopener">カシオ公式「G-SHOCK 2100シリーズ」製品比較ページ</a>（2100系のサイズ・質量）</li>
+          <li>カシオ計算機 ニュースリリース（MASTER OF G 各モデルの発売時仕様）</li>
+        </ul>
+        <p>G-SHOCK、タフソーラー、MASTER OF G、MT-G、MR-G、G-SQUAD、G-STEEL、FROGMAN、MUDMASTER、MUDMAN、RANGEMAN、GRAVITYMASTER はカシオ計算機株式会社の商標です。このページは個人用の非公式カタログです。</p>
+      </footer>
+    </div>
+
+    <script>
+      var MODELS = [
+        { id:"DW-5600UE-1JF", group:"origin", series:"5600 SERIES", fam:"5600", form:"sq",
+          price:14300, size:"48.9 × 42.8 × 13.4", w:42.8, weight:52, display:"デジタル", drive:"電池式（約5年）",
+          tags:["電池式・約5年","LEDライト","20気圧防水"], f:{},
+          desc:"初代のDNAを受け継ぐスクエアの基本モデル。電池式で価格も手頃な、G-SHOCKの入口に最適な定番。",
+          url:"https://www.casio.com/jp/watches/gshock/product.DW-5600UE-1/" },
+        { id:"G-5600UE-1JF", group:"origin", series:"5600 SERIES", fam:"5600", form:"sq",
+          price:18700, size:"46.7 × 43.2 × 12.7", w:43.2, weight:51, display:"デジタル", drive:"タフソーラー",
+          tags:["タフソーラー","LEDライト","20気圧防水"], f:{solar:1},
+          desc:"5600のシルエットそのままにタフソーラーを載せたスクエア。電池交換の手間なく毎日使える。",
+          url:"https://www.casio.com/jp/watches/gshock/product.G-5600UE-1/" },
+        { id:"GW-M5610U-1JF", group:"origin", series:"5600 SERIES", fam:"5600", form:"sq",
+          price:24200, size:"46.7 × 43.2 × 12.7", w:43.2, weight:52, display:"デジタル", drive:"電波ソーラー",
+          tags:["タフソーラー","電波受信","LEDライト"], f:{solar:1, radio:1},
+          desc:"電波ソーラーで時刻合わせは自動。軽く薄く、実用性で選ぶなら筆頭のスクエア。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GW-M5610U-1/" },
+        { id:"GW-5000U-1JF", group:"origin", series:"5000 SERIES", fam:"5000", form:"sq",
+          price:46200, size:"48.9 × 42.8 × 13.5", w:42.8, weight:74, display:"デジタル", drive:"電波ソーラー",
+          tags:["タフソーラー","電波受信","スクリューバック","DLC処理","日本製"], f:{solar:1, radio:1},
+          desc:"メタルケース＋スクリューバックで初代を再現した上質スクエア。柔らかいウレタンバンドで着け心地も上々。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GW-5000U-1/" },
+        { id:"GMW-B5000D-1JF", group:"origin", series:"FULL METAL 5000", fam:"5000", form:"sq",
+          price:84700, size:"49.3 × 43.2 × 13.0", w:43.2, weight:167, display:"デジタル", drive:"電波ソーラー",
+          tags:["フルメタル","タフソーラー","電波受信","Bluetooth"], f:{solar:1, radio:1, bt:1, metal:1},
+          desc:"スクエアをステンレスでフルメタル化した人気モデル。STN液晶で視認性も高く、ずっしりした質感が魅力。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GMW-B5000D-1/" },
+        { id:"MRG-B5000D-1JR", group:"mrg", series:"MR-G B5000", fam:"MR-G", form:"sq",
+          price:429000, size:"49.4 × 43.2 × 12.9", w:43.2, weight:114, display:"デジタル", drive:"電波ソーラー",
+          tags:["チタン","タフソーラー","電波受信","Bluetooth","サファイアガラス"], f:{solar:1, radio:1, bt:1, metal:1},
+          desc:"初代をチタンとコバリオンで仕上げたMR-Gのスクエア。25分割パーツの研磨が生む輝きは別格。",
+          url:"https://www.casio.com/jp/watches/gshock/product.MRG-B5000D-1/" },
+        { id:"GA-2100-1A1JF", group:"s2100", series:"2100 SERIES", fam:"2100", form:"oct",
+          price:17600, size:"48.5 × 45.4 × 11.8", w:45.4, weight:51, display:"アナデジ", drive:"電池式（約3年）",
+          tags:["電池式・約3年","カーボンコアガード","薄さ11.8mm"], f:{},
+          desc:"八角形ベゼルの薄型アナデジ。カーボンコアガード構造で51gと軽く、世界中で愛される定番。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GA-2100-1A1/" },
+        { id:"GA-B2100-1A1JF", group:"s2100", series:"2100 SERIES", fam:"2100", form:"oct",
+          price:24750, size:"48.5 × 45.4 × 11.9", w:45.4, weight:52, display:"アナデジ", drive:"タフソーラー",
+          tags:["タフソーラー","Bluetooth","カーボンコアガード"], f:{solar:1, bt:1},
+          desc:"GA-2100にタフソーラーとBluetoothを足した機能充実版。スマホ連携で時刻合わせも自動。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GA-B2100-1A1/" },
+        { id:"GMA-S2100-1AJF", group:"s2100", series:"2100 SERIES ミッドサイズ", fam:"2100", form:"oct",
+          price:17600, size:"46.2 × 42.9 × 11.2", w:42.9, weight:41, display:"アナデジ", drive:"電池式（約3年）",
+          tags:["電池式・約3年","41gの軽さ","薄さ11.2mm"], f:{},
+          desc:"GA-2100をひと回り小さくしたミッドサイズ。41gの軽さで、手首の細い人にも合わせやすい。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GMA-S2100-1A/" },
+        { id:"GM-2100-1AJF", group:"s2100", series:"2100 METAL COVERED", fam:"2100", form:"oct",
+          price:30250, size:"49.3 × 44.4 × 11.8", w:44.4, weight:72, display:"アナデジ", drive:"電池式（約3年）",
+          tags:["メタルベゼル","電池式・約3年","薄さ11.8mm"], f:{metal:1},
+          desc:"GA-2100にステンレスベゼルを被せたメタルカバード。薄さはそのままに質感が一段上がる。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GM-2100-1A/" },
+        { id:"GMC-B2100D-1AJF", group:"s2100", series:"FULL METAL 2100", fam:"2100", form:"oct",
+          price:104500, size:"51.3 × 46.3 × 12.4", w:46.3, weight:171, display:"フルアナログ", drive:"タフソーラー",
+          tags:["フルメタル","フルアナログ","クロノグラフ","タフソーラー","Bluetooth"], f:{solar:1, bt:1, metal:1},
+          desc:"2100初のフルアナログ・クロノグラフをフルメタルで仕上げた1本。針だけの潔い表情が特徴。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GMC-B2100D-1A/" },
+        { id:"MRG-B2100D-1AJR", group:"mrg", series:"MR-G B2100", fam:"MR-G", form:"oct",
+          price:572000, size:"49.5 × 44.4 × 13.6", w:44.4, weight:122, display:"フルアナログ", drive:"電波ソーラー",
+          tags:["チタン＋コバリオン","タフソーラー","電波受信","Bluetooth","サファイアガラス"], f:{solar:1, radio:1, bt:1, metal:1},
+          desc:"日本の「木組」に着想を得た立体ダイアルのMR-G。チタン外装で122gと、見た目より軽い。",
+          url:"https://www.casio.com/jp/watches/gshock/product.MRG-B2100D-1A/" },
+        { id:"GA-110-1BJF", group:"anadigi", series:"110 SERIES", fam:"110", form:"round",
+          price:20350, size:"55.0 × 51.2 × 16.9", w:51.2, weight:72, display:"アナデジ", drive:"電池式（約2年）",
+          tags:["電池式・約2年","1/1000秒計測","耐磁性能"], f:{},
+          desc:"歯車状パーツを重ねたビッグフェイス。アナデジ販売世界No.1を記録したロングセラー。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GA-110-1B/" },
+        { id:"GA-B010-1A1JF", group:"anadigi", series:"GA-B010 SERIES", fam:"B010", form:"round",
+          price:27500, size:"52.3 × 49.3 × 15.2", w:49.3, weight:57, display:"アナデジ", drive:"タフソーラー",
+          tags:["タフソーラー","Bluetooth","歩数計","反転液晶","バイオマスプラスチック"], f:{solar:1, bt:1, health:1},
+          owned:true,
+          desc:"ソーラーだけで歩数計とBluetoothを回すビッグケース。ライフログが取れる、日常使いに強い1本。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GA-B010-1A1/" },
+        { id:"GST-B600-1AJF", group:"gsteel", series:"G-STEEL GST-B600", fam:"STEEL", form:"round",
+          price:49500, size:"41.4 × 42.3 × 11.4", w:42.3, weight:60, display:"アナデジ", drive:"タフソーラー",
+          tags:["タフソーラー","Bluetooth","G-STEEL最薄11.4mm"], f:{solar:1, bt:1, metal:1},
+          desc:"G-STEEL最小・最薄のコンパクトモデル。横幅42.3mmで、シャツの袖にも収まりやすい。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GST-B600-1A/" },
+        { id:"GST-B1000D-1AJF", group:"gsteel", series:"G-STEEL GST-B1000", fam:"STEEL", form:"oct", isNew:true,
+          price:66000, size:"46.9 × 44.2 × 11.6", w:44.2, weight:118, display:"フルアナログ", drive:"タフソーラー",
+          tags:["フルアナログ","タフソーラー","Bluetooth","メタルバンド"], f:{solar:1, bt:1, metal:1},
+          desc:"ロゴを排したミニマルなフルアナログG-STEEL。2025年11月発売の新シリーズで、薄さ11.6mm。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GST-B1000D-1A/" },
+        { id:"GW-9500-1JF", group:"master", series:"MASTER OF G MUDMAN", fam:"MUD", form:"round",
+          price:60500, size:"56.7 × 52.7 × 14.8", w:52.7, weight:81, display:"デジタル", drive:"電波ソーラー",
+          tags:["トリプルセンサー","タフソーラー","電波受信","防塵・防泥","二層液晶"], f:{solar:1, radio:1, sensor:1},
+          desc:"防塵・防泥構造＋トリプルセンサーの陸モデル。二層液晶で方位表示が見やすい。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GW-9500-1/" },
+        { id:"GPR-H1000-1JR", group:"master", series:"MASTER OF G RANGEMAN", fam:"RANGE", form:"round",
+          price:71500, size:"60.6 × 53.2 × 20.3", w:53.2, weight:92, display:"デジタル", drive:"充電式（USB＋ソーラー）",
+          tags:["GPS","心拍計測","6センサー","Bluetooth","USB充電"], f:{bt:1, sensor:1, health:1},
+          desc:"GPSと光学式心拍センサーを積んだレンジマン。山でもランでも活動記録を残せる多機能機。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GPR-H1000-1/" },
+        { id:"GWG-B1000-1AJF", group:"master", series:"MASTER OF G MUDMASTER", fam:"MUD", form:"round",
+          price:132000, size:"58.7 × 52.1 × 16.2", w:52.1, weight:114, display:"アナデジ", drive:"電波ソーラー",
+          tags:["トリプルセンサー","タフソーラー","電波受信","Bluetooth","サファイアガラス"], f:{solar:1, radio:1, bt:1, sensor:1},
+          desc:"メタル外装のフラッグシップ・マッドマスター。防塵・防泥に耐振動構造まで備える。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GWG-B1000-1A/" },
+        { id:"GWF-A1000C-1AJF", group:"master", series:"MASTER OF G FROGMAN", fam:"FROG", form:"round",
+          price:143000, size:"56.7 × 53.3 × 19.7", w:53.3, weight:145, display:"フルアナログ", drive:"電波ソーラー",
+          tags:["ISO200m潜水用防水","タフソーラー","電波受信","Bluetooth","ダイビングログ"], f:{solar:1, radio:1, bt:1},
+          desc:"ISO規格200m潜水用防水のフロッグマン。タイドグラフとダイビングログに対応するアナログモデル。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GWF-A1000C-1A/" },
+        { id:"GWR-B3000-1AJF", group:"master", series:"MASTER OF G GRAVITYMASTER", fam:"GRAVITY", form:"round", isNew:true,
+          price:110000, size:"56.7 × 47.3 × 14.1", w:47.3, weight:102, display:"フルアナログ", drive:"電波ソーラー",
+          tags:["タフソーラー","電波受信","Bluetooth","TOUGH MVT.2","サファイアガラス"], f:{solar:1, radio:1, bt:1},
+          desc:"衝撃・磁場を検知して針位置を守るTOUGH MVT.2搭載。2026年7月発売のパイロットウオッチ。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GWR-B3000-1A/" },
+        { id:"GBD-200-1JF", group:"gsquad", series:"G-SQUAD GBD-200", fam:"SQUAD", form:"sq",
+          price:25300, size:"48.4 × 45.9 × 15.0", w:45.9, weight:58, display:"デジタル", drive:"電池式（約2年）",
+          tags:["電池式・約2年","Bluetooth","距離計測","MIP液晶"], f:{bt:1, health:1},
+          desc:"高精細なMIP液晶で見やすいスポーツモデル。スマホGPSと連携して距離・ペースを測れる。",
+          url:"https://www.casio.com/jp/watches/gshock/product.GBD-200-1/" },
+        { id:"DW-H5600-1JR", group:"gsquad", series:"G-SQUAD DW-H5600", fam:"SQUAD", form:"sq",
+          price:44000, size:"51.1 × 44.5 × 17.4", w:44.5, weight:59, display:"デジタル", drive:"充電式（USB＋ソーラーアシスト）",
+          tags:["心拍計測","歩数計測","Bluetooth","MIP液晶","睡眠分析"], f:{bt:1, health:1},
+          desc:"角型ケースに心拍センサーを入れたG-SQUAD。トレーニングから睡眠まで分析できる。",
+          url:"https://www.casio.com/jp/watches/gshock/product.DW-H5600-1/" },
+        { id:"MTG-B3000-1AJF", group:"mtg", series:"MT-G B3000", fam:"MT-G", form:"round",
+          price:143000, size:"51.9 × 50.9 × 12.1", w:50.9, weight:111, display:"アナデジ", drive:"電波ソーラー",
+          tags:["タフソーラー","電波受信","Bluetooth","サファイアガラス","薄さ12.1mm"], f:{solar:1, radio:1, bt:1, metal:1},
+          desc:"デュアルコアガード構造で薄さ12.1mmを実現したMT-G。金属の質感と軽さのバランスが良い。",
+          url:"https://www.casio.com/jp/watches/gshock/product.MTG-B3000-1A/" },
+        { id:"MTG-B4000-1AJF", group:"mtg", series:"MT-G B4000", fam:"MT-G", form:"round", isNew:true,
+          price:165000, size:"56.6 × 45.3 × 14.4", w:45.3, weight:112, display:"アナデジ", drive:"電波ソーラー",
+          tags:["タフソーラー","電波受信","Bluetooth","サファイアガラス","カーボン積層フレーム"], f:{solar:1, radio:1, bt:1, metal:1},
+          desc:"AIを活用した設計プロセスで生まれた異素材フレームのMT-G最新作。2025年6月発売。",
+          url:"https://www.casio.com/jp/watches/gshock/product.MTG-B4000-1A/" }
+      ];
+
+      var GROUPS = [
+        { key:"", label:"すべて" },
+        { key:"origin", label:"5600 / 5000" },
+        { key:"s2100", label:"2100" },
+        { key:"anadigi", label:"アナデジ・ビッグ" },
+        { key:"gsteel", label:"G-STEEL" },
+        { key:"master", label:"MASTER OF G" },
+        { key:"gsquad", label:"G-SQUAD" },
+        { key:"mtg", label:"MT-G" },
+        { key:"mrg", label:"MR-G" }
+      ];
+      var FEATURES = [
+        { key:"solar", label:"タフソーラー" },
+        { key:"radio", label:"電波受信" },
+        { key:"bt", label:"Bluetooth" },
+        { key:"sensor", label:"センサー（方位・高度など）" },
+        { key:"health", label:"心拍・歩数・GPS" },
+        { key:"metal", label:"メタル外装" }
+      ];
+
+      var state = { q:"", group:"", feats:{}, ownOnly:false, smallOnly:false, size:"", price:"", sort:"rec" };
+      var grid = document.getElementById("grid");
+      var emptyEl = document.getElementById("empty");
+      var countEl = document.getElementById("count");
+
+      function yen(n){ return "¥" + n.toLocaleString("ja-JP"); }
+
+      function esc(s){
+        return String(s).replace(/[&<>"']/g, function(c){
+          return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+        });
+      }
+
+      function buildChips(){
+        var sc = document.getElementById("seriesChips");
+        var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "シリーズ";
+        sc.appendChild(lbl);
+        GROUPS.forEach(function(g){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.textContent = g.label;
+          b.setAttribute("aria-pressed", state.group === g.key ? "true" : "false");
+          b.addEventListener("click", function(){
+            state.group = g.key;
+            var kids = sc.querySelectorAll(".chip");
+            for (var i = 0; i < kids.length; i++) kids[i].setAttribute("aria-pressed", "false");
+            b.setAttribute("aria-pressed", "true");
+            render();
+          });
+          sc.appendChild(b);
+        });
+        var fc = document.getElementById("featChips");
+        var fl = document.createElement("span"); fl.className = "lbl"; fl.textContent = "機能";
+        fc.appendChild(fl);
+        FEATURES.forEach(function(f){
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "chip"; b.textContent = f.label;
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function(){
+            var on = b.getAttribute("aria-pressed") === "true";
+            b.setAttribute("aria-pressed", on ? "false" : "true");
+            state.feats[f.key] = !on;
+            render();
+          });
+          fc.appendChild(b);
+        });
+      }
+
+      function matches(m){
+        if (state.ownOnly && !m.owned) return false;
+        if (state.group && m.group !== state.group) return false;
+        for (var k in state.feats){ if (state.feats[k] && !m.f[k]) return false; }
+        var small = m.w <= 45;
+        if (state.smallOnly && !small) return false;
+        if (state.size === "s" && !small) return false;
+        if (state.size === "m" && !(m.w > 45 && m.w <= 50)) return false;
+        if (state.size === "l" && !(m.w > 50)) return false;
+        if (state.price === "p1" && m.price > 20000) return false;
+        if (state.price === "p2" && !(m.price > 20000 && m.price <= 50000)) return false;
+        if (state.price === "p3" && !(m.price > 50000 && m.price <= 100000)) return false;
+        if (state.price === "p4" && !(m.price > 100000)) return false;
+        if (state.q){
+          var hay = (m.id + " " + m.series + " " + m.tags.join(" ") + " " + m.display + " " + m.drive).toLowerCase();
+          if (hay.indexOf(state.q.toLowerCase()) === -1) return false;
+        }
+        return true;
+      }
+
+      function cardHTML(m){
+        var badges = "";
+        if (m.owned) badges += '<span class="badge own">★ 所有</span>';
+        if (m.isNew) badges += '<span class="badge new">最近のモデル</span>';
+        if (m.w <= 45) badges += '<span class="badge small">小さめ目安（横幅45mm以下）</span>';
+        var tags = m.tags.map(function(t){ return '<span class="tag">' + esc(t) + "</span>"; }).join("");
+        return '<article class="card' + (m.owned ? " is-owned" : "") + '">' +
+          '<div class="top">' +
+            '<div class="face ' + m.form + '" aria-hidden="true"><div class="case"><span class="fam">' + esc(m.fam) + '</span><span class="tm">10:58</span></div></div>' +
+            '<div class="head">' +
+              '<div class="series">' + esc(m.series) + '</div>' +
+              "<h3>" + esc(m.id) + "</h3>" +
+              (badges ? '<div class="badges">' + badges + "</div>" : "") +
+            "</div>" +
+          "</div>" +
+          '<div class="price">' + yen(m.price) + "<small>税込・公式ストア価格</small></div>" +
+          '<div class="specs">' +
+            '<div class="wide"><span>ケースサイズ（縦 × 横 × 厚さ）</span><b>' + esc(m.size) + " mm</b></div>" +
+            "<div><span>質量</span><b>" + m.weight + " g</b></div>" +
+            "<div><span>表示</span><b>" + esc(m.display) + "</b></div>" +
+            '<div class="wide"><span>駆動</span><b>' + esc(m.drive) + "</b></div>" +
+          "</div>" +
+          '<div class="tags">' + tags + "</div>" +
+          '<p class="desc">' + esc(m.desc) + "</p>" +
+          '<a class="official" href="' + m.url + '" target="_blank" rel="noopener">カシオ公式ページで見る <span aria-hidden="true">↗</span></a>' +
+        "</article>";
+      }
+
+      function render(){
+        var list = MODELS.filter(matches);
+        if (state.sort === "plo") list.sort(function(a,b){ return a.price - b.price; });
+        if (state.sort === "phi") list.sort(function(a,b){ return b.price - a.price; });
+        if (state.sort === "w") list.sort(function(a,b){ return a.w - b.w; });
+        if (state.sort === "g") list.sort(function(a,b){ return a.weight - b.weight; });
+        grid.innerHTML = list.map(cardHTML).join("");
+        emptyEl.hidden = list.length > 0;
+        countEl.innerHTML = "<b>" + list.length + "</b> 件表示中（全 " + MODELS.length + " モデル）";
+      }
+
+      document.getElementById("q").addEventListener("input", function(e){ state.q = e.target.value.trim(); render(); });
+      document.getElementById("sizeSel").addEventListener("change", function(e){ state.size = e.target.value; render(); });
+      document.getElementById("priceSel").addEventListener("change", function(e){ state.price = e.target.value; render(); });
+      document.getElementById("sortSel").addEventListener("change", function(e){ state.sort = e.target.value; render(); });
+      var ownChip = document.getElementById("ownChip");
+      ownChip.addEventListener("click", function(){
+        state.ownOnly = !state.ownOnly;
+        ownChip.setAttribute("aria-pressed", state.ownOnly ? "true" : "false");
+        render();
+      });
+      var smallChip = document.getElementById("smallChip");
+      smallChip.addEventListener("click", function(){
+        state.smallOnly = !state.smallOnly;
+        smallChip.setAttribute("aria-pressed", state.smallOnly ? "true" : "false");
+        render();
+      });
+      document.getElementById("reset").addEventListener("click", function(){
+        state = { q:"", group:"", feats:{}, ownOnly:false, smallOnly:false, size:"", price:"", sort:"rec" };
+        document.getElementById("q").value = "";
+        document.getElementById("sizeSel").value = "";
+        document.getElementById("priceSel").value = "";
+        document.getElementById("sortSel").value = "rec";
+        ownChip.setAttribute("aria-pressed", "false");
+        smallChip.setAttribute("aria-pressed", "false");
+        var chips = document.querySelectorAll(".chips .chip:not(.red)");
+        for (var i = 0; i < chips.length; i++) chips[i].setAttribute("aria-pressed", "false");
+        var first = document.querySelector("#seriesChips .chip");
+        if (first) first.setAttribute("aria-pressed", "true");
+        render();
+      });
+
+      buildChips();
+      render();
+    </script>
+  </body>
+</html>
