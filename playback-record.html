@@ -3,48 +3,94 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>音楽・動画再生記録</title>
 <style>
-body{margin:0;background:#0f1115;color:#e8eaed;font-family:system-ui,sans-serif}
-header{position:sticky;top:0;background:#0f1115ee;padding:14px 16px 10px;backdrop-filter:blur(6px);z-index:2}
-h1{font-size:20px;margin:0 0 4px}.sub{color:#9aa0a6;font-size:12px;margin-bottom:10px}
-input{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid #333;background:#1a1d23;color:#e8eaed;font-size:15px}
+*{box-sizing:border-box}
+body{margin:0;color:#f2f3f7;font-family:system-ui,sans-serif;background:
+radial-gradient(600px 300px at 10% -5%,#7c3aed55,transparent 60%),
+radial-gradient(600px 300px at 95% 0%,#ec489955,transparent 60%),
+radial-gradient(700px 400px at 50% 110%,#0ea5e955,transparent 60%),#0d0f16;
+min-height:100vh}
+header{position:sticky;top:0;z-index:2;padding:16px 16px 12px;backdrop-filter:blur(10px);
+background:linear-gradient(120deg,#312e81cc,#7c2d92cc,#9d174dcc);border-bottom:1px solid #ffffff22}
+h1{font-size:22px;margin:0 0 4px;letter-spacing:.02em}
+h1 .note{background:linear-gradient(90deg,#facc15,#fb7185,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:#e9d5ff;font-size:12px;margin-bottom:10px}
+input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid #ffffff33;background:#00000055;color:#fff;font-size:15px}
+input::placeholder{color:#c4b5fd}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.chip{border:1px solid #333;background:#1a1d23;color:#e8eaed;border-radius:999px;padding:6px 12px;font-size:13px}
-.chip.on{background:#e8eaed;color:#0f1115;font-weight:700}
-main{padding:6px 16px 40px;max-width:760px;margin:auto}
-.card{background:#1a1d23;border-radius:14px;padding:12px 14px;margin:10px 0}
-.meta{display:flex;gap:10px;align-items:center;font-size:12px;color:#9aa0a6;flex-wrap:wrap}
-.svc{color:#0f1115;font-weight:700;border-radius:6px;padding:2px 8px}
-.meta a{color:#8ab4f8;text-decoration:none;margin-left:auto}
-h2{font-size:16px;margin:8px 0 2px;overflow-wrap:anywhere}
-.artist{margin:0;color:#bdc1c6;overflow-wrap:anywhere}.album{color:#80868b}
-details{background:#1a1d23;border-radius:14px;padding:12px 14px;margin:10px 0}
-summary{font-weight:700}ol{margin:10px 0 0;padding-left:22px}
-li{margin:6px 0}li small{color:#9aa0a6;margin-left:8px}li b{float:right}
-.none{color:#9aa0a6;text-align:center;padding:30px}
-#refresh{position:absolute;top:14px;right:16px;padding:8px 14px;border-radius:999px;border:0;background:#e8eaed;color:#0f1115;font-weight:700;font-size:14px}
+.chip{border:1px solid #ffffff33;background:#00000044;color:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.chip.on{background:#fff;color:#1e1b4b}
+main{padding:10px 14px 44px;max-width:760px;margin:auto}
+details.day,details.rank{border-radius:16px;margin:12px 0;overflow:hidden;border:1px solid #ffffff1f;background:#ffffff0d}
+details.day>summary,details.rank>summary{cursor:pointer;list-style:none;padding:13px 15px;font-weight:800;font-size:16px;
+display:flex;align-items:center;gap:10px}
+details.day>summary::-webkit-details-marker,details.rank>summary::-webkit-details-marker{display:none}
+details.day>summary::after,details.rank>summary::after{content:"▾";margin-left:auto;transition:transform .2s;color:#facc15}
+details:not([open])>summary::after{transform:rotate(-90deg)}
+details.day:nth-of-type(6n+1)>summary{background:linear-gradient(90deg,#7c3aed,#db2777)}
+details.day:nth-of-type(6n+2)>summary{background:linear-gradient(90deg,#0369a1,#0891b2)}
+details.day:nth-of-type(6n+3)>summary{background:linear-gradient(90deg,#b45309,#dc2626)}
+details.day:nth-of-type(6n+4)>summary{background:linear-gradient(90deg,#15803d,#65a30d)}
+details.day:nth-of-type(6n+5)>summary{background:linear-gradient(90deg,#be185d,#ea580c)}
+details.day:nth-of-type(6n+6)>summary{background:linear-gradient(90deg,#1d4ed8,#7c3aed)}
+details.rank>summary{background:linear-gradient(90deg,#f59e0b,#ef4444,#ec4899)}
+.badge{background:#00000055;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.day-body{padding:4px 10px 10px}
+.card{background:#171a26;border-radius:13px;padding:11px 13px;margin:9px 0;border-left:5px solid #888;
+box-shadow:0 4px 14px #00000055}
+.meta{display:flex;gap:9px;align-items:center;font-size:12px;color:#a5b4fc;flex-wrap:wrap}
+.svc{color:#0d0f16;font-weight:800;border-radius:6px;padding:2px 8px}
+.meta a{color:#7dd3fc;text-decoration:none;margin-left:auto;font-weight:700}
+h2{font-size:16px;margin:7px 0 2px;overflow-wrap:anywhere}
+.artist{margin:0;color:#cbd5e1;overflow-wrap:anywhere}.album{color:#94a3b8}
+ol{margin:0;padding:8px 18px 14px 38px}
+li{margin:7px 0}li small{color:#a5b4fc;margin-left:8px}li b{float:right;color:#facc15}
+.none{color:#a5b4fc;text-align:center;padding:30px}
+#refresh{position:absolute;top:16px;right:16px;padding:8px 14px;border-radius:999px;border:0;
+background:linear-gradient(90deg,#facc15,#fb923c);color:#431407;font-weight:800;font-size:14px}
 #refresh:disabled{opacity:.5}
 </style></head><body>
-<header><h1>音楽・動画再生記録</h1>
+<header><h1><span class="note">♪</span> 音楽・動画再生記録</h1>
 <div class="sub" id="sub">読み込み中…</div>
 <button id="refresh">↻ 更新</button>
 <input id="q" type="search" placeholder="タイトル・アーティストで検索">
 <div class="chips" id="chips"></div></header>
-<main><details id="rankBox" hidden><summary>よく再生した曲 TOP10</summary><ol id="rank"></ol></details>
+<main><details class="rank" id="rankBox" hidden><summary>🏆 よく再生した曲 TOP10</summary><ol id="rank"></ol></details>
 <div id="list"></div><p class="none" id="none" hidden>該当なし</p></main>
 <script>
-var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff4e45','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#9aa0a6'};
+var COLORS={'Spotify':'#1db954','YouTube':'#ff4e45','YouTube Music':'#ff6b35','Amazon Music':'#25d1da','Apple Music':'#fa57c1','LINE MUSIC':'#06c755','その他':'#facc15'};
 var records=[],svc='';
 function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function apply(){var q=document.getElementById('q').value.toLowerCase(),n=0;
 document.querySelectorAll('.card').forEach(function(c){var ok=(!svc||c.dataset.s===svc)&&(!q||c.dataset.q.indexOf(q)>=0);
 c.style.display=ok?'':'none';if(ok)n++;});
+document.querySelectorAll('details.day').forEach(function(d){
+var visible=0;d.querySelectorAll('.card').forEach(function(c){if(c.style.display!=='none')visible++;});
+d.style.display=visible?'':'none';
+var b=d.querySelector('.badge');if(b)b.textContent=visible+'件';
+if(q||svc)d.open=visible>0;});
 document.getElementById('none').hidden=n>0||records.length===0;}
+function dayLabel(dateStr){
+var today=new Date(),fmt=function(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');};
+var y=new Date(today);y.setDate(today.getDate()-1);
+var wd=['日','月','火','水','木','金','土'][new Date(dateStr+'T00:00:00').getDay()];
+var base=dateStr.replace(/-/g,'/')+'（'+wd+'）';
+if(dateStr===fmt(today))return '今日 '+base;
+if(dateStr===fmt(y))return '昨日 '+base;
+return base;}
+function cardHtml(r){
+var d=r.duration||0,color=COLORS[r.service]||'#facc15';
+return '<article class="card" style="border-left-color:'+color+'" data-s="'+esc(r.service)+'" data-q="'+esc((r.title+' '+r.artist+' '+r.album).toLowerCase())+'">'
++'<div class="meta"><span class="svc" style="background:'+color+'">'+esc(r.service)+'</span>'
++'<time>'+esc((r.dt||'').slice(11))+'</time><span>'+Math.floor(d/60)+':'+String(d%60).padStart(2,'0')+'</span>'
++(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">開く ↗</a>':'')+'</div>'
++'<h2>'+esc(r.title)+'</h2><p class="artist">'+esc(r.artist)
++(r.album?' <span class="album">'+esc(r.album)+'</span>':'')+'</p></article>';}
 function render(data){
 records=data.records||[];
 document.getElementById('sub').textContent='全'+records.length+'件・新しい順・更新 '+(data.updated||'');
 var counts={};records.forEach(function(r){counts[r.service]=(counts[r.service]||0)+1;});
 var chips='<button class="chip on" data-s="">すべて '+records.length+'</button>';
-Object.keys(counts).forEach(function(s){chips+='<button class="chip" data-s="'+esc(s)+'">'+esc(s)+' '+counts[s]+'</button>';});
+Object.keys(counts).forEach(function(s){chips+='<button class="chip" data-s="'+esc(s)+'" style="border-color:'+(COLORS[s]||'#fff')+'">'+esc(s)+' '+counts[s]+'</button>';});
 document.getElementById('chips').innerHTML=chips;
 document.querySelectorAll('.chip').forEach(function(b){b.onclick=function(){svc=b.dataset.s;
 document.querySelectorAll('.chip').forEach(function(x){x.classList.toggle('on',x===b);});apply();};});
@@ -53,14 +99,13 @@ var rank=Object.keys(top).sort(function(a,b){return top[b]-top[a];}).slice(0,10)
 document.getElementById('rank').innerHTML=rank.map(function(k){var p=k.split('\n');
 return '<li><span>'+esc(p[0])+'</span><small>'+esc(p[1])+'</small><b>'+top[k]+'回</b></li>';}).join('');
 document.getElementById('rankBox').hidden=rank.length===0;
-document.getElementById('list').innerHTML=records.map(function(r){
-var d=r.duration||0;
-return '<article class="card" data-s="'+esc(r.service)+'" data-q="'+esc((r.title+' '+r.artist+' '+r.album).toLowerCase())+'">'
-+'<div class="meta"><span class="svc" style="background:'+(COLORS[r.service]||'#9aa0a6')+'">'+esc(r.service)+'</span>'
-+'<time>'+esc(r.dt)+'</time><span>'+Math.floor(d/60)+':'+String(d%60).padStart(2,'0')+'</span>'
-+(r.link?'<a href="'+esc(r.link)+'" target="_blank" rel="noopener">開く ↗</a>':'')+'</div>'
-+'<h2>'+esc(r.title)+'</h2><p class="artist">'+esc(r.artist)
-+(r.album?' <span class="album">'+esc(r.album)+'</span>':'')+'</p></article>';}).join('');
+var days={},order=[];
+records.forEach(function(r){var day=(r.dt||'').slice(0,10)||'日付不明';
+if(!days[day]){days[day]=[];order.push(day);}days[day].push(r);});
+document.getElementById('list').innerHTML=order.map(function(day,i){
+return '<details class="day"'+(i===0?' open':'')+'><summary>'+esc(dayLabel(day))
++'<span class="badge">'+days[day].length+'件</span></summary><div class="day-body">'
++days[day].map(cardHtml).join('')+'</div></details>';}).join('');
 apply();}
 function load(){
 var btn=document.getElementById('refresh');btn.disabled=true;btn.textContent='更新中…';
