@@ -462,6 +462,7 @@ section[id],.part-head[id]{scroll-margin-top:64px}
         <li><a href="#scene-s1">日常 Vlog・街歩き</a></li>
         <li><a href="#scene-s2">旅行・風景</a></li>
         <li><a href="#scene-s3">スポーツ・アクション</a></li>
+        <li><a href="#shoulder-lock">└ 肩ロック・チッケム専用テクニック</a></li>
         <li><a href="#scene-s4">夜景・暗所</a></li>
         <li><a href="#scene-s5">インタビュー・トーク</a></li>
         <li><a href="#scene-s6">タイムラプス・ハイパーラプス</a></li>
@@ -1254,6 +1255,37 @@ section[id],.part-head[id]{scroll-margin-top:64px}
           <li>会場・イベントの撮影ルールを必ず確認。撮影禁止の公演では撮らないのが鉄則です</li>
         </ul>
         <p>練習には、公園を走る犬や電車など、横移動する被写体が最適です。「2回タップで枠を付ける → ズーム2倍 → 体ごとパンして真ん中キープ」を繰り返すと、本番でも外さなくなります。</p>
+
+        <h3 id="shoulder-lock">肩ロック・チッケム — 胸の揺れだけを強調する専用テクニック</h3>
+        <p>チッケムの応用で、被写体全体ではなく<strong>胸の揺れだけを浮き上がらせる</strong>ための専用テクニックです。核心は「固定する場所の選び方」にあります。</p>
+        <p>胸そのものを画面の真ん中に固定すると、揺れが打ち消されて消えてしまいます。逆に<strong>肩・鎖骨のラインを固定</strong>すると、肩は止まったまま胸だけがその下で上下に動くため、揺れだけが画面の中で目立つようになります。撮影は素材集め、本命は編集での肩固定です。</p>
+
+        <h4>撮影（素材集め）</h4>
+        <ol>
+          <li><strong>設定</strong>：4K/60fps、Normal、シャッター1/250〜1/500秒（暗い会場ではISOと相談）。あとで縦にクロップするので、横の4Kで撮っておくと余白が使えます</li>
+          <li><strong>構図</strong>：あごから腰までの上半身。ズームは2倍まで。肩のラインが画面の上1/3あたりに来るようにします</li>
+          <li><strong>ActiveTrack</strong>：顔ではなく胴体を2回タップして追従開始。顔を追うと顔中心の構図になり、肩の位置が安定しません</li>
+          <li><strong>余白を残す</strong>：編集で肩を固定すると画面が上下左右に動くため、端が欠けます。被写体を画面いっぱいにせず、周囲に1〜2割の余白を残して撮るのが成功の分かれ目です</li>
+        </ol>
+
+        <h4>編集（DaVinci Resolve で肩を固定する）</h4>
+        <ol>
+          <li>クリップを選んで <strong>Fusion ページ</strong>へ。ノードの空きスペースを右クリック → Add Tool → Tracking → <strong>Tracker</strong> を追加し、MediaIn と MediaOut の間に接続します</li>
+          <li>インスペクタの Tracker List で「Point」トラッカーを追加し、既存の Intell Track は削除。Adaptive Mode は <strong>Best Match</strong> にします</li>
+          <li>トラッカーの枠を<strong>肩・鎖骨のコントラストがある点</strong>（衣装の柄、ネックレス、肩口の境目など）に置きます。外側の検索範囲の枠は、動きが大きいほど広げます</li>
+          <li>再生ヘッドを先頭に戻し、<strong>Track Forward</strong> で最後まで追跡させます。枠が肩から外れたら、その位置で止めて枠を置き直し、続きを追跡します</li>
+          <li>追跡が終わったら Operation を <strong>Match Move</strong>、Merge を <strong>Background Only</strong> に変更。これで肩の点が画面の中で固定されます</li>
+          <li>Edit ページに戻り、黒い端が見えないところまで<strong>ズームイン＋縦クロップ</strong>。60fps素材を30fpsタイムラインで50%スローにすると、揺れの波形まで見えるようになります</li>
+        </ol>
+
+        <h4>うまくいかない時</h4>
+        <ul>
+          <li><strong>肩が止まらない</strong> → 追跡点のコントラスト不足。衣装の柄やアクセサリーなど、はっきりした目印に変える</li>
+          <li><strong>画面の端が欠ける</strong> → 余白不足。次回は少し引いて撮る。今回はズームを強めてごまかす</li>
+          <li><strong>揺れが消えた</strong> → 固定点が胸に寄りすぎ。肩・鎖骨まで基準点を上げる</li>
+          <li><strong>全体がカクつく</strong> → シャッターが速すぎるか、追跡が飛んでいる。1/250秒程度まで落とす</li>
+        </ul>
+        <p>まとめると「胴体を追って上半身を余白付きで撮る → 編集で肩を固定 → 縦クロップ＋スロー」。撮影OKの場面で使ってください。</p>
       </div>
     </div>
 
