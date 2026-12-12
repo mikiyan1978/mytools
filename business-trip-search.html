@@ -535,6 +535,26 @@
               <label for="carReservation">レンタカー予約番号（任意）</label>
               <input type="text" class="decided-input" id="carReservation" placeholder="予約番号" autocomplete="off" />
             </div>
+            <div>
+              <label for="hotelCheckoutDate">チェックアウト日（任意）</label>
+              <input type="date" class="decided-input" id="hotelCheckoutDate" />
+            </div>
+            <div>
+              <label for="carReturnDate">レンタカー返却日（任意）</label>
+              <input type="date" class="decided-input" id="carReturnDate" />
+            </div>
+            <div>
+              <label for="hotelNights">宿泊数（任意）</label>
+              <input type="text" class="decided-input" id="hotelNights" placeholder="例：3泊" autocomplete="off" />
+            </div>
+            <div>
+              <label for="extraTitle">追加予定タイトル（任意）</label>
+              <input type="text" class="decided-input" id="extraTitle" placeholder="例：熊本へ移動" autocomplete="off" />
+            </div>
+            <div>
+              <label for="extraBody">追加予定の内容（任意）</label>
+              <input type="text" class="decided-input" id="extraBody" placeholder="追加予定の内容" autocomplete="off" />
+            </div>
           </div>
         </div>
 
@@ -744,7 +764,7 @@
 
     <script>
       (function () {
-        var PAGE_VERSION = '20261208-0506';
+        var PAGE_VERSION = '20261212-1400';
         function setVersionStatus(msg) {
           var e = document.getElementById('pageVersion');
           if (e) e.textContent = '版 ' + PAGE_VERSION + (msg ? '／' + msg : '');
@@ -863,7 +883,7 @@
           'ret2From','ret2Dep','ret2Platform','ret2Train','ret2To','ret2Arr','ret2Car','ret2Seat',
           'ret3From','ret3Dep','ret3Platform','ret3Train','ret3To','ret3Arr','ret3Car','ret3Seat',
           'ret4From','ret4Dep','ret4Platform','ret4Train','ret4To','ret4Arr','ret4Car','ret4Seat',
-          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','bookedTrain','bookedHotel','bookedCar','hotelCheckin','hotelCheckout','hotelBudget','carBudget','pickupTime','returnTime'];
+          'hotelName','carShop','hotelAddress','carAddress','hotelPhone','carPhone','hotelReservation','carReservation','bookedTrain','bookedHotel','bookedCar','hotelCheckin','hotelCheckout','hotelBudget','carBudget','pickupTime','returnTime','hotelCheckoutDate','carReturnDate','hotelNights','extraTitle','extraBody'];
         function saveState() {
           try {
             var data = {};
@@ -989,7 +1009,7 @@
           ov += '<div class="ov-card"><div class="ov-label">レンタカー' + bookedBadge(v('bookedCar')) + '</div>' +
             '<div class="ov-main">' + esc(carShop || '店舗未入力') + '</div>' +
             '<div class="ov-when">貸出 ' + fmtShort(prev) + ' ' + esc(pickup) + '</div>' +
-            '<div class="ov-when">返却 ' + fmtShort(next) + ' ' + esc(ret) + '</div>' +
+            '<div class="ov-when">返却 ' + fmtShort(parseDate(v('carReturnDate')) || next) + ' ' + esc(ret) + '</div>' +
             '<div class="tr-chips"><span class="tr-chip seat">ヤリス</span></div>' +
             (carAddress ? '<div class="ov-detail">住所：' + esc(carAddress) + '</div>' : '') +
             (carPhone ? '<div class="ov-detail">電話：' + esc(carPhone) + '</div>' : '') +
@@ -1004,7 +1024,7 @@
           ov += '<div class="ov-card"><div class="ov-label">ホテル' + bookedBadge(v('bookedHotel')) + '</div>' +
             '<div class="ov-main">' + esc(hotelName || 'ホテル未入力') + '</div>' +
             '<div class="ov-when">チェックイン ' + fmtShort(prev) + ' ' + esc(v('hotelCheckin') || '15:00') + '〜</div>' +
-            '<div class="ov-when">チェックアウト ' + fmtShort(next) + ' 〜' + esc(v('hotelCheckout') || '10:00') + '（2泊）</div>' +
+            '<div class="ov-when">チェックアウト ' + fmtShort(parseDate(v('hotelCheckoutDate')) || next) + ' 〜' + esc(v('hotelCheckout') || '10:00') + '（' + esc(v('hotelNights') || '2泊') + '）</div>' +
             '<div class="tr-chips"><span class="tr-chip">喫煙</span><span class="tr-chip">朝食</span><span class="tr-chip">駐車場</span></div>' +
             (hotelAddress ? '<div class="ov-detail">住所：' + esc(hotelAddress) + '</div>' : '') +
             (hotelPhone ? '<div class="ov-detail">電話：' + esc(hotelPhone) + '</div>' : '') +
@@ -1015,7 +1035,11 @@
             (hotelQ && siteQ ? mapBtn('ホテル→現場', mapDir(hotelQ, siteQ)) : '') +
             (hotelPhone ? '<a class="map-btn" href="tel:' + esc(hotelPhone.replace(/[^0-9+]/g, '')) + '">電話する</a>' : '') +
             '</div></div>';
-            '</div></div>';
+          if (v('extraTitle') || v('extraBody')) {
+            ov += '<div class="ov-card"><div class="ov-label">追加予定</div>' +
+              '<div class="ov-main">' + esc(v('extraTitle') || '追加予定') + '</div>' +
+              '<div class="ov-sub">' + esc(v('extraBody')) + '</div></div>';
+          }
           document.getElementById('overviewGrid').innerHTML = ov;
 
           /* 前乗り当日ボード */
